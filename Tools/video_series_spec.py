@@ -1792,7 +1792,7 @@ GRH2 = dict(
                   "repeating forever.",
              camera=G(GC0, C_LINE, C_LATTICE, span=6, hold="{wind}"),
              actions=[tw("gc.pstep", -1, 0), tw("gc.p", 7, 0), tw("gc.drop", 0, .8), at("wind", tw("gc.wind", 1, "{wind~zeta}")),
-                      say("the critical line, wound", "s ↦ p<sup>s</sup> takes Re s = ½ onto |z| = √p;  the zeros: p<sup>s</sup> = α or ᾱ")]),
+                      say("the critical line, wound", "s → p<sup>s</sup> takes Re s = ½ onto |z| = √p;  the zeros: p<sup>s</sup> = α or ᾱ")]),
         dict(text="Over the field of p squared elements, p cubed, and on up, the point is raised to powers: on the circle it "
                   "just turns. Off the circle it would spiral out, and the counts would burst their band.",
              camera=G(GC0, C_POWERS),
@@ -1832,17 +1832,17 @@ GRH3 = dict(
                   "The truth is forty-eight.",
              camera=G(GS0, S_NECK, S_BARS, el="55>89.5", span=3),
              actions=["exp:uncall", tw("gs.bars", 1, 1), at("fortyseven", tw("gs.fill", 1, "{fortyseven~against}")),
-                      at("divide", tw("gs.result", 1, 1.2)), say("329 ≤ 483", "47 · 7 ≤ 483  ⇒  N ≤ 70 = q + 3√q;  the truth: 48")]),
+                      at("divide", tw("gs.result", 1, 1.2)), say("329 ≤ 483", "47 · 7 ≤ 483  →  N ≤ 70 = q + 3√q;  the truth: 48")]),
         dict(text="With a hundred sixty-nine elements the stacks are thirteen rings tall, and the count allows at most two "
                   "hundred eight points. The truth is one hundred ninety-two. The square root is the height of the stacks.",
              camera=G(GS0, S_BARS, el="89.5>60", span=4),
              actions=[at("hundred", tw("gs.q", 169, 0)), at("hundred", tw("gs.rings", 0, 0)), at("hundred", tw("gs.points", 1, 0)),
                       at("stacks", tw("gs.rings", 13, "{stacks~allows}")), at("allows", tw("gs.fill", 1, 0)),
-                      say("q = 169 = 13<sup>2</sup>", "191 · 13 = 2 483 ≤ 2 691  ⇒  N ≤ 208;  the truth: 192")]),
+                      say("q = 169 = 13<sup>2</sup>", "191 · 13 = 2 483 ≤ 2 691  →  N ≤ 208;  the truth: 192")]),
         dict(text="The height comes free with the field: raising to the power q fixes every point, and q is root q times "
                   "root q.",
              camera=G(GS0, S_NECK, el=60),
-             actions=[say("Frobenius", "x ↦ x<sup>q</sup> fixes every point of F<sub>q</sub>;  q = √q · √q, so a √q-th power is free")]),
+             actions=[say("Frobenius", "x → x<sup>q</sup> fixes every point of F<sub>q</sub>;  q = √q · √q, so a √q-th power is free")]),
         dict(text="Over the whole numbers there is nothing like it. Repeated roots are found with derivatives, and you can't "
                   "differentiate a whole number. That is the wall the note goes around.",
              camera=G(GS0, S_DEMO),
@@ -1878,7 +1878,7 @@ GRH4 = dict(
                   "gets a chain of root X. The same square root.",
              camera=G(GS0, S_DICT),
              actions=["exp:snap", at("over", tw("gs.dict", 5, "{over~same}", "linear")),
-                      say("the dictionary", "F<sub>q</sub>: √q rings per point   ·   ℤ: √X theta lifts (claimed)")]),
+                      say("the dictionary", "F<sub>q</sub>: √q rings per point   ·   the integers: √X theta lifts (claimed)")]),
         dict(text="On Sacks's spiral you can see the count: the numbers up to X wind around exactly root X times. Picture one "
                   "lift for every turn.",
              camera=G(GP0, P_ALL, el="89.5>28", span=7, hold="{picture}"),
@@ -1941,7 +1941,7 @@ GRH5 = dict(
              camera=G(GW0, W_SCHOEN),
              actions=["exp:snap", tw("gw.schoen", 1, 1), tw("gw.schoenx", 7.9, 0), at("primes#2", tw("gw.schoenx", 18.42, "{primes#2~stretch}")),
                       say("if RH:  error bars", "|π(x) − li(x)| < √x log x / 8π  (x ≥ 2657, Schoenfeld)  ·  a prime in every (x − 0.88√x log x, x]"),
-                      at("stretch", say("x = 10<sup>9</sup>:  RH ⇒  50 823 161 ≤ π(x) ≤ 50 875 309", "the count:  50 847 534  (li(x) − 1 701)"))],
+                      at("stretch", say("x = 10<sup>9</sup>, if RH:  50 823 161 ≤ π(x) ≤ 50 875 309", "the count:  50 847 534  (li(x) − 1 701)"))],
              pause=1.4),
     ])
 
