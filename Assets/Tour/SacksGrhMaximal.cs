@@ -41,7 +41,8 @@ public partial class SacksSpiral
         gm.Title = ExpLabelWide(gm.Root, "", c + new Vector3(0f, GmRadius + 6.5f, -.2f), 22f, Color.white);
         gm.Alpha = ExpLabelWide(gm.Root, "", c, 20f, GrhCyan, TextAlignmentOptions.Left);
         gm.Conj = ExpLabelWide(gm.Root, "", c, 20f, GrhCyan, TextAlignmentOptions.Left);
-        gm.Meet = ExpLabelWide(gm.Root, "", c + new Vector3(-GmRadius - 2.2f, 4.2f, -.2f), 20f, GrhRed, TextAlignmentOptions.Right);
+        // inside the circle, beside the point where the two meet (outside it would leave the frame on the left)
+        gm.Meet = ExpLabelWide(gm.Root, "", c + new Vector3(-GmRadius + 3.2f, 3.4f, -.2f), 20f, GrhRed, TextAlignmentOptions.Left);
         gm.Count = ExpLabelWide(gm.Root, "", c + new Vector3(0f, -GmRadius - 6.5f, -.2f), 20f, Color.white);
         StartCoroutine(GrhMaximalLoop(gm));
     }
@@ -85,7 +86,7 @@ public partial class SacksSpiral
         s.Mesh.Seg(c + Vector3.left * (GmRadius + 2f), c + Vector3.right * (GmRadius + 2f), axis, w * .7f);
         s.Mesh.Seg(c + Vector3.down * (GmRadius + 2f), c + Vector3.up * (GmRadius + 2f), axis, w * .7f);
         // the arcs each point has swept
-        Color trail = new(1f, 1f, 1f, .5f * vis);
+        Color trail = new(1f, 1f, 1f, .28f * vis * (1f - Mathf.Clamp01((sq - .92f) / .08f)));
         int n = Mathf.Max(1, Mathf.RoundToInt(24 * e));
         for (int i = 0; i < n && e > .001f; i++)
         {
