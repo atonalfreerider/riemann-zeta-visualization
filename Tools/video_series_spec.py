@@ -1666,4 +1666,309 @@ TUT_VORTEX = dict(
              camera=LAB, actions=[at("glide", lab("jump", 1)), at("next#2", lab("jump", 1))], pause=1.6),
     ])
 
-SERIES = [XS1, XS2, XS3, XS4, XS5, XZ1, XZ2, XZ3, XZ4, XZ5, XORBIT, MARBLES, TUT_PRIME, TUT_BLOCKS, TUT_E8, TUT_VORTEX]
+
+# ---------------------------------------------------------------------------------------------------------------
+# the geometry of a claimed proof (grh1 … grh6): L. Alpöge's note of 20 Nov 2026, the finite-field shadow it grows from,
+# Bombieri–Stepanov's stacks of √q rings, the note's chain of √X theta lifts, and what the primes would gain. Four worlds
+# in the band 56500–60500 (SacksGrh*.cs; docs/experiments/grh-script.md), composed for 9:16 first
+# ---------------------------------------------------------------------------------------------------------------
+
+GW0, GC0, GS0, GP0 = 56500, 58000, 59500, 60500       # the wobble, curve, stacks and spiral worlds (SacksGrh.cs)
+
+
+def GB(o, x0, x1, y0, y1):
+    """A box of the world at offset o (world units from its origin)."""
+    return (o + x0, o + x1, y0, y1)
+
+
+def G(o, *boxes, el=89.5, spin=0, **kw):
+    """A shot of world o: one box, or two to ease between, framed in the safe band of both shapes (as TOP), turning at
+    spin degrees a second."""
+    b = [BOX(*GB(o, *x)) for x in boxes]
+    t = [BOX(*GB(o, *x), tall=True) for x in boxes]
+    return C(at=alt(">".join(x["at"] for x in b), ">".join(x["at"] for x in t)),
+             fit=alt(">".join(x["fit"] for x in b), ">".join(x["fit"] for x in t)), el=el, az=-90, spin=spin, rise=RISE, **kw)
+
+
+# the wobble world: the zeros' chain at its origin, its chart to the right, the two mirrors above, Schoenfeld and E8's hours
+W_CHAIN, W_CHAINCHART, W_CHART = (-17, 17, -17, 17), (-17, 42, -21, 21), (14, 78, -24, 25)
+W_MIRROR, W_SCHOEN, W_HOURS = (2, 38, 47, 97), (96, 148, -21, 24), (168, 220, -21, 24)
+# the curve world: E8's clock, the hexagonal lattice (with the straight critical line beside it), the counts, the powers
+C_CLOCK, C_LATTICE, C_LINE = (-27, 27, -27, 27), (53, 107, -34, 30), (66, 96, -58, 58)
+C_COUNTS, C_POWERS = (134, 186, -23, 27), (222, 282, -18, 18)
+# the stacks world: the necklace (with its bars), what a repeated root looks like, the chain of lifts, the dictionary
+S_NECK, S_BARS, S_DEMO, S_CHAIN, S_DICT = (-24, 24, -22, 24), (-25, 25, -38, 24), (46, 94, -18, 18), (124, 162, -22, 24), (186, 244, -19, 19)
+# the spiral world: the Sacks spiral to 900 (30 turns)
+P_ALL, P_CORE = (-31, 31, -31, 31), (-12, 12, -12, 12)
+
+GRH_STATUS = "L. Alpöge, “Remark”, posted 20 Nov 2026 · Lean files in 14 parts · not yet checked by anyone outside"
+GRH_W = ["exp:grh:wobble", tw("gw.chain", 0, 0), tw("gw.k", 0, 0), tw("gw.logx", 4.605, 0), tw("gw.disc", 0, 0), tw("gw.trail", 0, 0),
+         tw("gw.ghost", 0, 0), tw("gw.chart", 0, 0), tw("gw.band", 0, 0), tw("gw.exact", 0, 0), tw("gw.pred", 0, 0),
+         tw("gw.ghostcurve", 0, 0), tw("gw.shadow", 0, 0), tw("gw.upto", 18.6, 0), tw("gw.hud", 0, 0), tw("gw.labels", 0, 0),
+         tw("gw.mirror", 0, 0), tw("gw.turn", 0, 0), tw("gw.flip", 0, 0), tw("gw.mghost", 0, 0), tw("gw.schoen", 0, 0),
+         tw("gw.schoenx", 18.42, 0), tw("gw.hours", 0, 0), tw("gw.hoursx", 18.42, 0)]
+GRH_C = ["exp:grh:curve", tw("gc.clock", 0, 0), tw("gc.sort", 0, 0), tw("gc.counts1", 0, 0), tw("gc.lattice", 0, 0), tw("gc.p", 7, 0),
+         tw("gc.pstep", -1, 0), tw("gc.drop", 0, 0), tw("gc.wind", 0, 0), tw("gc.counts", 0, 0), tw("gc.countsx", 0, 0),
+         tw("gc.powers", 0, 0), tw("gc.k", 0, 0), tw("gc.ghost", 0, 0)]
+GRH_S = ["exp:grh:stacks", tw("gs.q", 49, 0), tw("gs.points", 0, 0), tw("gs.rings", 0, 0), tw("gs.pole", 0, 0), tw("gs.bars", 0, 0),
+         tw("gs.fill", 0, 0), tw("gs.result", 0, 0), tw("gs.demo", 0, 0), tw("gs.m", 1, 0), tw("gs.chain", 0, 0), tw("gs.links", 0, 0),
+         tw("gs.won", 0, 0), tw("gs.claim", 0, 0), tw("gs.dict", 0, 0)]
+GRH_P = ["exp:grh:spiral", tw("gp.x", 900, 0), tw("gp.dots", 0, 0), tw("gp.curve", 0, 0), tw("gp.turns", 0, 0), tw("gp.needles", 0, 0),
+         tw("gp.h", 1, 0), tw("gp.hud", 0, 0), tw("gp.lift", 0, 0), tw("gp.ring", 1.1, 0)]
+GRH_STAGE = ["exp:stage", "exp:backdrop:off"]
+
+GRH1 = dict(
+    id="grh1", title="A claimed proof", subtitle="the Riemann Hypothesis, and the square root it needs",
+    setup=GRH_STAGE,
+    lines=[
+        dict(text="On November twentieth, 2026, the mathematician Levent Alpöge posted a short note. He believes that he and "
+                  "Claude, an AI, have proved the Riemann Hypothesis, and the generalized one with it.",
+             camera="home_orbit", footnote=GRH_STATUS,
+             actions=["exp:home:240:line", say("a claimed proof", "the Riemann Hypothesis and its generalization, with Claude"), "exp:snap"]),
+        dict(text="The proof is written in Lean, a language a computer can check line by line. So far nobody outside has "
+                  "checked it. So this is a claim. Here is the geometry behind it.",
+             camera="home_orbit", footnote=GRH_STATUS,
+             actions=[say("written in Lean", "every step machine-checkable;  not yet checked by anyone outside")]),
+        dict(text="First, what it would pin down. Weigh every prime power n up to X by log p, times X over n, minus one, and "
+                  "add them up.",
+             camera=G(GP0, P_ALL, el="89.5>52", span=6),
+             actions=GRH_STAGE + GRH_P + GRH_W + ["exp:snap", tw("gp.dots", 1, 1.2), tw("gp.x", 40, 0), tw("gp.hud", 1, 1),
+                      at("weigh", tw("gp.needles", 1, 1.5)), at("weigh", tw("gp.x", 900, "{weigh~end}", "geo")),
+                      say("the note's weighted prime sum", "each prime power n ≤ X weighs  log p · (X/n − 1):  tall near 1, nothing at X")]),
+        dict(text="The total is X log X, minus one plus Euler's gamma, times X, plus a wobble. The note works with exactly "
+                  "this sum.",
+             camera=G(GP0, P_ALL, el=52),
+             actions=[say("Σ Λ(n)(X/n − 1)  =  X log X − (1 + γ)X  +  a wobble", "the sum in the note's timeline, step 5")]),
+        dict(text="The Riemann Hypothesis says the wobble never passes zero point zero four six times the square root of X. "
+                  "Counted from every prime up to a hundred million, it stays within about half of that.",
+             camera=G(GW0, W_CHART),
+             actions=[tw("gp.hud", 0, .5), "exp:snap", tw("gw.chart", 1, .8), at("never", tw("gw.band", 1, 1.2)),
+                      at("counted", tw("gw.upto", .69, 0)), at("counted", tw("gw.exact", 1, .4)),
+                      at("counted", tw("gw.upto", 18.42, "{counted~end}")),
+                      at("never", call("grh", "wobble/band", .3, 1, "±0.0462 √X:  the hypothesis", col=WHITE)),
+                      say("the wobble ÷ √X, for X up to 10<sup>8</sup>", "if RH:  always inside ±0.0462 = 2 + γ − log 4π")]),
+        dict(text="And the note's key line: to prove it, chain together about root X theta lifts, each standing in for a "
+                  "repeated root. Why a square root? That's the story of the next five videos.",
+             camera=G(GP0, P_ALL, el="60>30", span=8),
+             actions=["exp:uncall", "exp:snap", tw("gp.needles", 0, 1), tw("gp.curve", 1, 1), at("chain", tw("gp.turns", 1, 1.5)),
+                      at("why", tw("gp.lift", 1, "{why~end}")),
+                      say("the note's key line", "a chain of about √X theta lifts, each like a repeated root  (√X: Claude's suggestion)")],
+             pause=1.4),
+    ])
+
+GRH2 = dict(
+    id="grh2", title="The shadow over a finite field", subtitle="where the Riemann Hypothesis is a theorem",
+    setup=GRH_STAGE + GRH_C,
+    lines=[
+        dict(text="The argument descends from a world where the Riemann Hypothesis is a theorem. Take the curve y squared "
+                  "equals x cubed plus one, and count its solutions mod a prime p.",
+             camera=G(GC0, C_CLOCK),
+             actions=["exp:snap", tw("gc.clock", 1, 2), say("a curve over a finite field", "y² = x³ + 1:  its points (x, y) mod p")]),
+        dict(text="Put each prime on E8's clock of thirty hours. On the gold hours eleven, seventeen, twenty-three and "
+                  "twenty-nine, the curve has exactly p plus one points. Every time.",
+             camera=G(GC0, C_CLOCK),
+             actions=[at("eleven", tw("gc.sort", 1, 1.5)), at("exactly", tw("gc.counts1", 1, 1.2)),
+                      say("E8's clock:  p mod 30", "hours 11, 17, 23, 29:  exactly p + 1 points")]),
+        dict(text="On the hours one, seven, thirteen and nineteen it wobbles: p plus one, minus a. And a lives on the "
+                  "hexagonal lattice: the curve picks out one of the lattice points at distance root p from the centre, and "
+                  "a is twice its x.",
+             camera=G(GC0, C_CLOCK, C_LATTICE, span=3, hold="{hexagonal}"),
+             actions=[at("hexagonal", tw("gc.lattice", 1, 1.5)), at("twice", tw("gc.drop", 1, 1.2)),
+                      say("hours 1, 7, 13, 19:  p + 1 − a", "a = 2 · (x of the lattice point the curve picks at distance √p)")]),
+        dict(text="For seven, the point sits at x equals minus two: a is minus four, and the curve has twelve points.",
+             camera=G(GC0, C_LATTICE),
+             actions=[at("point", call("grh", "curve/lattice/alpha", -.6, -.8, "α = −2 − √3 i:  |α|² = 7", col=GOLD)),
+                      at("twelve", call("grh", "curve/lattice/foot", .7, .6, "x = −2:  a = −4,  #E = 7 + 1 + 4 = 12", col=WHITE)),
+                      say("p = 7", "#E(F<sub>7</sub>) = 7 + 1 − (−4) = 12")]),
+        dict(text="A point on the circle is never farther out than the circle. So the wobble is at most two root p: the "
+                  "Riemann Hypothesis for this curve, proved by Helmut Hasse in 1933.",
+             camera=G(GC0, C_LATTICE, C_COUNTS, span=3, hold="{wobble}"),
+             actions=["exp:uncall", at("never", tw("gc.pstep", 0, 0)), at("never", tw("gc.pstep", 22, "{never~wobble}", "linear")),
+                      at("wobble", tw("gc.counts", 1, 1)), at("wobble", tw("gc.countsx", 1000, "{wobble~end}", "linear")),
+                      say("|a| ≤ 2√p", "Hasse, 1933:  the Riemann Hypothesis for elliptic curves over F<sub>p</sub>")]),
+        dict(text="Why call it the Riemann Hypothesis? Wind the critical line onto the circle of radius root p, one turn for "
+                  "every two pi over log p of height. The curve's zeta zeros all land on the two lattice points: on the line, "
+                  "repeating forever.",
+             camera=G(GC0, C_LINE, C_LATTICE, span=6, hold="{wind}"),
+             actions=[tw("gc.pstep", -1, 0), tw("gc.p", 7, 0), tw("gc.drop", 0, .8), at("wind", tw("gc.wind", 1, "{wind~zeta}")),
+                      say("the critical line, wound", "s ↦ p<sup>s</sup> takes Re s = ½ onto |z| = √p;  the zeros: p<sup>s</sup> = α or ᾱ")]),
+        dict(text="Over the field of p squared elements, p cubed, and on up, the point is raised to powers: on the circle it "
+                  "just turns. Off the circle it would spiral out, and the counts would burst their band.",
+             camera=G(GC0, C_POWERS),
+             actions=["exp:snap", tw("gc.powers", 1, 1), at("squared", tw("gc.k", 12, "{squared~off}", "linear")),
+                      at("off", tw("gc.ghost", 1, "{off~end}")),
+                      say("#E(F<sub>p<sup>k</sup></sub>) = p<sup>k</sup> + 1 − (α<sup>k</sup> + ᾱ<sup>k</sup>)", "|α<sup>k</sup>| = p<sup>k/2</sup>:  on the circle, a turn")]),
+        dict(text="Over the whole numbers there is no p to wind by: the line never closes, and the zeros never repeat. That "
+                  "is the gap the note claims to cross.",
+             camera=G(GC0, C_LATTICE),
+             actions=["exp:snap", tw("gc.powers", 0, .5), say("over the whole numbers", "no p to wind by:  ζ's zeros 14.13, 21.02, 25.01, … never repeat")],
+             pause=1.4),
+    ])
+
+GRH3 = dict(
+    id="grh3", title="Stacks of root q rings", subtitle="Stepanov's method, as Bombieri wrote it",
+    setup=GRH_STAGE + GRH_S,
+    lines=[
+        dict(text="How do you prove a bound like that by counting? In 1969 Sergei Stepanov found a way with polynomials, and "
+                  "Enrico Bombieri turned it into a short proof for every curve: build a function that vanishes at every point "
+                  "of the curve but one.",
+             camera=G(GS0, S_NECK),
+             actions=["exp:snap", at("build", tw("gs.points", 1, "{build~end}")),
+                      say("Stepanov 1969, Bombieri 1973", "a function that vanishes at every point of the curve but one")]),
+        dict(text="Not just once. Bombieri's function is a perfect power, a root q-th power, so wherever it vanishes it "
+                  "vanishes root q times over: a stack of root q rings on every point.",
+             camera=G(GS0, S_NECK, el="89.5>55", span=5),
+             actions=[at("stack", tw("gs.rings", 7, "{stack~end}")),
+                      say("q = 49 = 7<sup>2</sup>", "a 7th power:  7 rings on each of the 47 points")]),
+        dict(text="On a closed curve a function has exactly as many zeros as poles, and this one has a single pole, at "
+                  "infinity, of order about q root q plus three q.",
+             camera=G(GS0, S_NECK, el=55),
+             actions=[at("pole", tw("gs.pole", 1, 1.5)), at("infinity", call("grh", "stacks/inf", .7, .8, "P<sub>∞</sub>:  the only pole", col=CYAN)),
+                      say("zeros = poles", "the pole at ∞:  order 7 · 6 + 49 · 9 = 483")]),
+        dict(text="So the rings can't outnumber the pole: forty-seven stacks of seven make three hundred twenty-nine, against "
+                  "four hundred eighty-three. Divide by the height of a stack: at most q plus three root q points, seventy here. "
+                  "The truth is forty-eight.",
+             camera=G(GS0, S_NECK, S_BARS, el="55>89.5", span=3),
+             actions=["exp:uncall", tw("gs.bars", 1, 1), at("fortyseven", tw("gs.fill", 1, "{fortyseven~against}")),
+                      at("divide", tw("gs.result", 1, 1.2)), say("329 ≤ 483", "47 · 7 ≤ 483  ⇒  N ≤ 70 = q + 3√q;  the truth: 48")]),
+        dict(text="With a hundred sixty-nine elements the stacks are thirteen rings tall, and the count allows at most two "
+                  "hundred eight points. The truth is one hundred ninety-two. The square root is the height of the stacks.",
+             camera=G(GS0, S_BARS, el="89.5>60", span=4),
+             actions=[at("hundred", tw("gs.q", 169, 0)), at("hundred", tw("gs.rings", 0, 0)), at("hundred", tw("gs.points", 1, 0)),
+                      at("stacks", tw("gs.rings", 13, "{stacks~allows}")), at("allows", tw("gs.fill", 1, 0)),
+                      say("q = 169 = 13<sup>2</sup>", "191 · 13 = 2 483 ≤ 2 691  ⇒  N ≤ 208;  the truth: 192")]),
+        dict(text="The height comes free with the field: raising to the power q fixes every point, and q is root q times "
+                  "root q.",
+             camera=G(GS0, S_NECK, el=60),
+             actions=[say("Frobenius", "x ↦ x<sup>q</sup> fixes every point of F<sub>q</sub>;  q = √q · √q, so a √q-th power is free")]),
+        dict(text="Over the whole numbers there is nothing like it. Repeated roots are found with derivatives, and you can't "
+                  "differentiate a whole number. That is the wall the note goes around.",
+             camera=G(GS0, S_DEMO),
+             actions=["exp:snap", tw("gs.demo", 1, 1), at("repeated", tw("gs.m", 7, "{repeated~differentiate}")),
+                      say("a root repeated m times", "the function and its first m − 1 derivatives vanish there")],
+             pause=1.4),
+    ])
+
+GRH4 = dict(
+    id="grh4", title="A chain of root X lifts", subtitle="the note's new idea, as the note states it",
+    setup=GRH_STAGE + GRH_S + GRH_P,
+    lines=[
+        dict(text="Over the whole numbers the note makes its repeated roots another way, from theta lifts. This is the new "
+                  "idea, and it is exactly what the Lean files have to confirm.",
+             camera=G(GS0, S_CHAIN, el=62),
+             actions=["exp:snap", tw("gs.chain", 1, 1), at("theta", tw("gs.links", 1, 1.5)),
+                      say("the note's claim", "repeated roots from theta lifts:  what the Lean files must confirm")]),
+        dict(text="A theta lift carries a symmetric object, an automorphic form, from one group of complex rotations to a "
+                  "bigger one. The note chains them: U of X zero, to U of X one, on up to U of X m.",
+             camera=G(GS0, S_CHAIN, el=62),
+             actions=[at("chains", tw("gs.links", 6, "{chains~end}", "linear")),
+                      say("theta lifts", "U(X<sub>0</sub>) → U(X<sub>1</sub>) → … → U(X<sub>m</sub>):  totally definite unitary groups")]),
+        dict(text="Each lift wins one more order of vanishing: m lifts act like a root repeated m times.",
+             camera=G(GS0, S_CHAIN, el=62),
+             actions=[at("each", tw("gs.won", 1, 1)), at("each", tw("gs.links", 9, "{each~end}", "linear")),
+                      say("one lift, one order", "m lifts:  multiplicity m  (the note, step 8)")]),
+        dict(text="For the weighted prime sum of length X, Claude suggested a chain root X long. The note adds: what else could "
+                  "it be?",
+             camera=G(GS0, S_CHAIN, el=62),
+             actions=[at("claude", tw("gs.claim", 1, 1)),
+                      say("m = √X", "the note: Claude suggested √X lifts;  “And yet, what else could it be?”")]),
+        dict(text="Over a finite field, a sum of length q needed stacks of root q. Over the whole numbers, a sum of length X "
+                  "gets a chain of root X. The same square root.",
+             camera=G(GS0, S_DICT),
+             actions=["exp:snap", at("over", tw("gs.dict", 5, "{over~same}", "linear")),
+                      say("the dictionary", "F<sub>q</sub>: √q rings per point   ·   ℤ: √X theta lifts (claimed)")]),
+        dict(text="On Sacks's spiral you can see the count: the numbers up to X wind around exactly root X times. Picture one "
+                  "lift for every turn.",
+             camera=G(GP0, P_ALL, el="89.5>28", span=7, hold="{picture}"),
+             actions=["exp:snap", tw("gp.dots", 1, 1), tw("gp.curve", 1, 1), at("wind", tw("gp.turns", 1, 1.5)),
+                      at("picture", tw("gp.lift", 1, "{picture~end}")),
+                      say("√X turns", "n sits at radius √n:  the numbers up to X make √X turns")]),
+        dict(text="The rest of the note's twenty-step timeline pays for the chain: the norms of the lifts, a seesaw of "
+                  "periods, an Iwasawa tower. If they hold, the stacks give the square root, and the square root is a "
+                  "prediction about the primes.",
+             camera=G(GP0, P_ALL, el=28, spin=4),
+             actions=[say("still to be checked", "norms of the lifts  ·  a seesaw of periods  ·  an Iwasawa tower  ·  … (the note's 20 steps)")],
+             pause=1.4),
+    ])
+
+GRH5 = dict(
+    id="grh5", title="The zeros' chain", subtitle="the prediction, and what would break it",
+    setup=GRH_STAGE + GRH_W,
+    lines=[
+        dict(text="Here is the prediction. The wobble is built from the zeta zeros: every zero above the axis adds an arrow, "
+                  "two over its size squared long, turning by gamma times log X.",
+             camera=G(GW0, W_CHAIN),
+             actions=["exp:snap", tw("gw.chain", 1, 1), at("every", tw("gw.k", 3, "{every~end}", "linear")),
+                      at("arrow", tw("gw.labels", 1, 1)),
+                      say("each zero, one arrow", "ρ = ½ + iγ:  an arrow 2/|ρ|² long, turned by γ · log X")]),
+        dict(text="Chain them, and as X grows the chain winds, like zeta's own chain with the roles swapped: zeta's chain turns "
+                  "whole numbers by the zeros' heights, this one turns the zeros by log X.",
+             camera=G(GW0, W_CHAIN),
+             actions=[tw("gw.labels", 0, 1), at("chain", tw("gw.k", 10000, "{chain~end}", "geo")), at("grows", tw("gw.trail", 1, 1)),
+                      at("grows", tw("gw.logx", 9.2, "{grows~end}", "linear")),
+                      say("the zeros' chain", "ζ's chain: n<sup>−½</sup> turned by t · log n   ·   this one: 2/|ρ|² turned by γ · log X")]),
+        dict(text="The tip's height is the wobble over root X. With ten thousand zeros it matches the count from the primes, all "
+                  "the way to a hundred million, so closely that the two curves can't be told apart.",
+             camera=G(GW0, W_CHAINCHART, W_CHART, span=5, hold="{ten}"),
+             actions=[tw("gw.trail", 0, 1), tw("gw.logx", .69, 0), tw("gw.upto", .69, 0), tw("gw.chart", 1, 1), tw("gw.shadow", 1, 1),
+                      tw("gw.exact", 1, 1), tw("gw.pred", 1, 1), at("tips", call("grh", "wobble/tip", -.8, .6, "the tip's height:  wobble ÷ √X", col=WHITE)),
+                      at("ten", "exp:uncall"), at("ten", tw("gw.logx", 18.42, "{ten~end}")), at("ten", tw("gw.upto", 18.42, "{ten~end}")),
+                      say("gold: from the primes   ·   cyan: from 10 000 zeros", "they agree to 0.00003 √X, all the way to X = 10<sup>8</sup>")]),
+        dict(text="On the line every arrow keeps its length, so the chain can never leave a disc as wide as all the lengths "
+                  "together: two plus gamma minus log four pi, about zero point zero four six.",
+             camera=G(GW0, W_CHAINCHART),
+             actions=[tw("gw.logx", 6.0, 0), at("disc", tw("gw.disc", 1, 1.5)), at("disc", tw("gw.band", 1, 1.5)),
+                      say("the disc and its band", "Σ 2/|ρ|² = 2 + γ − log 4π = 0.0462")]),
+        dict(text="Why is every length positive? Two symmetries act on the zeros: s to one minus s, a half turn about one half, "
+                  "and s to its mirror image. On the line both land on the same point, so rho times one minus rho is rho times "
+                  "its mirror: its size squared. The note leans on this kind of sign, from Guinand and Weil's explicit formula.",
+             camera=G(GW0, W_MIRROR),
+             actions=["exp:snap", tw("gw.mirror", 1, 1), at("half", tw("gw.turn", 1, 2)), at("mirror", tw("gw.flip", 1, 2)),
+                      say("1 − ρ  and  ρ̄", "on the line they coincide:  ρ(1 − ρ) = ρρ̄ = |ρ|² > 0")]),
+        dict(text="Now move one zero off the line, to three quarters. Its arrow grows like X to the one quarter and spirals out, "
+                  "and by the time X passes two hundred the wobble has broken out of its band. The Riemann Hypothesis says that "
+                  "never happens.",
+             camera=G(GW0, W_MIRROR, W_CHAINCHART, span=3, hold="{arrow}"),
+             actions=[at("move", tw("gw.mghost", 1, 1.5)), at("arrow", tw("gw.logx", 2, 0)), at("arrow", tw("gw.upto", 2, 0)),
+                      at("arrow", tw("gw.ghost", 1, 1)), at("arrow", tw("gw.ghostcurve", 1, 1)), at("arrow", tw("gw.pred", 0, 1)),
+                      at("arrow", tw("gw.logx", 8.5, "{arrow~end}", "linear")), at("arrow", tw("gw.upto", 8.5, "{arrow~end}", "linear")),
+                      say("a zero at ¾ + 14.13i", "its arrow 2X<sup>¼</sup>/|ρ(1 − ρ)|:  out of the band by X ≈ 205")]),
+        dict(text="If the proof holds, the primes get guaranteed error bars: from 2657 on, the number of primes up to x stays "
+                  "within root x log x over eight pi of Gauss's li of x, and every stretch of twenty-two twenty-fifths root x "
+                  "log x holds a prime.",
+             camera=G(GW0, W_SCHOEN),
+             actions=["exp:snap", tw("gw.schoen", 1, 1), tw("gw.schoenx", 7.9, 0), at("primes#2", tw("gw.schoenx", 18.42, "{primes#2~stretch}")),
+                      say("if RH:  error bars", "|π(x) − li(x)| < √x log x / 8π  (x ≥ 2657, Schoenfeld)  ·  a prime in every (x − 0.88√x log x, x]")],
+             pause=1.4),
+    ])
+
+GRH6 = dict(
+    id="grh6", title="E8's clock under the generalized hypothesis", subtitle="eight hours, eight L-functions",
+    setup=GRH_STAGE + GRH_C + GRH_W,
+    lines=[
+        dict(text="The generalized hypothesis reaches past zeta, to the L-functions that sort the primes onto the eight gold "
+                  "hours of E8's clock.",
+             camera=G(GC0, C_CLOCK),
+             actions=["exp:snap", tw("gc.clock", 1, 2), say("GRH", "the zeros of the eight L-functions mod 30, on the line")]),
+        dict(text="Each hour gets one eighth of the primes. How evenly? Each hour's wobble is again a chain of turning arrows, "
+                  "one for every zero of eight L-functions.",
+             camera=G(GC0, C_CLOCK),
+             actions=[say("one eighth each", "π(x; 30, a) ≈ li(x)/8 for a = 1, 7, 11, 13, 17, 19, 23, 29")]),
+        dict(text="If those zeros sit on the line, as the note claims, each hour's count stays within about root x log x of "
+                  "one eighth, forever.",
+             camera=G(GW0, W_HOURS),
+             actions=["exp:snap", tw("gw.hours", 1, 1), tw("gw.hoursx", 6.9, 0), at("zeros", tw("gw.hoursx", 18.42, "{zeros~end}")),
+                      say("the eight hours to 10<sup>8</sup>", "(π(x; 30, a) − li(x)/8) ÷ (√x / log x):  bounded, as GRH predicts")]),
+        dict(text="And the zeros predict a bias you can see: the hours one and nineteen, where the squares of primes land, run "
+                  "behind the other six.",
+             camera=G(GW0, W_HOURS),
+             actions=[at("hours", call("grh", "wobble/hours:mean", .5, -.8, "hours 1 and 19:  the squares", col=RED)),
+                      say("Chebyshev's bias", "every square of a prime lands on hour 1 or 19")]),
+        dict(text="Proved, these would be guarantees. Until the Lean files are checked, they are what they have been for a "
+                  "hundred and sixty-seven years: predictions.",
+             camera="home_orbit", footnote=GRH_STATUS,
+             actions=["exp:uncall", "exp:home:240:line", say("guarantees, or predictions", "until the Lean files are checked"), "exp:snap"],
+             pause=1.6),
+    ])
+
+SERIES = [XS1, XS2, XS3, XS4, XS5, XZ1, XZ2, XZ3, XZ4, XZ5, XORBIT, MARBLES, TUT_PRIME, TUT_BLOCKS, TUT_E8, TUT_VORTEX, GRH1, GRH2, GRH3, GRH4, GRH5, GRH6]

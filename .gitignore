@@ -74,3 +74,6 @@ crashlytics-build.properties
 
 .utmp
 Tools/.stt_cache.json
+
+# git worktrees made by Claude Code workflows
+/.claude/worktrees/
