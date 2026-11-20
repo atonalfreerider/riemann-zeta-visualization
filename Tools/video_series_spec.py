@@ -2002,13 +2002,14 @@ GRH7 = dict(
              actions=[at("outside", tw("gt.ghost", 1, 1)), at("victims", tw("gt.a", .2, 2)),
                       say("victims of the topology", "point evaluation is continuous only inside the strip")]),
         dict(text="The primes' side doesn't depend on a, and the trace formula, he writes, holds for every width, however thin.",
-             camera=G(GT0, T_STRIP, T_BOTH, span=3),
+             camera=G(GT0, (T_STRIP, T_STRIP), (T_BOTH, T_BALANCE), span=3, hold="{trace}"),
              actions=[tw("gt.ghost", 0, 1), tw("gt.a", .45, 1.5), at("trace", tw("gt.balance", 1, 1.2)),
                       at("every", tw("gt.a", .05, "{every~end}")), at("every", tw("gt.verdict", 1, 1.5)),
                       say("the same for every a", "primes (the loops)  =  zeros in the strip,  for every a > 0")]),
         dict(text="Now suppose a zero sat at three quarters. In a wide strip it is counted; in a narrow one it drops out, and the "
                   "two sides could no longer balance. So, if every step holds, no zero can sit off the line.",
-             camera=G(GT0, T_BOTH),
+             # in a tall frame the strip and the balance do not fit side by side: watch the ghost drop out, then the beam tip
+             camera=G(GT0, (T_BOTH, T_STRIP), (T_BOTH, T_BALANCE), span=2, hold="{balance}"),
              actions=[tw("gt.verdict", 0, .5), at("suppose", tw("gt.a", .45, 1)), at("suppose", tw("gt.ghost", 1, 1)),
                       at("narrow", tw("gt.a", .1, 2.5)), at("balance", tw("gt.verdict", 1, 1)),
                       say("a ghost would tip the balance", "counted for a > ¼, dropped for a < ¼")]),
@@ -2019,7 +2020,7 @@ GRH7 = dict(
                       say("why ½", "|x|<sup>½</sup>|y|<sup>½</sup> on the diagonal:  |x| · d<sup>×</sup>x = dx  (his §1.2.3)")]),
         dict(text="Weil's positivity criterion isn't used, he writes. Weil showed that a sign for every test function is "
                   "equivalent to the hypothesis; the test functions Masullo's trace formula needs exclude Weil's positive ones.",
-             camera=G(GT0, T_BOTH),
+             camera=G(GT0, (T_BOTH, T_STRIP)),
              actions=[say("no positivity, he writes", "his trace formula needs φ = 0 on norm 1;  Weil's ψ ∗ ψ̃ cannot vanish there")],
              pause=1.4),
     ])
