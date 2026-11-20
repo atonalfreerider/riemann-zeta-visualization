@@ -2193,19 +2193,19 @@ public class ExperimentsRenderTest
         Tw("gp.needles", 0); Tw("gp.turns", 1); Tw("gp.lift", 1);
         yield return GShot("SA2-root-X-turns-lifted-into-rings", gp, -31f, 31f, -31f, 31f, 28f);
         Tw("gw.chart", 1); Tw("gw.band", 1); Tw("gw.exact", 1); Tw("gw.pred", 1); Tw("gw.k", 10000); Tw("gw.upto", 18.42f);
-        yield return GShot("SA3-the-wobble-from-the-primes-and-from-the-zeros", gw, 14f, 78f, -24f, 25f);
+        yield return GShot("SA3-the-wobble-from-the-primes-and-from-the-zeros", gw, 9.5f, 86f, -27f, 21f);
         Tw("gw.chain", 1); Tw("gw.disc", 1); Tw("gw.shadow", 1); Tw("gw.logx", 6f); Tw("gw.labels", 1);
-        yield return GShot("SA4-the-zeros-chain-in-its-disc", gw, -17f, 42f, -21f, 21f);
-        Tw("gw.labels", 0); Tw("gw.ghost", 1); Tw("gw.ghostcurve", 1); Tw("gw.pred", 0); Tw("gw.logx", 8.5f); Tw("gw.upto", 8.5f);
-        yield return GShot("SA5-a-zero-at-three-quarters-breaks-out", gw, -17f, 42f, -21f, 21f);
+        yield return GShot("SA4-the-zeros-chain-in-its-disc", gw, -20f, 53f, -27f, 21f);
+        Tw("gw.labels", 0); Tw("gw.ghost", 1); Tw("gw.ghostcurve", 1); Tw("gw.pred", 0); Tw("gw.logx", 5.6f); Tw("gw.upto", 6.5f);
+        yield return GShot("SA5-a-zero-at-three-quarters-breaks-out", gw, -32f, 53f, -32f, 32f);
         Tw("gw.mirror", 1); Tw("gw.turn", 1); Tw("gw.flip", 1);
-        yield return GShot("SA6-the-two-mirrors-on-the-line", gw, 2f, 38f, 47f, 97f);
+        yield return GShot("SA6-the-two-mirrors-on-the-line", gw, -8f, 42.5f, 44f, 91f);
         Tw("gw.mghost", 1);
-        yield return GShot("SA7-the-two-mirrors-off-the-line", gw, 2f, 38f, 47f, 97f);
+        yield return GShot("SA7-the-two-mirrors-off-the-line", gw, -8f, 42.5f, 44f, 91f);
         Tw("gw.schoen", 1);
-        yield return GShot("SA8-schoenfelds-band", gw, 96f, 148f, -21f, 24f);
+        yield return GShot("SA8-schoenfelds-band", gw, 97.5f, 147f, -19f, 19.5f);
         Tw("gw.hours", 1);
-        yield return GShot("SA9-E8s-eight-hours", gw, 168f, 220f, -21f, 24f);
+        yield return GShot("SA9-E8s-eight-hours", gw, 167f, 229f, -19f, 19.5f);
         sacks.ClearExperiments();
 
         // SB. y² = x³ + 1 over F_p: E8's clock, Frobenius on the hexagonal lattice, the wound line, the counts, the powers
@@ -2222,6 +2222,12 @@ public class ExperimentsRenderTest
         yield return GShot("SB5-the-counts-in-their-band", gc, 134f, 186f, -23f, 27f);
         Tw("gc.powers", 1); Tw("gc.k", 12); Tw("gc.ghost", 1);
         yield return GShot("SB6-frobenius-raised-to-powers", gc, 222f, 282f, -18f, 18f);
+        Run("exp:grh:maximal");
+        Tw("gm.max", 1); Tw("gm.p", 11); Tw("gm.sq", 1);
+        yield return GShot("SB7-a-maximal-curve-over-F121", gc, 306f, 354f, -23f, 24f);
+        Run("exp:grh:zetaline");
+        Tw("gz.line", 1); Tw("gz.zeros", 12); Tw("gc.wind", 1); Tw("gc.line", 1);
+        yield return GShot("SB8-zetas-own-line-beside-the-wound-circle", gc, 53f, 132f, -46f, 37f);
         sacks.ClearExperiments();
 
         // SC. Bombieri–Stepanov's stacks against the pole, a repeated root, the note's chain of lifts, the dictionary
