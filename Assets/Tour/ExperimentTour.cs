@@ -604,6 +604,7 @@ public partial class TourDirector
             case "callwheel":
             case "callvertex":
             case "callmw":
+            case "callgrh":
             {
                 string[] o = A(3).Split(',');
                 float Of(int i, float d) => o.Length > i && float.TryParse(o[i], NumberStyles.Float, CultureInfo.InvariantCulture, out float v) ? v : d;
@@ -641,6 +642,7 @@ public partial class TourDirector
                     "callwheel" => sacks.CoxeterWheelTrace((int)num),
                     "callvertex" => sacks.LiveChainVertex((int)num),
                     "callmw" => sacks.MarbleWorldPoint(A(2)),
+                    "callgrh" => sacks.GrhPoint(A(2)),
                     _ => c + ParseVector(A(2)),
                 };
                 sacks.ExpCallout(target, dir, text, col, Of(2, .12f));
@@ -702,6 +704,15 @@ public partial class TourDirector
             case "pwinit": sacks.ExpPathWorld(); break;
             // the Sacks spiral with every number's square, its fin turned by the zeros (SacksSquareWorld.cs); parameters sq.*
             case "sqinit": sacks.ExpSquareWorld(); break;
+            // the segments on the claimed proof of the Riemann Hypothesis (SacksGrh*.cs): exp:grh:WORLD to set a world up
+            // (wobble, curve, stacks, spiral), exp:grh:VERB[:ARGS…] for a world's own verbs; parameters eased with exp:tw
+            case "grh":
+            {
+                string[] ga = new string[Mathf.Max(0, p.Length - 3)];
+                for (int i = 0; i < ga.Length; i++) ga[i] = A(i + 3);
+                sacks.GrhCommand(A(2).ToLowerInvariant(), ga);
+                break;
+            }
             // the coil assembled from the path's arrows over the zeros module's funnel (SacksFunnelWorld.cs)
             case "fwinit": sacks.ExpFunnelWorld(); break;
             // the games' marble language (SacksMarbleWorld.cs): exp:mwinit · exp:mwshow:SLOT:N:X,Y[,Z][:SCALE][:nodigits][:beside]
