@@ -1965,7 +1965,7 @@ GRH6 = dict(
         dict(text="And the zeros predict a bias you can see: the hours one and nineteen, where the squares of primes land, run "
                   "behind the other six.",
              camera=G(GW0, W_HOURS),
-             actions=[at("hours", call("grh", "wobble/hours:mean", .5, -.8, "hours 1 and 19:  the squares", col=RED)),
+             actions=[at("hours", call("grh", "wobble/hours=mean", .5, -.8, "hours 1 and 19:  the squares", col=RED)),
                       say("Chebyshev's bias", "every square of a prime lands on hour 1 or 19")]),
         dict(text="Proved, these would be guarantees. Until the Lean files are checked, they are what they have been for a "
                   "hundred and sixty-seven years: predictions.",

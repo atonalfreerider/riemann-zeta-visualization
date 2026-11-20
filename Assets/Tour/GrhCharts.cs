@@ -112,7 +112,8 @@ public partial class SacksSpiral
             if (x < c.X0 - 1e-9 || x > c.X1 + 1e-9) continue;
             ExpLine(c.Root, "tick", .05f, GrhAxis, Factory.NoGlow, new[] { c.P(x, c.Y0), c.P(x, c.Y0) + Vector3.down * tick });
             string t = label(x);
-            if (!string.IsNullOrEmpty(t)) ExpLabelWide(c.Root, t, c.P(x, c.Y0) + Vector3.down * (tick + .55f * labelSize), labelSize, GrhAxis);
+            // a label's em is size × LabelBoost / 10 world units: sit it one em below the tick
+            if (!string.IsNullOrEmpty(t)) ExpLabelWide(c.Root, t, c.P(x, c.Y0) + Vector3.down * (tick + .07f * labelSize * LabelBoost), labelSize, GrhAxis);
         }
     }
 
@@ -126,7 +127,7 @@ public partial class SacksSpiral
             ExpLine(c.Root, "tick", .05f, GrhAxis, Factory.NoGlow, new[] { c.P(c.X0, y), c.P(c.X0, y) + Vector3.left * tick });
             string t = label(y);
             if (!string.IsNullOrEmpty(t))
-                ExpLabelWide(c.Root, t, c.P(c.X0, y) + Vector3.left * (tick + .3f * labelSize), labelSize, col, TextAlignmentOptions.Right);
+                ExpLabelWide(c.Root, t, c.P(c.X0, y) + Vector3.left * (tick + .04f * labelSize * LabelBoost), labelSize, col, TextAlignmentOptions.Right);
         }
     }
 

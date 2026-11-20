@@ -61,11 +61,14 @@ public partial class SacksSpiral
         Debug.LogWarning($"exp:grh: no world takes the verb '{verb}'");
     }
 
-    /// <summary>A point for a callout, WORLD/PART (e.g. wobble/tip, curve/alpha, stacks/pole, spiral/n:97).</summary>
+    /// <summary>A point for a callout, WORLD/PART (e.g. wobble/tip, curve/lattice/alpha, stacks/inf, spiral/n=97: '=' stands for the
+    /// part's own ':').</summary>
     public Vector3 GrhPoint(string what)
     {
         int k = what.IndexOf('/');
         string world = (k < 0 ? what : what.Substring(0, k)).ToLowerInvariant(), part = k < 0 ? "" : what.Substring(k + 1);
+        // actions are split at ':', so a script writes a part's own colons as '=' (exp:callgrh:wobble/hours=mean:…)
+        part = part.Replace('=', ':');
         return world switch
         {
             "wobble" => GrhWobblePoint(part),
