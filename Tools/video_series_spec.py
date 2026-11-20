@@ -1765,11 +1765,11 @@ GRH1 = dict(
                   "seventeen hundred.",
              camera=G(GW0, W_SCHOEN),
              actions=["exp:snap", tw("gw.schoen", 1, 1), tw("gw.schoenx", 7.9, 0), at("every", tw("gw.schoenx", 18.42, "{every~billion}")),
-                      say("if RH:  |π(x) − li(x)| < √x log x / 8π  (x ≥ 2657)", "x = 10<sup>9</sup>:  li(x) = 50 849 235 ± 26 075;  π(x) = 50 847 534")]),
+                      say("if RH:  π(x) within √x log x / 8π of li(x)  (x ≥ 2657)", "x = 10<sup>9</sup>:  li(x) = 50 849 235 ± 26 075;  π(x) = 50 847 534")]),
         dict(text="Alpöge's road starts in a finite field. Masullo's road starts with the primes as loops. Both work with one "
                   "formula.",
              camera=G(GV0, V_CARD[1]),
-             actions=["exp:snap", tw("gv.card1", 1, .8), at("road", tw("gv.card1", 2, 1.5)), at("road#2", tw("gv.card1", 3, 1.5)),
+             actions=["exp:snap", tw("gv.card0", 0, .6), tw("gv.card1", 1, .8), at("road", tw("gv.card1", 2, 1.5)), at("road#2", tw("gv.card1", 3, 1.5)),
                       say("two roads", "a finite field, and loops")],
              pause=1.4),
     ])
@@ -1813,7 +1813,7 @@ GRH2 = dict(
                       at("disc", tw("gw.band", 1, 1.5)),
                       at("zero#2", tw("gw.pred", 0, 1)), at("zero#2", tw("gw.ghost", 1, 1)), at("zero#2", tw("gw.ghostcurve", 1, 1)),
                       at("zero#2", tw("gw.logx", 5.6, "{zero#2~end}", "linear")),
-                      say("the disc:  Σ 2/|ρ|² = 2 + γ − log 4π = 0.0462", "a zero at ¾ + 14.13i:  out of the band by X ≈ 205")]),
+                      say("the disc:  Σ 2/(¼ + γ²) = 2 + γ − log 4π = 0.0462", "a zero at ¾ + 14.13i:  out of the band by X ≈ 205")]),
         dict(text="Both proofs claim that never happens, from opposite sides: Alpöge's bounds the primes' side by a square "
                   "root; Masullo's makes the zeros' side blind to anything off the line.",
              camera=G(GW0, W_CHAINCHART, W_CHART, span=5),
@@ -1853,7 +1853,7 @@ GRH3 = dict(
              camera=G(GC0, C_LATTICE, C_COUNTS, span=3, hold="{wobble}"),
              actions=["exp:uncall", at("never", tw("gc.pstep", 0, 0)), at("never", tw("gc.pstep", 22, "{never~wobble}", "linear")),
                       at("wobble", tw("gc.counts", 1, 1)), at("wobble", tw("gc.countsx", 1000, "{wobble~end}", "linear")),
-                      say("|a| ≤ 2√p", "Hasse, 1930s:  the Riemann Hypothesis for elliptic curves over finite fields")]),
+                      say("−2√p ≤ a ≤ 2√p", "Hasse, 1930s:  the Riemann Hypothesis for elliptic curves over finite fields")]),
         dict(text="Wind the critical line onto the circle of radius root p, one turn for every two pi over log p of height: "
                   "the curve's zeta zeros all land on the point and its mirror image. On the line, repeating forever.",
              camera=G(GC0, C_LINE, C_LATTICE, span=6, hold="{curves}"),
@@ -2049,7 +2049,7 @@ GRH8 = dict(
         dict(text="Where they meet: Weil's explicit formula, theta functions, every Hecke character at once, and the Riemann "
                   "Hypothesis over finite fields, Weil's and Deligne's, as a guide.",
              camera=G(GV0, V_CARD[2]),
-             actions=["exp:snap", tw("gv.card2", 1, .5), at("where", tw("gv.card2", 5, "{where~end}", "linear")),
+             actions=["exp:snap", tw("gv.card1", 0, .6), tw("gv.card2", 1, .5), at("where", tw("gv.card2", 5, "{where~end}", "linear")),
                       say("where they meet", "")]),
         dict(text="Where they stand: one is code a computer can check; nobody outside has yet confirmed it builds, or that its "
                   "last theorem is the hypothesis. The other is pages a person can read, with its last chapter still to be "
