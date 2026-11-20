@@ -56,6 +56,20 @@ scripting vocabulary, and [docs/narration-script.md](docs/narration-script.md) f
 | ![09-qrh](docs/gifs/09-qrh.gif) | ![09-qrh](docs/screenshots/09-qrh.png) | **9. 2026: A Wall at Seven Eighths.** OpenAI's AI-generated, Lean-checked claim that no collision strays past 7/8 (or below 1/8), its status, and the open gap where the hypothesis still lives. |
 | ![10-outro](docs/gifs/10-outro.gif) | ![10-outro](docs/screenshots/10-outro.png) | **10. Written Into the Universe.** Straight back to the Sacks spiral on its saddle; the zeta trail rises from the centre, each collision sends its wave along the spiral, and the waves settle onto the saddle as one master wave that spikes at every prime (a picture, not a result). It ends on the graph view, ready to explore. |
 
+## The claimed proof of November 2026, in six short videos
+
+On 20 November 2026 Levent Alpöge posted a short note saying that he and Claude have proved the Riemann Hypothesis and
+the Generalized Riemann Hypothesis, with a Lean formalization that, when these videos were made, nobody outside his
+circle had checked. Six narrated vertical videos (side menu ▸ **Experiments**, ids `grh1` … `grh6`) draw the geometry the
+argument grows from and what the primes would gain if it holds, and keep the note's own claims apart from established
+mathematics: the note's weighted prime sum on the Sacks spiral and its band ±0.0462√X; the curve y² = x³ + 1 over F<sub>p</sub>
+on E8's clock, with Frobenius on the hexagonal lattice and the critical line wound onto the circle of radius √p;
+Bombieri–Stepanov's stacks of √q rings against a single pole; the note's chain of √X theta lifts, as the note states it;
+the zeros' chain, one turning arrow per zero, which predicts the note's sum from the primes to 10⁸ and breaks out of its
+band if one zero leaves the line; and E8's eight hours under the generalized hypothesis. The script, with every number
+checked, is [docs/experiments/grh-script.md](docs/experiments/grh-script.md); the segments are listed in
+[docs/TOUR.md](docs/TOUR.md).
+
 ## Games: numbers to take apart
 
 Four games in the model lab, on the desktop, on a touch screen and in VR (side menu **M** ▸ **GAMES**, or the VR dock's

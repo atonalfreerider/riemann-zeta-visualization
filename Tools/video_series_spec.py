@@ -1800,7 +1800,9 @@ GRH2 = dict(
                   "together: zero point zero four six two. A zero at three quarters would break out just after X passes two "
                   "hundred.",
              camera=G(GW0, W_CHAINCHART),
-             actions=[tw("gw.logx", 4.6, 1.5), tw("gw.upto", 18.42, 0), at("disc", tw("gw.disc", 1, 1.5)), at("disc", tw("gw.band", 1, 1.5)),
+             # at X = 1 every arrow points the same way: the chain straightens out and reaches exactly to the disc's rim
+             actions=[tw("gw.upto", 18.42, 0), at("line", tw("gw.logx", 0, "{line~disc}")), at("disc", tw("gw.disc", 1, 1.5)),
+                      at("disc", tw("gw.band", 1, 1.5)),
                       at("zero#2", tw("gw.pred", 0, 1)), at("zero#2", tw("gw.ghost", 1, 1)), at("zero#2", tw("gw.ghostcurve", 1, 1)),
                       at("zero#2", tw("gw.logx", 5.6, "{zero#2~end}", "linear")),
                       say("the disc:  Σ 2/|ρ|² = 2 + γ − log 4π = 0.0462", "a zero at ¾ + 14.13i:  out of the band by X ≈ 205")]),

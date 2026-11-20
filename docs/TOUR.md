@@ -109,6 +109,28 @@ that names it (`@word|exp:…`, from the narration's word timings, or estimated 
 | Lamps and spokes | `xz4` | three coils; all 10 500 coils at the tops of 7 and 6; a ring climbing the axis draws the comb (7, 8, 9 lit; 6, 10, 12 dark); the comb spun slowly, its sweep left behind, into rings; the eight characters at the height of 7, turned back and chained (they line up only for hour 7); the eight fans (49 on hour 19; 11 and 41 on hour 11) |
 | 240 roots, infinitely many numbers | `xz5` | E8's 240 roots; its clock of 30 hours; the spiral of numbers greyed out with hour 7's arm (7, 37, 67, 97, 127) and hour 6's; the wheel tilting into the tower of shells n = 1 … 7, turning; the cubes of every floor (1; 1, 8; 1, 27; 1, 8, 64; 1, 125; 1, 8, 27, 216; 1, 343); arcs carrying each shell's cube to its multiples; a prime's shell the fewest, every extra cube a divisor; 240 ζ(s) ζ(s − 3) |
 
+**The claimed proof (November 2026).** Six short vertical videos on Levent Alpöge's note of 20 November 2026, which
+claims a proof of the Riemann Hypothesis and of the Generalized Riemann Hypothesis with Claude, formalized in Lean and not
+yet checked by anyone outside (footnote on the first and last lines). They are written in
+[`Tools/video_series_spec.py`](../Tools/video_series_spec.py) like the long-form segments; their script, with the
+numbers checked, is [`experiments/grh-script.md`](experiments/grh-script.md). They are kept off the VR dock.
+
+| Segment | Id | What it shows |
+|---|---|---|
+| A claimed proof | `grh1` | the home view and the claim's status; the Sacks spiral to 900 with needles of weight log p · (X/n − 1) on the prime powers up to X (the note's sum), its running total against X log X − (1 + γ)X; the wobble ÷ √X from the primes to 10⁸ inside the band ±0.0462 = 2 + γ − log 4π; the spiral's √X turns lifted into rings |
+| The shadow over a finite field | `grh2` | y² = x³ + 1 counted mod p on E8's clock: p + 1 points on hours 11, 17, 23, 29; on 1, 7, 13, 19 Frobenius as the Eisenstein integer of norm p on the hexagonal lattice (p = 7: α = −2 − √3 i, 12 points); |a| ≤ 2√p for every p < 1000; the critical line wound onto the circle of radius √p, its zeros landing on α and ᾱ; Frobenius raised to powers, turning on the unit circle (a ghost spirals out); ζ's own zeros on a straight line, never repeating |
+| Stacks of root q rings | `grh3` | Bombieri–Stepanov over F₄₉: the 47 points with 7 rings each against the single pole at ∞ (483): N ≤ 70, truth 48; over F₁₆₉ 13 rings, N ≤ 208, truth 192; Frobenius x ↦ x^q; a root repeated m times, flat to order m |
+| A chain of root X lifts | `grh4` | the note's claim as it states it: theta lifts U(X₀) → U(X₁) → … as a chain whose links each add one ring; √X links (Claude's suggestion, per the note); the dictionary between F_q and ℤ; the Sacks spiral's √X turns lifted into rings, a picture of the count |
+| The zeros' chain | `grh5` | the zeros' chain: one arrow 2/\|ρ\|² per zero, turned by γ · log X, its tip's height the wobble ÷ √X; from the primes and from 10 000 zeros to 10⁸; the disc of radius 0.0462; the half turn about ½ and the mirror, which agree on the line (ρ(1 − ρ) = \|ρ\|²) and split off it; a zero at ¾ breaking out by X ≈ 205; Schoenfeld's band and π(10⁹) |
+| E8's clock under the generalized hypothesis | `grh6` | E8's eight gold hours; (π(x; 30, a) − li(x)/8) ÷ (√x/log x) for each hour to 10⁸; hours 1 and 19 behind (Chebyshev's bias); the home view |
+
+Their worlds: `exp:grh:wobble` (`gw.*`, [`SacksGrhWobble.cs`](../Assets/Tour/SacksGrhWobble.cs)), `exp:grh:curve`
+(`gc.*`, [`SacksGrhCurve.cs`](../Assets/Tour/SacksGrhCurve.cs)), `exp:grh:stacks` (`gs.*`,
+[`SacksGrhStacks.cs`](../Assets/Tour/SacksGrhStacks.cs)), `exp:grh:spiral` (`gp.*`,
+[`SacksGrhSpiral.cs`](../Assets/Tour/SacksGrhSpiral.cs)) and `exp:grh:zetaline` (`gz.*`), each driven by `exp:tw`, with
+callouts `exp:callgrh:WORLD/PART:…` ([`SacksGrh.cs`](../Assets/Tour/SacksGrh.cs)). Their data is
+`Assets/Tour/GrhData.cs`, written by [`Tools/grh_data.py`](../Tools/grh_data.py).
+
 Their actions add callouts, `exp:callKIND:TARGET:DX,DY[,FRAC[,RRGGBB]]:TEXT`: a label with an arrow that grows to the
 target, blooms white as it lands and rings it (KIND `num`, `wave`, `fun`, `fold`, `e8`, `bar`, `wheel`, `vertex`,
 `clock`, `clockend`, `zeta`, `chain`, `nw`, `path`, `pathzeta`, `hand`, `block`, `at`; DX,DY is the label's direction on the screen, and 0,0 picks one away from the

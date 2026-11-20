@@ -5481,6 +5481,735 @@
           "pause": 1.6
         }
       ]
+    },
+    {
+      "id": "grh1",
+      "title": "A claimed proof",
+      "subtitle": "the Riemann Hypothesis, and the square root it needs",
+      "setup": [
+        "exp:stage",
+        "exp:backdrop:off"
+      ],
+      "lines": [
+        {
+          "id": "grh1_01",
+          "text": "On November twentieth, 2026, the mathematician Levent Alpöge posted a short note. He believes that he and Claude, an AI, have proved the Riemann Hypothesis, and the generalized one with it.",
+          "camera": "home_orbit",
+          "actions": [
+            "exp:home:240:line",
+            "exp:say:a claimed proof|the Riemann Hypothesis and its generalization, with Claude",
+            "exp:snap"
+          ],
+          "pause": 0.8,
+          "footnote": "L. Alpöge, “Remark”, posted 20 Nov 2026 · Lean files in 14 parts · not yet checked by anyone outside"
+        },
+        {
+          "id": "grh1_02",
+          "text": "The proof is written in Lean, a language a computer can check line by line. So far nobody outside has checked it. So this is a claim. Here is the geometry behind it.",
+          "camera": "home_orbit",
+          "actions": [
+            "exp:say:written in Lean|every step machine-checkable;  not yet checked by anyone outside"
+          ],
+          "pause": 0.8,
+          "footnote": "L. Alpöge, “Remark”, posted 20 Nov 2026 · Lean files in 14 parts · not yet checked by anyone outside"
+        },
+        {
+          "id": "grh1_03",
+          "text": "First, what it would pin down. Weigh every prime power n up to X by log p, times X over n, minus one, and add them up.",
+          "camera": "orbit:on=centre;at=60500.0,0.0,0;fit=182.4,102.6^64.5,114.7;el=89.5>52;az=-90;spin=0;raise=0.035^0.045;span=6",
+          "actions": [
+            "exp:stage",
+            "exp:backdrop:off",
+            "exp:grh:spiral",
+            "exp:tw:gp.x:900:0",
+            "exp:tw:gp.dots:0:0",
+            "exp:tw:gp.curve:0:0",
+            "exp:tw:gp.turns:0:0",
+            "exp:tw:gp.needles:0:0",
+            "exp:tw:gp.h:1:0",
+            "exp:tw:gp.hud:0:0",
+            "exp:tw:gp.lift:0:0",
+            "exp:tw:gp.ring:1.1:0",
+            "exp:grh:wobble",
+            "exp:tw:gw.chain:0:0",
+            "exp:tw:gw.k:0:0",
+            "exp:tw:gw.logx:4.605:0",
+            "exp:tw:gw.disc:0:0",
+            "exp:tw:gw.trail:0:0",
+            "exp:tw:gw.ghost:0:0",
+            "exp:tw:gw.chart:0:0",
+            "exp:tw:gw.band:0:0",
+            "exp:tw:gw.exact:0:0",
+            "exp:tw:gw.pred:0:0",
+            "exp:tw:gw.ghostcurve:0:0",
+            "exp:tw:gw.shadow:0:0",
+            "exp:tw:gw.upto:18.6:0",
+            "exp:tw:gw.hud:0:0",
+            "exp:tw:gw.labels:0:0",
+            "exp:tw:gw.mirror:0:0",
+            "exp:tw:gw.turn:0:0",
+            "exp:tw:gw.flip:0:0",
+            "exp:tw:gw.mghost:0:0",
+            "exp:tw:gw.schoen:0:0",
+            "exp:tw:gw.schoenx:18.42:0",
+            "exp:tw:gw.hours:0:0",
+            "exp:tw:gw.hoursx:18.42:0",
+            "exp:snap",
+            "exp:tw:gp.dots:1:1.2",
+            "exp:tw:gp.x:40:0",
+            "exp:tw:gp.hud:1:1",
+            "delay:2.54:exp:tw:gp.needles:1:1.5",
+            "delay:2.54:exp:tw:gp.x:900:6.62:geo",
+            "exp:say:the note's weighted prime sum|each prime power n ≤ X weighs  log p · (X/n − 1):  tall near 1, nothing at X"
+          ],
+          "pause": 0.8,
+          "caption": "First, what it would pin down. Weigh every prime power n up to X by log p, times X over n, {−1|minus one}, and add them up."
+        },
+        {
+          "id": "grh1_04",
+          "text": "The total is X log X, minus one plus Euler's gamma, times X, plus a wobble. The note works with exactly this sum.",
+          "camera": "orbit:on=centre;at=60500.0,0.0,0;fit=182.4,102.6^64.5,114.7;el=52;az=-90;spin=0;raise=0.035^0.045",
+          "actions": [
+            "exp:say:Σ Λ(n)(X/n − 1)  =  X log X − (1 + γ)X  +  a wobble|the sum in the note's timeline, step 5"
+          ],
+          "pause": 0.8,
+          "caption": "The total is X log X, {−1|minus one} plus Euler's {γ|gamma}, times X, plus a wobble. The note works with exactly this sum."
+        },
+        {
+          "id": "grh1_05",
+          "text": "The Riemann Hypothesis says the wobble never passes zero point zero four six times the square root of X. Counted from every prime up to a hundred million, it stays within about half of that.",
+          "camera": "orbit:on=centre;at=56546.0,0.5,0;fit=144.2,81.1^65.6,116.7;el=89.5;az=-90;spin=0;raise=0.035^0.045",
+          "actions": [
+            "exp:tw:gp.hud:0:0.5",
+            "exp:snap",
+            "exp:tw:gw.chart:1:0.8",
+            "delay:2.08:exp:tw:gw.band:1:1.2",
+            "delay:6.48:exp:tw:gw.upto:0.69:0",
+            "delay:6.48:exp:tw:gw.exact:1:0.4",
+            "delay:6.48:exp:tw:gw.upto:18.42:5.43",
+            "delay:2.08:exp:callgrh:wobble/band:0.3,1,0.12,ffffff:±0.0462 √X:  the hypothesis",
+            "exp:say:the wobble ÷ √X, for X up to 10<sup>8</sup>|if RH:  always inside ±0.0462 = 2 + γ − log 4π"
+          ],
+          "pause": 0.8,
+          "caption": "The Riemann Hypothesis says the wobble never passes {0.046|zero point zero four six} times the square root of X. Counted from every prime up to {100 million|a hundred million}, it stays within about half of that."
+        },
+        {
+          "id": "grh1_06",
+          "text": "And the note's key line: to prove it, chain together about root X theta lifts, each standing in for a repeated root. Why a square root? That's the story of the next five videos.",
+          "camera": "orbit:on=centre;at=60500.0,0.0,0;fit=182.4,102.6^64.5,114.7;el=60>30;az=-90;spin=0;raise=0.035^0.045;span=8",
+          "actions": [
+            "exp:uncall",
+            "exp:snap",
+            "exp:tw:gp.needles:0:1",
+            "exp:tw:gp.curve:1:1",
+            "delay:2.76:exp:tw:gp.turns:1:1.5",
+            "delay:7.94:exp:tw:gp.lift:1:4.36",
+            "exp:say:the note's key line|a chain of about √X theta lifts, each like a repeated root  (√X: Claude's suggestion)"
+          ],
+          "pause": 1.4
+        }
+      ]
+    },
+    {
+      "id": "grh2",
+      "title": "The shadow over a finite field",
+      "subtitle": "where the Riemann Hypothesis is a theorem",
+      "setup": [
+        "exp:stage",
+        "exp:backdrop:off",
+        "exp:grh:zetaline",
+        "exp:tw:gz.line:0:0",
+        "exp:tw:gz.zeros:0:0",
+        "exp:grh:curve",
+        "exp:tw:gc.clock:0:0",
+        "exp:tw:gc.sort:0:0",
+        "exp:tw:gc.counts1:0:0",
+        "exp:tw:gc.lattice:0:0",
+        "exp:tw:gc.p:7:0",
+        "exp:tw:gc.pstep:-1:0",
+        "exp:tw:gc.drop:0:0",
+        "exp:tw:gc.wind:0:0",
+        "exp:tw:gc.counts:0:0",
+        "exp:tw:gc.countsx:0:0",
+        "exp:tw:gc.powers:0:0",
+        "exp:tw:gc.k:0:0",
+        "exp:tw:gc.ghost:0:0"
+      ],
+      "lines": [
+        {
+          "id": "grh2_01",
+          "text": "The argument descends from a world where the Riemann Hypothesis is a theorem. Take the curve y squared equals x cubed plus one, and count its solutions mod a prime p.",
+          "camera": "orbit:on=centre;at=58000.0,0.0,0;fit=158.9,89.4^56.2,99.9;el=89.5;az=-90;spin=0;raise=0.035^0.045",
+          "actions": [
+            "exp:snap",
+            "exp:tw:gc.clock:1:2",
+            "exp:say:a curve over a finite field|y² = x³ + 1:  its points (x, y) mod p"
+          ],
+          "pause": 0.8
+        },
+        {
+          "id": "grh2_02",
+          "text": "Put each prime on E8's clock of thirty hours. On the gold hours eleven, seventeen, twenty-three and twenty-nine, the curve has exactly p plus one points. Every time.",
+          "camera": "orbit:on=centre;at=58000.0,0.0,0;fit=158.9,89.4^56.2,99.9;el=89.5;az=-90;spin=0;raise=0.035^0.045",
+          "actions": [
+            "delay:4.34:exp:tw:gc.sort:1:1.5",
+            "delay:8.12:exp:tw:gc.counts1:1:1.2",
+            "exp:say:E8's clock:  p mod 30|hours 11, 17, 23, 29:  exactly p + 1 points"
+          ],
+          "pause": 0.8,
+          "caption": "Put each prime on E8's clock of {30|thirty} hours. On the gold hours {11|eleven}, {17|seventeen}, {23|twenty-three} and {29|twenty-nine}, the curve has exactly p plus one points. Every time."
+        },
+        {
+          "id": "grh2_03",
+          "text": "On the hours one, seven, thirteen and nineteen it wobbles: p plus one, minus a. And a lives on the hexagonal lattice: the curve picks out one of the lattice points at distance root p from the centre, and a is twice its x.",
+          "camera": "orbit:on=centre;at=58000.0,0.0,0>58080.0,-2.0,0;fit=158.9,89.4>188.3,105.9^56.2,99.9>66.6,118.4;el=89.5;az=-90;spin=0;raise=0.035^0.045;span=3;hold=7.31",
+          "actions": [
+            "delay:7.31:exp:tw:gc.lattice:1:1.5",
+            "delay:14.17:exp:tw:gc.drop:1:1.2",
+            "exp:say:hours 1, 7, 13, 19:  p + 1 − a|a = 2 · (x of the lattice point the curve picks at distance √p)"
+          ],
+          "pause": 0.8,
+          "caption": "On the hours {1|one}, {7|seven}, {13|thirteen} and {19|nineteen} it wobbles: p plus one, minus a. And a lives on the hexagonal lattice: the curve picks out one of the lattice points at distance root p from the centre, and a is twice its x."
+        },
+        {
+          "id": "grh2_04",
+          "text": "For seven, the point sits at x equals minus two: a is minus four, and the curve has twelve points.",
+          "camera": "orbit:on=centre;at=58080.0,-2.0,0;fit=188.3,105.9^66.6,118.4;el=89.5;az=-90;spin=0;raise=0.035^0.045",
+          "actions": [
+            "delay:1.11:exp:callgrh:curve/lattice/alpha:-0.6,-0.8,0.12,ffd973:α = −2 − √3 i:  |α|² = 7",
+            "delay:5.83:exp:callgrh:curve/lattice/foot:0.7,0.6,0.12,ffffff:x = −2:  a = −4,  #E = 7 + 1 + 4 = 12",
+            "exp:say:p = 7|#E(F<sub>7</sub>) = 7 + 1 − (−4) = 12"
+          ],
+          "pause": 0.8,
+          "caption": "For seven, the point sits at x equals {−2|minus two}: a is {−4|minus four}, and the curve has {12|twelve} points."
+        },
+        {
+          "id": "grh2_05",
+          "text": "A point on the circle is never farther out than the circle. So the wobble is at most two root p: the Riemann Hypothesis for this curve, proved by Helmut Hasse in 1933.",
+          "camera": "orbit:on=centre;at=58080.0,-2.0,0>58160.0,2.0,0;fit=188.3,105.9>147.1,82.8^66.6,118.4>53.3,94.8;el=89.5;az=-90;spin=0;raise=0.035^0.045;span=3;hold=4.58",
+          "actions": [
+            "exp:uncall",
+            "delay:1.63:exp:tw:gc.pstep:0:0",
+            "delay:1.63:exp:tw:gc.pstep:22:2.95:linear",
+            "delay:4.58:exp:tw:gc.counts:1:1",
+            "delay:4.58:exp:tw:gc.countsx:1000:6.54:linear",
+            "exp:say:|a| ≤ 2√p|Hasse, 1933:  the Riemann Hypothesis for elliptic curves over F<sub>p</sub>"
+          ],
+          "pause": 0.8
+        },
+        {
+          "id": "grh2_06",
+          "text": "Why call it the Riemann Hypothesis? Wind the critical line onto the circle of radius root p, one turn for every two pi over log p of height. The curve's zeta zeros all land on the two lattice points: on the line, repeating forever.",
+          "camera": "orbit:on=centre;at=58081.0,0.0,0>58080.0,-2.0,0;fit=341.3,192.0>188.3,105.9^120.7,214.6>66.6,118.4;el=89.5;az=-90;spin=0;raise=0.035^0.045;span=6;hold=2.48",
+          "actions": [
+            "exp:tw:gc.pstep:-1:0",
+            "exp:tw:gc.p:7:0",
+            "exp:tw:gc.drop:0:0.8",
+            "delay:2.48:exp:tw:gc.wind:1:7.78",
+            "exp:say:the critical line, wound|s → p<sup>s</sup> takes Re s = ½ onto |z| = √p;  the zeros: p<sup>s</sup> = α or ᾱ"
+          ],
+          "pause": 0.8
+        },
+        {
+          "id": "grh2_07",
+          "text": "Over the field of p squared elements, p cubed, and on up, the point is raised to powers: on the circle it just turns. Off the circle it would spiral out, and the counts would burst their band.",
+          "camera": "orbit:on=centre;at=58252.0,0.0,0;fit=105.9,59.6^61.5,109.4;el=89.5;az=-90;spin=0;raise=0.035^0.045",
+          "actions": [
+            "exp:snap",
+            "exp:tw:gc.powers:1:1",
+            "delay:1.33:exp:tw:gc.k:12:7.14:linear",
+            "delay:8.47:exp:tw:gc.ghost:1:4.80",
+            "exp:say:#E(F<sub>p<sup>k</sup></sub>) = p<sup>k</sup> + 1 − (α<sup>k</sup> + ᾱ<sup>k</sup>)||α<sup>k</sup>| = p<sup>k/2</sup>:  on the circle, a turn"
+          ],
+          "pause": 0.8
+        },
+        {
+          "id": "grh2_08",
+          "text": "Over the whole numbers there is no p to wind by: the line never closes, and the zeros never repeat. That is the gap the note claims to cross.",
+          "camera": "orbit:on=centre;at=58092.5,-4.5,0;fit=244.2,137.4^86.4,153.5;el=89.5;az=-90;spin=0;raise=0.035^0.045",
+          "actions": [
+            "exp:snap",
+            "exp:tw:gc.powers:0:0.5",
+            "delay:3.57:exp:tw:gz.line:1:1.2",
+            "delay:5.35:exp:tw:gz.zeros:12:4.39:linear",
+            "exp:say:over the whole numbers|no p to wind by:  ζ's zeros 14.13, 21.02, 25.01, … never repeat"
+          ],
+          "pause": 1.4
+        }
+      ]
+    },
+    {
+      "id": "grh3",
+      "title": "Stacks of root q rings",
+      "subtitle": "Stepanov's method, as Bombieri wrote it",
+      "setup": [
+        "exp:stage",
+        "exp:backdrop:off",
+        "exp:grh:stacks",
+        "exp:tw:gs.q:49:0",
+        "exp:tw:gs.points:0:0",
+        "exp:tw:gs.rings:0:0",
+        "exp:tw:gs.pole:0:0",
+        "exp:tw:gs.bars:0:0",
+        "exp:tw:gs.fill:0:0",
+        "exp:tw:gs.result:0:0",
+        "exp:tw:gs.demo:0:0",
+        "exp:tw:gs.m:1:0",
+        "exp:tw:gs.chain:0:0",
+        "exp:tw:gs.links:0:0",
+        "exp:tw:gs.won:0:0",
+        "exp:tw:gs.claim:0:0",
+        "exp:tw:gs.dict:0:0"
+      ],
+      "lines": [
+        {
+          "id": "grh3_01",
+          "text": "How do you prove a bound like that by counting? In 1969 Sergei Stepanov found a way with polynomials, and Enrico Bombieri turned it into a short proof for every curve: build a function that vanishes at every point of the curve but one.",
+          "camera": "orbit:on=centre;at=59500.0,1.0,0;fit=135.3,76.1^49.2,87.5;el=89.5;az=-90;spin=0;raise=0.035^0.045",
+          "actions": [
+            "exp:snap",
+            "delay:10.59:exp:tw:gs.points:1:4.22",
+            "exp:say:Stepanov 1969, Bombieri 1973|a function that vanishes at every point of the curve but one"
+          ],
+          "pause": 0.8
+        },
+        {
+          "id": "grh3_02",
+          "text": "Not just once. Bombieri's function is a perfect power, a root q-th power, so wherever it vanishes it vanishes root q times over: a stack of root q rings on every point.",
+          "camera": "orbit:on=centre;at=59500.0,1.0,0;fit=135.3,76.1^49.2,87.5;el=89.5>55;az=-90;spin=0;raise=0.035^0.045;span=5",
+          "actions": [
+            "delay:8.66:exp:tw:gs.rings:7:2.57",
+            "exp:say:q = 49 = 7<sup>2</sup>|a 7th power:  7 rings on each of the 47 points"
+          ],
+          "pause": 0.8
+        },
+        {
+          "id": "grh3_03",
+          "text": "On a closed curve a function has exactly as many zeros as poles, and this one has a single pole, at infinity, of order about q root q plus three q.",
+          "camera": "orbit:on=centre;at=59500.0,1.0,0;fit=135.3,76.1^49.2,87.5;el=55;az=-90;spin=0;raise=0.035^0.045",
+          "actions": [
+            "delay:5.75:exp:tw:gs.pole:1:1.5",
+            "delay:inf:exp:callgrh:stacks/inf:0.7,0.8,0.12,59e8d9:P<sub>∞</sub>:  the only pole",
+            "exp:say:zeros = poles|the pole at ∞:  order 7 · 6 + 49 · 9 = 483"
+          ],
+          "pause": 0.8
+        },
+        {
+          "id": "grh3_04",
+          "text": "So the rings can't outnumber the pole: forty-seven stacks of seven make three hundred twenty-nine, against four hundred eighty-three. Divide by the height of a stack: at most q plus three root q points, seventy here. The truth is forty-eight.",
+          "camera": "orbit:on=centre;at=59500.0,1.0,0>59500.0,-7.0,0;fit=135.3,76.1>182.4,102.6^49.2,87.5>64.5,114.7;el=55>89.5;az=-90;spin=0;raise=0.035^0.045;span=3",
+          "actions": [
+            "exp:uncall",
+            "exp:tw:gs.bars:1:1",
+            "delay:2.43:exp:tw:gs.fill:1:3.24",
+            "delay:7.85:exp:tw:gs.result:1:1.2",
+            "exp:say:329 ≤ 483|47 · 7 ≤ 483  →  N ≤ 70 = q + 3√q;  the truth: 48"
+          ],
+          "pause": 0.8,
+          "caption": "So the rings can't outnumber the pole: {47|forty-seven} stacks of seven make {329|three hundred twenty-nine}, against {483|four hundred eighty-three}. Divide by the height of a stack: at most q plus three root q points, {70|seventy} here. The truth is {48|forty-eight}."
+        },
+        {
+          "id": "grh3_05",
+          "text": "With a hundred sixty-nine elements the stacks are thirteen rings tall, and the count allows at most two hundred eight points. The truth is one hundred ninety-two. The square root is the height of the stacks.",
+          "camera": "orbit:on=centre;at=59500.0,-7.0,0;fit=182.4,102.6^64.5,114.7;el=89.5>60;az=-90;spin=0;raise=0.035^0.045;span=4",
+          "actions": [
+            "delay:0.50:exp:tw:gs.q:169:0",
+            "delay:0.50:exp:tw:gs.rings:0:0",
+            "delay:0.50:exp:tw:gs.points:1:0",
+            "delay:2.08:exp:tw:gs.rings:13:2.80",
+            "delay:4.87:exp:tw:gs.fill:1:0",
+            "exp:say:q = 169 = 13<sup>2</sup>|191 · 13 = 2 483 ≤ 2 691  →  N ≤ 208;  the truth: 192"
+          ],
+          "pause": 0.8,
+          "caption": "With {169|a hundred sixty-nine} elements the stacks are {13|thirteen} rings tall, and the count allows at most {208|two hundred eight} points. The truth is {192|one hundred ninety-two}. The square root is the height of the stacks."
+        },
+        {
+          "id": "grh3_06",
+          "text": "The height comes free with the field: raising to the power q fixes every point, and q is root q times root q.",
+          "camera": "orbit:on=centre;at=59500.0,1.0,0;fit=135.3,76.1^49.2,87.5;el=60;az=-90;spin=0;raise=0.035^0.045",
+          "actions": [
+            "exp:say:Frobenius|x → x<sup>q</sup> fixes every point of F<sub>q</sub>;  q = √q · √q, so a √q-th power is free"
+          ],
+          "pause": 0.8
+        },
+        {
+          "id": "grh3_07",
+          "text": "Over the whole numbers there is nothing like it. Repeated roots are found with derivatives, and you can't differentiate a whole number. That is the wall the note goes around.",
+          "camera": "orbit:on=centre;at=59570.0,0.0,0;fit=105.9,59.6^49.2,87.5;el=89.5;az=-90;spin=0;raise=0.035^0.045",
+          "actions": [
+            "exp:snap",
+            "exp:tw:gs.demo:1:1",
+            "delay:3.31:exp:tw:gs.m:7:3.29",
+            "exp:say:a root repeated m times|the function and its first m − 1 derivatives vanish there"
+          ],
+          "pause": 1.4
+        }
+      ]
+    },
+    {
+      "id": "grh4",
+      "title": "A chain of root X lifts",
+      "subtitle": "the note's new idea, as the note states it",
+      "setup": [
+        "exp:stage",
+        "exp:backdrop:off",
+        "exp:grh:stacks",
+        "exp:tw:gs.q:49:0",
+        "exp:tw:gs.points:0:0",
+        "exp:tw:gs.rings:0:0",
+        "exp:tw:gs.pole:0:0",
+        "exp:tw:gs.bars:0:0",
+        "exp:tw:gs.fill:0:0",
+        "exp:tw:gs.result:0:0",
+        "exp:tw:gs.demo:0:0",
+        "exp:tw:gs.m:1:0",
+        "exp:tw:gs.chain:0:0",
+        "exp:tw:gs.links:0:0",
+        "exp:tw:gs.won:0:0",
+        "exp:tw:gs.claim:0:0",
+        "exp:tw:gs.dict:0:0",
+        "exp:grh:spiral",
+        "exp:tw:gp.x:900:0",
+        "exp:tw:gp.dots:0:0",
+        "exp:tw:gp.curve:0:0",
+        "exp:tw:gp.turns:0:0",
+        "exp:tw:gp.needles:0:0",
+        "exp:tw:gp.h:1:0",
+        "exp:tw:gp.hud:0:0",
+        "exp:tw:gp.lift:0:0",
+        "exp:tw:gp.ring:1.1:0"
+      ],
+      "lines": [
+        {
+          "id": "grh4_01",
+          "text": "Over the whole numbers the note makes its repeated roots another way, from theta lifts. This is the new idea, and it is exactly what the Lean files have to confirm.",
+          "camera": "orbit:on=centre;at=59643.0,1.0,0;fit=135.3,76.1^47.9,85.1;el=62;az=-90;spin=0;raise=0.035^0.045",
+          "actions": [
+            "exp:snap",
+            "exp:tw:gs.chain:1:1",
+            "delay:4.41:exp:tw:gs.links:1:1.5",
+            "exp:say:the note's claim|repeated roots from theta lifts:  what the Lean files must confirm"
+          ],
+          "pause": 0.8
+        },
+        {
+          "id": "grh4_02",
+          "text": "A theta lift carries a symmetric object, an automorphic form, from one group of complex rotations to a bigger one. The note chains them: U of X zero, to U of X one, on up to U of X m.",
+          "camera": "orbit:on=centre;at=59643.0,1.0,0;fit=135.3,76.1^47.9,85.1;el=62;az=-90;spin=0;raise=0.035^0.045",
+          "actions": [
+            "delay:7.94:exp:tw:gs.links:6:5.31:linear",
+            "exp:say:theta lifts|U(X<sub>0</sub>) → U(X<sub>1</sub>) → … → U(X<sub>m</sub>):  totally definite unitary groups"
+          ],
+          "pause": 0.8
+        },
+        {
+          "id": "grh4_03",
+          "text": "Each lift wins one more order of vanishing: m lifts act like a root repeated m times.",
+          "camera": "orbit:on=centre;at=59643.0,1.0,0;fit=135.3,76.1^47.9,85.1;el=62;az=-90;spin=0;raise=0.035^0.045",
+          "actions": [
+            "delay:0.00:exp:tw:gs.won:1:1",
+            "delay:0.00:exp:tw:gs.links:9:5.57:linear",
+            "exp:say:one lift, one order|m lifts:  multiplicity m  (the note, step 8)"
+          ],
+          "pause": 0.8
+        },
+        {
+          "id": "grh4_04",
+          "text": "For the weighted prime sum of length X, Claude suggested a chain root X long. The note adds: what else could it be?",
+          "camera": "orbit:on=centre;at=59643.0,1.0,0;fit=135.3,76.1^47.9,85.1;el=62;az=-90;spin=0;raise=0.035^0.045",
+          "actions": [
+            "delay:2.60:exp:tw:gs.claim:1:1",
+            "exp:say:m = √X|the note: Claude suggested √X lifts;  “And yet, what else could it be?”"
+          ],
+          "pause": 0.8
+        },
+        {
+          "id": "grh4_05",
+          "text": "Over a finite field, a sum of length q needed stacks of root q. Over the whole numbers, a sum of length X gets a chain of root X. The same square root.",
+          "camera": "orbit:on=centre;at=59715.0,0.0,0;fit=111.8,62.9^59.5,105.7;el=89.5;az=-90;spin=0;raise=0.035^0.045",
+          "actions": [
+            "exp:snap",
+            "delay:0.00:exp:tw:gs.dict:5:9.87:linear",
+            "exp:say:the dictionary|F<sub>q</sub>: √q rings per point   ·   the integers: √X theta lifts (claimed)"
+          ],
+          "pause": 0.8
+        },
+        {
+          "id": "grh4_06",
+          "text": "On Sacks's spiral you can see the count: the numbers up to X wind around exactly root X times. Picture one lift for every turn.",
+          "camera": "orbit:on=centre;at=60500.0,0.0,0;fit=182.4,102.6^64.5,114.7;el=89.5>28;az=-90;spin=0;raise=0.035^0.045;span=7;hold=6.38",
+          "actions": [
+            "exp:snap",
+            "exp:tw:gp.dots:1:1",
+            "exp:tw:gp.curve:1:1",
+            "delay:3.97:exp:tw:gp.turns:1:1.5",
+            "delay:6.38:exp:tw:gp.lift:1:2.13",
+            "exp:say:√X turns|n sits at radius √n:  the numbers up to X make √X turns"
+          ],
+          "pause": 0.8
+        },
+        {
+          "id": "grh4_07",
+          "text": "The rest of the note's twenty-step timeline pays for the chain: the norms of the lifts, a seesaw of periods, an Iwasawa tower. If they hold, the stacks give the square root, and the square root is a prediction about the primes.",
+          "camera": "orbit:on=centre;at=60500.0,0.0,0;fit=182.4,102.6^64.5,114.7;el=28;az=-90;spin=4;raise=0.035^0.045",
+          "actions": [
+            "exp:say:still to be checked|norms of the lifts  ·  a seesaw of periods  ·  an Iwasawa tower  ·  … (the note's 20 steps)"
+          ],
+          "pause": 1.4
+        }
+      ]
+    },
+    {
+      "id": "grh5",
+      "title": "The zeros' chain",
+      "subtitle": "the prediction, and what would break it",
+      "setup": [
+        "exp:stage",
+        "exp:backdrop:off",
+        "exp:grh:wobble",
+        "exp:tw:gw.chain:0:0",
+        "exp:tw:gw.k:0:0",
+        "exp:tw:gw.logx:4.605:0",
+        "exp:tw:gw.disc:0:0",
+        "exp:tw:gw.trail:0:0",
+        "exp:tw:gw.ghost:0:0",
+        "exp:tw:gw.chart:0:0",
+        "exp:tw:gw.band:0:0",
+        "exp:tw:gw.exact:0:0",
+        "exp:tw:gw.pred:0:0",
+        "exp:tw:gw.ghostcurve:0:0",
+        "exp:tw:gw.shadow:0:0",
+        "exp:tw:gw.upto:18.6:0",
+        "exp:tw:gw.hud:0:0",
+        "exp:tw:gw.labels:0:0",
+        "exp:tw:gw.mirror:0:0",
+        "exp:tw:gw.turn:0:0",
+        "exp:tw:gw.flip:0:0",
+        "exp:tw:gw.mghost:0:0",
+        "exp:tw:gw.schoen:0:0",
+        "exp:tw:gw.schoenx:18.42:0",
+        "exp:tw:gw.hours:0:0",
+        "exp:tw:gw.hoursx:18.42:0"
+      ],
+      "lines": [
+        {
+          "id": "grh5_01",
+          "text": "Here is the prediction. The wobble is built from the zeta zeros: every zero above the axis adds an arrow, two over its size squared long, turning by gamma times log X.",
+          "camera": "orbit:on=centre;at=56500.0,0.0,0;fit=100.0,56.3^35.4,62.9;el=89.5;az=-90;spin=0;raise=0.035^0.045",
+          "actions": [
+            "exp:snap",
+            "exp:tw:gw.chain:1:1",
+            "delay:4.46:exp:tw:gw.k:3:6.75:linear",
+            "delay:6.51:exp:tw:gw.labels:1:1",
+            "exp:say:each zero, one arrow|ρ = ½ + iγ:  an arrow 2/|ρ|² long, turned by γ · log X"
+          ],
+          "pause": 0.8,
+          "caption": "Here is the prediction. The wobble is built from the zeta zeros: every zero above the axis adds an arrow, two over its size squared long, turning by {γ|gamma} times log X."
+        },
+        {
+          "id": "grh5_02",
+          "text": "Chain them, and as X grows the chain winds, like zeta's own chain with the roles swapped: zeta's chain turns whole numbers by the zeros' heights, this one turns the zeros by log X.",
+          "camera": "orbit:on=centre;at=56500.0,0.0,0;fit=100.0,56.3^35.4,62.9;el=89.5;az=-90;spin=0;raise=0.035^0.045",
+          "actions": [
+            "exp:tw:gw.labels:0:1",
+            "delay:0.00:exp:tw:gw.k:10000:11.61:geo",
+            "delay:1.58:exp:tw:gw.trail:1:1",
+            "delay:1.58:exp:tw:gw.logx:9.2:10.03:linear",
+            "exp:say:the zeros' chain|ζ's chain: n<sup>−½</sup> turned by t · log n   ·   this one: 2/|ρ|² turned by γ · log X"
+          ],
+          "pause": 0.8
+        },
+        {
+          "id": "grh5_03",
+          "text": "The tip's height is the wobble over root X. With ten thousand zeros it matches the count from the primes, all the way to a hundred million, so closely that the two curves can't be told apart.",
+          "camera": "orbit:on=centre;at=56512.5,0.0,0>56546.0,0.5,0;fit=123.6,69.5>144.2,81.1^60.5,107.6>65.6,116.7;el=89.5;az=-90;spin=0;raise=0.035^0.045;span=5;hold=3.45",
+          "actions": [
+            "exp:tw:gw.trail:0:1",
+            "exp:tw:gw.logx:0.69:0",
+            "exp:tw:gw.upto:0.69:0",
+            "exp:tw:gw.chart:1:1",
+            "exp:tw:gw.shadow:1:1",
+            "exp:tw:gw.exact:1:1",
+            "exp:tw:gw.pred:1:1",
+            "delay:0.27:exp:callgrh:wobble/tip:-0.8,0.6,0.12,ffffff:the tip's height:  wobble ÷ √X",
+            "delay:3.45:exp:uncall",
+            "delay:3.45:exp:tw:gw.logx:18.42:8.99",
+            "delay:3.45:exp:tw:gw.upto:18.42:8.99",
+            "exp:say:gold: from the primes   ·   cyan: from 10 000 zeros|they agree to 0.00003 √X, all the way to X = 10<sup>8</sup>"
+          ],
+          "pause": 0.8,
+          "caption": "The tip's height is the wobble over root X. With {10,000|ten thousand} zeros it matches the count from the primes, all the way to {100 million|a hundred million}, so closely that the two curves can't be told apart."
+        },
+        {
+          "id": "grh5_04",
+          "text": "On the line every arrow keeps its length, so the chain can never leave a disc as wide as all the lengths together: two plus gamma minus log four pi, about zero point zero four six.",
+          "camera": "orbit:on=centre;at=56512.5,0.0,0;fit=123.6,69.5^60.5,107.6;el=89.5;az=-90;spin=0;raise=0.035^0.045",
+          "actions": [
+            "exp:tw:gw.logx:6.0:0",
+            "delay:4.63:exp:tw:gw.disc:1:1.5",
+            "delay:4.63:exp:tw:gw.band:1:1.5",
+            "exp:say:the disc and its band|Σ 2/|ρ|² = 2 + γ − log 4π = 0.0462"
+          ],
+          "pause": 0.8,
+          "caption": "On the line every arrow keeps its length, so the chain can never leave a disc as wide as all the lengths together: two plus {γ|gamma} minus {log 4|log four} pi, about {0.046|zero point zero four six}."
+        },
+        {
+          "id": "grh5_05",
+          "text": "Why is every length positive? Two symmetries act on the zeros: s to one minus s, a half turn about one half, and s to its mirror image. On the line both land on the same point, so rho times one minus rho is rho times its mirror: its size squared. The note leans on this kind of sign, from Guinand and Weil's explicit formula.",
+          "camera": "orbit:on=centre;at=56520.0,72.0,0;fit=147.1,82.8^52.0,92.5;el=89.5;az=-90;spin=0;raise=0.035^0.045",
+          "actions": [
+            "exp:snap",
+            "exp:tw:gw.mirror:1:1",
+            "delay:5.94:exp:tw:gw.turn:1:2",
+            "delay:8.65:exp:tw:gw.flip:1:2",
+            "exp:say:1 − ρ  and  ρ̄|on the line they coincide:  ρ(1 − ρ) = ρρ̄ = |ρ|² > 0"
+          ],
+          "pause": 0.8
+        },
+        {
+          "id": "grh5_06",
+          "text": "Now move one zero off the line, to three quarters. Its arrow grows like X to the one quarter and spirals out, and by the time X passes two hundred the wobble has broken out of its band. The Riemann Hypothesis says that never happens.",
+          "camera": "orbit:on=centre;at=56520.0,72.0,0>56512.5,0.0,0;fit=147.1,82.8>123.6,69.5^52.0,92.5>60.5,107.6;el=89.5;az=-90;spin=0;raise=0.035^0.045;span=3;hold=4.00",
+          "actions": [
+            "delay:0.27:exp:tw:gw.mghost:1:1.5",
+            "delay:4.00:exp:tw:gw.logx:2:0",
+            "delay:4.00:exp:tw:gw.upto:2:0",
+            "delay:4.00:exp:tw:gw.ghost:1:1",
+            "delay:4.00:exp:tw:gw.ghostcurve:1:1",
+            "delay:4.00:exp:tw:gw.pred:0:1",
+            "delay:4.00:exp:tw:gw.logx:8.5:11.39:linear",
+            "delay:4.00:exp:tw:gw.upto:8.5:11.39:linear",
+            "exp:say:a zero at ¾ + 14.13i|its arrow 2X<sup>¼</sup>/|ρ(1 − ρ)|:  out of the band by X ≈ 205"
+          ],
+          "pause": 0.8,
+          "caption": "Now move one zero off the line, to three quarters. Its arrow grows like X to the one quarter and spirals out, and by the time X passes {200|two hundred} the wobble has broken out of its band. The Riemann Hypothesis says that never happens."
+        },
+        {
+          "id": "grh5_07",
+          "text": "If the proof holds, the primes get guaranteed error bars: from 2657 on, the number of primes up to x stays within root x log x over eight pi of Gauss's li of x, and every stretch of twenty-two twenty-fifths root x log x holds a prime.",
+          "camera": "orbit:on=centre;at=56622.0,1.5,0;fit=132.4,74.5^53.3,94.8;el=89.5;az=-90;spin=0;raise=0.035^0.045",
+          "actions": [
+            "exp:snap",
+            "exp:tw:gw.schoen:1:1",
+            "exp:tw:gw.schoenx:7.9:0",
+            "delay:5.62:exp:tw:gw.schoenx:18.42:5.70",
+            "exp:say:if RH:  error bars||π(x) − li(x)| < √x log x / 8π  (x ≥ 2657, Schoenfeld)  ·  a prime in every (x − 0.88√x log x, x]",
+            "delay:11.32:exp:say:x = 10<sup>9</sup>, if RH:  50 823 161 ≤ π(x) ≤ 50 875 309|the count:  50 847 534  (li(x) − 1 701)"
+          ],
+          "pause": 1.4,
+          "caption": "If the proof holds, the primes get guaranteed error bars: from 2657 on, the number of primes up to x stays within root x log x over eight pi of Gauss's li of x, and every stretch of {22|twenty-two} twenty-fifths root x log x holds a prime."
+        }
+      ]
+    },
+    {
+      "id": "grh6",
+      "title": "E8's clock under the generalized hypothesis",
+      "subtitle": "eight hours, eight L-functions",
+      "setup": [
+        "exp:stage",
+        "exp:backdrop:off",
+        "exp:grh:zetaline",
+        "exp:tw:gz.line:0:0",
+        "exp:tw:gz.zeros:0:0",
+        "exp:grh:curve",
+        "exp:tw:gc.clock:0:0",
+        "exp:tw:gc.sort:0:0",
+        "exp:tw:gc.counts1:0:0",
+        "exp:tw:gc.lattice:0:0",
+        "exp:tw:gc.p:7:0",
+        "exp:tw:gc.pstep:-1:0",
+        "exp:tw:gc.drop:0:0",
+        "exp:tw:gc.wind:0:0",
+        "exp:tw:gc.counts:0:0",
+        "exp:tw:gc.countsx:0:0",
+        "exp:tw:gc.powers:0:0",
+        "exp:tw:gc.k:0:0",
+        "exp:tw:gc.ghost:0:0",
+        "exp:grh:wobble",
+        "exp:tw:gw.chain:0:0",
+        "exp:tw:gw.k:0:0",
+        "exp:tw:gw.logx:4.605:0",
+        "exp:tw:gw.disc:0:0",
+        "exp:tw:gw.trail:0:0",
+        "exp:tw:gw.ghost:0:0",
+        "exp:tw:gw.chart:0:0",
+        "exp:tw:gw.band:0:0",
+        "exp:tw:gw.exact:0:0",
+        "exp:tw:gw.pred:0:0",
+        "exp:tw:gw.ghostcurve:0:0",
+        "exp:tw:gw.shadow:0:0",
+        "exp:tw:gw.upto:18.6:0",
+        "exp:tw:gw.hud:0:0",
+        "exp:tw:gw.labels:0:0",
+        "exp:tw:gw.mirror:0:0",
+        "exp:tw:gw.turn:0:0",
+        "exp:tw:gw.flip:0:0",
+        "exp:tw:gw.mghost:0:0",
+        "exp:tw:gw.schoen:0:0",
+        "exp:tw:gw.schoenx:18.42:0",
+        "exp:tw:gw.hours:0:0",
+        "exp:tw:gw.hoursx:18.42:0"
+      ],
+      "lines": [
+        {
+          "id": "grh6_01",
+          "text": "The generalized hypothesis reaches past zeta, to the L-functions that sort the primes onto the eight gold hours of E8's clock.",
+          "camera": "orbit:on=centre;at=58000.0,0.0,0;fit=158.9,89.4^56.2,99.9;el=89.5;az=-90;spin=0;raise=0.035^0.045",
+          "actions": [
+            "exp:snap",
+            "exp:tw:gc.clock:1:2",
+            "exp:say:GRH|the zeros of the eight L-functions mod 30, on the line"
+          ],
+          "pause": 0.8
+        },
+        {
+          "id": "grh6_02",
+          "text": "Each hour gets one eighth of the primes. How evenly? Each hour's wobble is again a chain of turning arrows, one for every zero of eight L-functions.",
+          "camera": "orbit:on=centre;at=58000.0,0.0,0;fit=158.9,89.4^56.2,99.9;el=89.5;az=-90;spin=0;raise=0.035^0.045",
+          "actions": [
+            "exp:say:one eighth each|π(x; 30, a) ≈ li(x)/8 for a = 1, 7, 11, 13, 17, 19, 23, 29"
+          ],
+          "pause": 0.8
+        },
+        {
+          "id": "grh6_03",
+          "text": "If those zeros sit on the line, as the note claims, each hour's count stays within about root x log x of one eighth, forever.",
+          "camera": "orbit:on=centre;at=56694.0,1.5,0;fit=132.4,74.5^53.3,94.8;el=89.5;az=-90;spin=0;raise=0.035^0.045",
+          "actions": [
+            "exp:snap",
+            "exp:tw:gw.hours:1:1",
+            "exp:tw:gw.hoursx:6.9:0",
+            "delay:0.56:exp:tw:gw.hoursx:18.42:7.83",
+            "exp:say:the eight hours to 10<sup>8</sup>|(π(x; 30, a) − li(x)/8) ÷ (√x / log x):  bounded, as GRH predicts"
+          ],
+          "pause": 0.8
+        },
+        {
+          "id": "grh6_04",
+          "text": "And the zeros predict a bias you can see: the hours one and nineteen, where the squares of primes land, run behind the other six.",
+          "camera": "orbit:on=centre;at=56694.0,1.5,0;fit=132.4,74.5^53.3,94.8;el=89.5;az=-90;spin=0;raise=0.035^0.045",
+          "actions": [
+            "delay:3.07:exp:callgrh:wobble/hours:mean:0.5,-0.8,0.12,ff6b5a:hours 1 and 19:  the squares",
+            "exp:say:Chebyshev's bias|every square of a prime lands on hour 1 or 19"
+          ],
+          "pause": 0.8,
+          "caption": "And the zeros predict a bias you can see: the hours {1|one} and {19|nineteen}, where the squares of primes land, run behind the other six."
+        },
+        {
+          "id": "grh6_05",
+          "text": "Proved, these would be guarantees. Until the Lean files are checked, they are what they have been for a hundred and sixty-seven years: predictions.",
+          "camera": "home_orbit",
+          "actions": [
+            "exp:uncall",
+            "exp:home:240:line",
+            "exp:say:guarantees, or predictions|until the Lean files are checked",
+            "exp:snap"
+          ],
+          "pause": 1.6,
+          "caption": "Proved, these would be guarantees. Until the Lean files are checked, they are what they have been for {167|a hundred and sixty-seven} years: predictions.",
+          "footnote": "L. Alpöge, “Remark”, posted 20 Nov 2026 · Lean files in 14 parts · not yet checked by anyone outside"
+        }
+      ]
     }
   ]
 }
