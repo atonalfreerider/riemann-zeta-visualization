@@ -1694,8 +1694,8 @@ def G(o, *boxes, el=89.5, spin=0, **kw):
 
 
 # boxes (from the worlds' builders' reports, at LabelBoost 1.3 with margins)
-W_CHAIN, W_CHAINCHART, W_CHART = (-17, 17, -17, 17), (-17, 42, -21, 21), (14, 78, -24, 25)
-W_MIRROR, W_SCHOEN, W_HOURS = (2, 38, 47, 97), (96, 148, -21, 24), (168, 220, -21, 24)
+W_CHAIN, W_CHAINCHART, W_CHART = (-20, 20, -20, 16), (-20, 53, -27, 21), (9.5, 86, -27, 21)
+W_MIRROR, W_SCHOEN, W_HOURS = (-8, 42.5, 44, 91), (97.5, 147, -19, 19.5), (167, 229, -19, 19.5)
 C_CLOCK, C_LATTICE, C_LINE = (-26.5, 26.5, -28, 26.5), (51, 109, -31.5, 29.5), (51, 109, -57, 57)
 C_COUNTS, C_POWERS, C_ZETA, C_MAX = (133, 187, -22, 23), (224, 279, -19.5, 17.5), (53, 132, -46, 37), (306, 354, -23, 24)
 S_NECK, S_STACKS, S_BARS = (-21, 21, -19, 23), (-21, 21, -14, 24.3), (-25.5, 25.5, -37.5, 25.5)
