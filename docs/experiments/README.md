@@ -4295,7 +4295,7 @@ multiplicative measure into the additive one, |x| d<sup>×</sup>x = dx (§1.2.3)
 | status | the Lean files not yet built or checked outside | Chapter 13's placeholders; §12.3 empty |
 
 Where they meet: Weil's explicit formula, primes against zeros; theta functions (theta lifts, adelic θ-functions,
-Poisson summation); Hecke characters taken together; and the Riemann Hypothesis over finite fields (Weil, Deligne), a
+Poisson summation); Hecke characters; and the Riemann Hypothesis over finite fields (Weil, Deligne), a
 model for one and an analogy for the other. The cards set this out row by row, in two colours that take no side.
 
 ![SF2](SF2-two-roads.jpg)
@@ -4303,7 +4303,8 @@ model for one and an analogy for the other. The cards set this out row by row, i
 **Checks.**
 
 * **The script.** Every narrated line was checked against the note and the manuscript (page by page) and against
-  computation, by a verifier, a skeptic and a framing reviewer.
+  computation, by separate Claude sessions acting as verifier, skeptic and framing reviewer. No outside mathematician
+  has reviewed it.
 * **TypeSafe.** Jev screened the pictures (`Tools/jev_check.py`). It checked the numeric claims against `Tools/grh_data.py`
   (`Tools/jev_claims.py`), and graded each line's stance, established fact, claim or condition (`Tools/jev_framing.py`).
 * **The voice.** The narration was transcribed back with ElevenLabs Scribe to catch mispronunciations

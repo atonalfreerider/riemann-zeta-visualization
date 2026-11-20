@@ -5505,7 +5505,7 @@
         },
         {
           "id": "grh1_02",
-          "text": "One is a four-page note by Levent Alpöge, a mathematician at Anthropic, the company that makes Claude. He credits Claude, an AI, with much of the work, and says he hasn't yet mastered all of it himself. He gives the argument only as Lean code, which a computer can check step by step.",
+          "text": "One is a four-page note by Levent Alpöge, a mathematician at Anthropic, the company that makes Claude. He writes that he set the course and Claude, an AI, did much of the work, and that he presents it before mastering much of the mathematics around it. The argument itself, very long, he gives only as Lean code, for a computer to check step by step. Its rough timeline spans about six weeks, from October sixth to November sixteenth.",
           "camera": "orbit:on=centre;at=60250.0,800.0,0;fit=135.3,76.1^63.6,113.0;el=89.5;az=-90;spin=0;raise=0.035^0.045",
           "actions": [
             "exp:stage",
@@ -5540,7 +5540,7 @@
             "exp:tw:gw.hoursx:18.42:0",
             "exp:snap",
             "exp:tw:gv.card0:1:0.8",
-            "delay:0.86:exp:tw:gv.card0:3:15.77:linear",
+            "delay:0.88:exp:tw:gv.card0:3:26.10:linear",
             "exp:say:the machine's side|L. Alpöge (Anthropic), with Claude:  a 4-page note, and Lean code in 14 parts"
           ],
           "pause": 0.8,
@@ -5548,45 +5548,55 @@
         },
         {
           "id": "grh1_03",
-          "text": "The other is nine hundred forty pages by Alessandro Masullo, nearly twelve years in the making, released early on advice, he writes, because of the current climate. He says the mathematics is complete; the chapter that draws the conclusion still has placeholders.",
+          "text": "The other is nine hundred forty pages by Alessandro Masullo, begun nearly twelve years ago as Brian Conrad's student at Stanford, and released early on advice, he writes, because of the current climate. He says the mathematics is complete; the chapter meant to draw the conclusion still has placeholders.",
           "camera": "orbit:on=centre;at=60250.0,800.0,0;fit=135.3,76.1^63.6,113.0;el=89.5;az=-90;spin=0;raise=0.035^0.045",
           "actions": [
-            "delay:0.08:exp:tw:gv.card0:4:5.99:linear",
-            "delay:6.07:exp:tw:gv.card0:5:10.51",
+            "delay:0.07:exp:tw:gv.card0:4:8.45:linear",
+            "delay:8.52:exp:tw:gv.card0:5:11.08",
             "exp:say:the man's side|A. M. Masullo:  “The Music of the Primes”, 940 pages, nearly twelve years"
           ],
           "pause": 0.8,
-          "caption": "The other is {940|nine hundred forty} pages by Alessandro Masullo, nearly {12|twelve} years in the making, released early on advice, he writes, because of the current climate. He says the mathematics is complete; the chapter that draws the conclusion still has placeholders.",
+          "caption": "The other is {940|nine hundred forty} pages by Alessandro Masullo, begun nearly {12|twelve} years ago as Brian Conrad's student at Stanford, and released early on advice, he writes, because of the current climate. He says the mathematics is complete; the chapter meant to draw the conclusion still has placeholders.",
           "footnote": "claims of 20 Nov 2026 · not yet checked outside their authors' circles, as far as we know · made with Claude (Anthropic)"
         },
         {
           "id": "grh1_04",
-          "text": "As far as we know, neither has yet been checked by anyone outside its author's circle. So this is not a verdict, but a look at two very different roads toward the same summit. One disclosure: these videos were made with Claude, the AI in one of the two stories.",
+          "text": "As far as we know, neither has yet been checked by anyone outside its author's circle. So this is not a verdict, but a look at two very different roads toward the same summit.",
           "camera": "orbit:on=centre;at=60250.0,800.0,0;fit=135.3,76.1^63.6,113.0;el=89.5;az=-90;spin=0;raise=0.035^0.045",
           "actions": [
-            "delay:1.26:exp:tw:gv.card0:6:1.5",
-            "exp:say:not a verdict|two roads toward one summit",
-            "delay:9.96:exp:say:a disclosure|these videos were made with Claude, Anthropic's AI"
+            "delay:1.23:exp:tw:gv.card0:6:1.5",
+            "exp:say:not a verdict|two roads toward one summit"
           ],
           "pause": 0.8,
           "footnote": "claims of 20 Nov 2026 · not yet checked outside their authors' circles, as far as we know · made with Claude (Anthropic)"
         },
         {
           "id": "grh1_05",
-          "text": "Here is the summit. If the hypothesis holds, every count of primes, however large, comes with a guaranteed error bar of square-root size. At a billion, that bar is twenty-six thousand either side of Gauss's estimate. The true count is off by seventeen hundred.",
+          "text": "Man versus machine is our label, not theirs: both authors are mathematicians, one working with an AI, and neither text mentions the other. And a disclosure: these videos were made with Claude, which is the AI that Alpöge credits, and comes from the company he works for. Claude also helped read both texts.",
+          "camera": "orbit:on=centre;at=60250.0,800.0,0;fit=135.3,76.1^63.6,113.0;el=89.5;az=-90;spin=0;raise=0.035^0.045",
+          "actions": [
+            "exp:say:our label, not theirs|both authors are mathematicians, one working with an AI;  neither text mentions the other",
+            "delay:8.42:exp:say:a disclosure|made with Claude, the AI Alpöge credits, from the company he works for;  it also helped read both texts"
+          ],
+          "pause": 0.8,
+          "footnote": "claims of 20 Nov 2026 · not yet checked outside their authors' circles, as far as we know · made with Claude (Anthropic)"
+        },
+        {
+          "id": "grh1_06",
+          "text": "Here is the summit. If the hypothesis holds, every count of primes, however large, comes with a guaranteed error bar of square-root size, times a log. At a billion, that bar is twenty-six thousand either side of Gauss's estimate. The true count is off by seventeen hundred.",
           "camera": "orbit:on=centre;at=56622.2,0.2,0;fit=113.3,63.7^50.8,90.2;el=89.5;az=-90;spin=0;raise=0.035^0.045",
           "actions": [
             "exp:snap",
             "exp:tw:gw.schoen:1:1",
             "exp:tw:gw.schoenx:7.9:0",
-            "delay:2.60:exp:tw:gw.schoenx:18.42:6.08",
+            "delay:2.25:exp:tw:gw.schoenx:18.42:7.73",
             "exp:say:if RH:  π(x) within √x log x / 8π of li(x)  (x ≥ 2657)|x = 10<sup>9</sup>:  π(x) − li(x) = −1 701,  the bar ±26 075"
           ],
           "pause": 0.8,
-          "caption": "Here is the summit. If the hypothesis holds, every count of primes, however large, comes with a guaranteed error bar of square-root size. At a billion, that bar is {26,000|twenty-six thousand} either side of Gauss's estimate. The true count is off by {1,700|seventeen hundred}."
+          "caption": "Here is the summit. If the hypothesis holds, every count of primes, however large, comes with a guaranteed error bar of square-root size, times a log. At a billion, that bar is {26,000|twenty-six thousand} either side of Gauss's estimate. The true count is off by {1,700|seventeen hundred}."
         },
         {
-          "id": "grh1_06",
+          "id": "grh1_07",
           "text": "Alpöge's road starts in a finite field. Masullo's road pictures the primes as loops. Both work with one formula.",
           "camera": "orbit:on=centre;at=60250.0,860.0,0;fit=135.3,76.1^63.6,113.0;el=89.5;az=-90;spin=0;raise=0.035^0.045",
           "actions": [
@@ -5647,15 +5657,15 @@
       "lines": [
         {
           "id": "grh2_01",
-          "text": "Both proofs work with the explicit formula, which ties the primes to the zeros. Here it is in the form Alpöge's note uses: weigh every prime power n up to X by the natural log of p, times one less than X over n, and add them up.",
+          "text": "Both claimed proofs work with the explicit formula, which ties the primes to the zeros. Here it is in the form Alpöge's note uses: weigh every prime power n up to X by the natural log of p, times one less than X over n, and add them up.",
           "camera": "orbit:on=centre;at=60500.2,-0.3,0>60500.2,-4.9,0;fit=170.7,96.0>122.4,68.9^60.3,107.3>59.1,105.0;el=89.5>50;az=-90;spin=0;raise=0.035^0.045;span=6",
           "actions": [
             "exp:snap",
             "exp:tw:gp.dots:1:1",
             "exp:tw:gp.curve:1:1",
             "exp:tw:gp.x:40:0",
-            "delay:7.60:exp:tw:gp.needles:1:1.5",
-            "delay:7.60:exp:tw:gp.x:900:8.00:geo",
+            "delay:8.94:exp:tw:gp.needles:1:1.5",
+            "delay:8.94:exp:tw:gp.x:900:7.73:geo",
             "exp:say:the explicit formula, in the note's form|each prime power n ≤ X weighs  log p · (X/n − 1):  tall near 1, nothing at X"
           ],
           "pause": 0.8,
@@ -5745,7 +5755,7 @@
     },
     {
       "id": "grh3",
-      "title": "Alpöge and Claude, 1: a finite field",
+      "title": "Alpöge's road, 1: a finite field",
       "subtitle": "where the hypothesis is already a theorem",
       "setup": [
         "exp:stage",
@@ -5867,7 +5877,7 @@
     },
     {
       "id": "grh4",
-      "title": "Alpöge and Claude, 2: stacks of root q rings",
+      "title": "Alpöge's road, 2: stacks of root q rings",
       "subtitle": "Stepanov's method, as Bombieri wrote it",
       "setup": [
         "exp:stage",
@@ -5968,7 +5978,7 @@
     },
     {
       "id": "grh5",
-      "title": "Alpöge and Claude, 3: a chain of root X lifts",
+      "title": "Alpöge and Claude: a chain of root X lifts",
       "subtitle": "the step the note singles out",
       "setup": [
         "exp:stage",
@@ -6038,10 +6048,10 @@
         },
         {
           "id": "grh5_04",
-          "text": "For the weighted prime sum of length X, Claude suggested the chain's length: root X. The note adds: what else could it be?",
+          "text": "For the weighted prime sum of length X, the note says, Claude, the AI that also helped make these videos, suggested the chain's length: root X. It adds: what else could it be?",
           "camera": "orbit:on=centre;at=59633.0,-0.2,0;fit=145.6,81.9^51.5,91.6;el=60;az=-90;spin=0;raise=0.035^0.045",
           "actions": [
-            "delay:2.02:exp:tw:gs.claim:1:1",
+            "delay:3.25:exp:tw:gs.claim:1:1",
             "exp:say:m ≈ √X|the note: Claude suggested the chain's length, √X;  “And yet, what else could it be?”"
           ],
           "pause": 0.8
@@ -6073,12 +6083,12 @@
         },
         {
           "id": "grh5_07",
-          "text": "Around the chain, the note's rough timeline, which it says Claude compiled, lists much more: the norms of the lifts, a seesaw of periods, an Iwasawa tower. By the note's own count the lifts alone would stop at two thirds, short of one half. If all the rest holds, it gets its square root.",
+          "text": "Around the chain, the note's rough timeline, which it says Claude compiled, lists much more: the norms of the lifts, a seesaw of periods, an Iwasawa tower. By the note's own count the lifts alone would stop at two thirds, short of one half. He warns that his summary of the parts where Claude is the expert may make no sense, and that the Lean should make everything clear. If all the rest holds, it gets its square root.",
           "camera": "orbit:on=centre;at=60504.1,0,-14.5^60506.8,0,-16.9;fit=181.5,102.1^79.0,140.5;el=25;az=-90;spin=0;raise=0.035^0.045",
           "actions": [
             "exp:snap",
             "exp:tw:gp.lift:0:0",
-            "delay:0.00:exp:tw:gp.lift:1:17.23",
+            "delay:0.00:exp:tw:gp.lift:1:24.52",
             "exp:say:still to be checked|norms of the lifts  ·  a seesaw of periods  ·  an Iwasawa tower  ·  “one would stop at 2/3 a priori” (½ is the goal)"
           ],
           "pause": 1.4
@@ -6087,7 +6097,7 @@
     },
     {
       "id": "grh6",
-      "title": "Masullo, 1: primes as loops",
+      "title": "Masullo's road, 1: primes as loops",
       "subtitle": "Masullo's orbits, and their combs",
       "setup": [
         "exp:stage",
@@ -6105,12 +6115,12 @@
       "lines": [
         {
           "id": "grh6_01",
-          "text": "Masullo's road starts between two dreams, one of Alain Connes and one of Christopher Deninger, which read the primes as loops. Under one flow that stretches every number, each prime p is a closed orbit of length log p.",
+          "text": "Masullo's road starts between two dreams, one of Alain Connes and one of Christopher Deninger, which read the primes as loops. Under one flow that stretches every number, each prime p is a closed orbit of length log p: a picture, he says, that organizes his calculation but isn't logically needed.",
           "camera": "orbit:on=centre;at=57250.0,800.0,0^57250.0,796.5,0;fit=82.4,46.3^57.2,101.7;el=89.5;az=-90;spin=0;raise=0.035^0.045",
           "actions": [
             "exp:snap",
             "exp:tw:go.loops:1:2",
-            "delay:7.38:exp:tw:go.flow:4.8:5.67:linear",
+            "delay:7.40:exp:tw:go.flow:4.8:10.44:linear",
             "exp:say:primes as loops|one flow, x → e<sup>u</sup>x:  each prime a closed orbit of length log p"
           ],
           "pause": 0.8,
@@ -6152,7 +6162,7 @@
         },
         {
           "id": "grh6_05",
-          "text": "Now take a test signal that only sees sizes from one to T. On the loop of p it can only register if a power of p is below T: every larger prime contributes exactly zero. That is Poisson summation.",
+          "text": "Now take a test signal that only sees sizes from one to T. Poisson summation turns the comb of p into the lengths log p, two log p, and so on, so the signal registers only the powers of p below T, and every larger prime contributes exactly zero.",
           "camera": "orbit:on=centre;at=57250.0,760.0,0^57250.0,759.0,0;fit=94.2,53.0^49.2,87.5;el=89.5;az=-90;spin=0;raise=0.035^0.045",
           "actions": [
             "exp:snap",
@@ -6160,7 +6170,7 @@
             "exp:tw:go.ff:0:0.6",
             "exp:tw:go.comma:0:0.6",
             "exp:tw:go.window:1:1",
-            "delay:5.27:exp:tw:go.T:12:0",
+            "delay:12.11:exp:tw:go.T:12:0",
             "exp:say:Poisson summation on each loop|trace on the loop of p  =  Σ<sub>k</sub> φ(p<sup>k</sup>):  zero once p ≥ T"
           ],
           "pause": 0.8
@@ -6180,7 +6190,7 @@
     },
     {
       "id": "grh7",
-      "title": "Masullo, 2: zeros seen through a strip",
+      "title": "Masullo's road, 2: zeros seen through a strip",
       "subtitle": "a trace formula for every width",
       "setup": [
         "exp:stage",
@@ -6237,14 +6247,14 @@
         },
         {
           "id": "grh7_04",
-          "text": "Now suppose a zero sat at three quarters. In a wide strip it is counted; in a narrow one it drops out, and the two sides could no longer balance. So, if every step holds, no zero can sit off the line.",
-          "camera": "orbit:on=centre;at=58771.0,826.0,0>58771.0,826.0,0^58750.0,826.0,0>58795.0,822.0,0;fit=188.3,105.9>188.3,105.9^66.6,118.4>45.8,81.4;el=89.5;az=-90;spin=0;raise=0.035^0.045;span=2;hold=6.98",
+          "text": "Now suppose a zero sat at three quarters. In a wide strip it is counted; in a narrow one it drops out, and the two sides could no longer balance. Everything rests on that claim: if the formula holds for every width, no zero can sit off the line.",
+          "camera": "orbit:on=centre;at=58771.0,826.0,0>58771.0,826.0,0^58750.0,826.0,0>58795.0,822.0,0;fit=188.3,105.9>188.3,105.9^66.6,118.4>45.8,81.4;el=89.5;az=-90;spin=0;raise=0.035^0.045;span=2;hold=8.26",
           "actions": [
             "exp:tw:gt.verdict:0:0.5",
-            "delay:0.07:exp:tw:gt.a:0.45:1",
-            "delay:0.07:exp:tw:gt.ghost:1:1",
-            "delay:4.18:exp:tw:gt.a:0.1:2.5",
-            "delay:6.98:exp:tw:gt.verdict:1:1",
+            "delay:0.04:exp:tw:gt.a:0.45:1",
+            "delay:0.04:exp:tw:gt.ghost:1:1",
+            "delay:4.90:exp:tw:gt.a:0.1:2.5",
+            "delay:8.26:exp:tw:gt.verdict:1:1",
             "exp:say:a ghost would tip the balance|counted for a > ¼, dropped for a < ¼"
           ],
           "pause": 0.8
@@ -6264,11 +6274,11 @@
         },
         {
           "id": "grh7_06",
-          "text": "Weil's positivity criterion isn't used, his introduction says. Weil showed the hypothesis is equivalent to a sign on test functions of a special, positive kind, and Masullo's trace formula excludes them. Yet his unfinished last chapter cites the criterion, by a reference left blank.",
+          "text": "Weil's positivity criterion isn't used, his introduction says. Weil showed the hypothesis is equivalent to a sign on test functions of a special, positive kind, and Masullo's trace formula excludes them. His closing chapters still name the criterion for the final step, with the reference left blank.",
           "camera": "orbit:on=centre;at=58771.0,826.0,0^58750.0,826.0,0;fit=188.3,105.9^66.6,118.4;el=89.5;az=-90;spin=0;raise=0.035^0.045",
           "actions": [
             "exp:say:no positivity, his introduction says|his trace formula needs φ = 0 at norm 1, where Weil's positive test functions can't vanish",
-            "delay:15.28:exp:say:yet his last chapter cites it|pp. 528, 533:  “through the Positivity Criterion of Weil, in its form of Theorem ??”"
+            "delay:13.97:exp:say:his closing chapters still name it|pp. 528, 533:  “through the Positivity Criterion of Weil, in its form of Theorem ??”"
           ],
           "pause": 1.4
         }
@@ -6335,14 +6345,14 @@
       "lines": [
         {
           "id": "grh8_01",
-          "text": "In a finite field the critical line winds into a circle, and strips become annuli. Alpöge's proof grows out of that world. Masullo's paper says its method cannot work there.",
+          "text": "In a finite field the critical line winds into a circle, and strips close up into rings. Alpöge's argument grows out of that world. Masullo's paper says its method cannot work there, because there the combs line up.",
           "camera": "orbit:on=centre;at=58080.0,-1.0,0;fit=179.5,101.0^63.5,112.8;el=89.5;az=-90;spin=0;raise=0.035^0.045",
           "actions": [
             "exp:snap",
             "exp:tw:gc.lattice:1:1",
             "exp:tw:gc.line:1:0",
             "exp:tw:gc.wind:0:0",
-            "delay:1.98:exp:tw:gc.wind:1:4.50",
+            "delay:1.84:exp:tw:gc.wind:1:4.52",
             "exp:say:finite fields|Alpöge:  the model   ·   Masullo:  “no”  (his §1.7.1, §14.2)"
           ],
           "pause": 0.8,
@@ -6364,35 +6374,35 @@
         },
         {
           "id": "grh8_03",
-          "text": "Where does the one half come from? For Alpöge, the note looks to multiplicity: like the height of a stack, a chain of root X lifts. For Masullo, from the measure, and a strip that shrinks onto the line.",
+          "text": "Where would the one half come from? Alpöge's note looks to multiplicity: like the height of a stack, a chain of root X lifts. Masullo's pages look to the measure, and a strip that shrinks onto the line.",
           "camera": "orbit:on=centre;at=60250.0,860.0,0;fit=135.3,76.1^63.6,113.0;el=89.5;az=-90;spin=0;raise=0.035^0.045",
           "actions": [
             "exp:snap",
             "exp:tw:gv.card1:1:0.5",
-            "delay:0.00:exp:tw:gv.card1:6:11.57:linear",
+            "delay:0.00:exp:tw:gv.card1:6:13.19:linear",
             "exp:say:two roads|multiplicity  ·  the measure"
           ],
           "pause": 0.8
         },
         {
           "id": "grh8_04",
-          "text": "Where they meet: Weil's explicit formula, theta functions, Hecke characters taken together, and the Riemann Hypothesis over finite fields, Weil's and Deligne's: a model for one, an analogy for the other.",
+          "text": "Where they meet: Weil's explicit formula, theta functions, Hecke characters, and the Riemann Hypothesis over finite fields, Weil's and Deligne's: a model for one, an analogy for the other. Their reach differs: Masullo claims every number field at once; Alpöge's note, the Generalized hypothesis, and with more time, he expects, the Extended one.",
           "camera": "orbit:on=centre;at=60250.0,920.0,0;fit=135.3,76.1^63.6,113.0;el=89.5;az=-90;spin=0;raise=0.035^0.045",
           "actions": [
             "exp:snap",
             "exp:tw:gv.card1:0:0.6",
             "exp:tw:gv.card2:1:0.5",
-            "delay:0.00:exp:tw:gv.card2:5:14.26:linear",
+            "delay:0.00:exp:tw:gv.card2:5:23.27:linear",
             "exp:say:where they meet"
           ],
           "pause": 0.8
         },
         {
           "id": "grh8_05",
-          "text": "Where they stand: one is code a computer can check; as far as we know, nobody outside has yet confirmed it builds, or that its main theorem really states the hypothesis. The other is pages a person can read, with the chapter that draws its conclusion still to be written.",
+          "text": "Where they stand: one is code a computer can check; as far as we know, nobody outside has yet confirmed it builds, or that its main theorem states the hypothesis, and no written proof has been released yet. The other is pages a person can read, not yet checked outside either; the deduction is only sketched, and the theorem that draws the conclusion is still blank.",
           "camera": "orbit:on=centre;at=60250.0,920.0,0;fit=135.3,76.1^63.6,113.0;el=89.5;az=-90;spin=0;raise=0.035^0.045",
           "actions": [
-            "delay:0.27:exp:tw:gv.card2:6:1.5",
+            "delay:0.29:exp:tw:gv.card2:6:1.5",
             "exp:say:where they stand|neither verified yet"
           ],
           "pause": 0.8,

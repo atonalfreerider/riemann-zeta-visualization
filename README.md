@@ -75,7 +75,8 @@ from established mathematics:
 * **where they part and meet**: a maximal curve's double zero over F<sub>121</sub>, the card of what the two share, and E8's
   eight hours under the generalized hypothesis.
 
-The first episode says aloud that the videos were made with Claude, and every episode carries the claims' status in small
+The first episode says aloud that "man versus machine" is the series' label, not the authors' (both are mathematicians,
+one working with an AI), and that the videos were made with Claude; every episode carries the claims' status in small
 print. The script, with every line checked, is [docs/experiments/grh-script.md](docs/experiments/grh-script.md); the
 episodes are listed in [docs/TOUR.md](docs/TOUR.md).
 

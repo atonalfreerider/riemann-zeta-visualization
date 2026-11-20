@@ -84,7 +84,7 @@ public partial class SacksSpiral
             new[] { "both" },
             new[] { "Weil’s explicit~formula:^primes~against~zeros" },
             new[] { "theta~functions^(theta~lifts~/~adelic~θ-functions)" },
-            new[] { "Hecke characters,^taken~together" },
+            new[] { "Hecke characters" },
             new[] { "RH over finite~fields (Weil,~Deligne):^a~model~for~one, an~analogy~for~the~other" },
             new[] { "neither verified yet" },
         },

@@ -1747,27 +1747,36 @@ GRH1 = dict(
                   "spread.",
              camera="home_orbit", footnote=GRH_STATUS,
              actions=["exp:home:240:line", say("two claimed proofs, one day", "the Generalized Riemann Hypothesis:  where the zeros lie, how evenly the primes spread"), "exp:snap"]),
+        # the note: "I guided us to the right situation", "Claude far outpaced me near the finish line", and that he presents
+        # the argument before having mastered much of the mathematics around it; its timeline runs from 10/6/26 to 11/16/26
         dict(text="One is a four-page note by Levent Alpöge, a mathematician at Anthropic, the company that makes Claude. He "
-                  "credits Claude, an AI, with much of the work, and says he hasn't yet mastered all of it himself. He gives "
-                  "the argument only as Lean code, which a computer can check step by step.",
+                  "writes that he set the course and Claude, an AI, did much of the work, and that he presents it before "
+                  "mastering much of the mathematics around it. The argument itself, very long, he gives only as Lean code, "
+                  "for a computer to check step by step. Its rough timeline spans about six weeks, from October sixth to "
+                  "November sixteenth.",
              camera=G(GV0, V_CARD[0]), footnote=GRH_STATUS,
              actions=GRH_STAGE + GRH_V + GRH_W + ["exp:snap", tw("gv.card0", 1, .8), at("note", tw("gv.card0", 3, "{note~end}", "linear")),
                       say("the machine's side", "L. Alpöge (Anthropic), with Claude:  a 4-page note, and Lean code in 14 parts")]),
-        dict(text="The other is nine hundred forty pages by Alessandro Masullo, nearly twelve years in the making, released early on "
-                  "advice, he writes, because of the current climate. He says the mathematics is complete; the chapter that "
-                  "draws the conclusion still has placeholders.",
+        dict(text="The other is nine hundred forty pages by Alessandro Masullo, begun nearly twelve years ago as Brian Conrad's "
+                  "student at Stanford, and released early on advice, he writes, because of the current climate. He says the "
+                  "mathematics is complete; the chapter meant to draw the conclusion still has placeholders.",
              camera=G(GV0, V_CARD[0]), footnote=GRH_STATUS,
              actions=[at("other", tw("gv.card0", 4, "{other~released}", "linear")), at("released", tw("gv.card0", 5, "{released~end}")),
                       say("the man's side", "A. M. Masullo:  “The Music of the Primes”, 940 pages, nearly twelve years")]),
         dict(text="As far as we know, neither has yet been checked by anyone outside its author's circle. So this is not a "
-                  "verdict, but a look at two very different roads toward the same summit. One disclosure: these videos were "
-                  "made with Claude, the AI in one of the two stories.",
+                  "verdict, but a look at two very different roads toward the same summit.",
              camera=G(GV0, V_CARD[0]), footnote=GRH_STATUS,
-             actions=[at("neither", tw("gv.card0", 6, 1.5)), say("not a verdict", "two roads toward one summit"),
-                      at("disclosure", say("a disclosure", "these videos were made with Claude, Anthropic's AI"))]),
+             actions=[at("neither", tw("gv.card0", 6, 1.5)), say("not a verdict", "two roads toward one summit")]),
+        # the series' frame, said once, and the disclosure (the small print repeats it on every episode)
+        dict(text="Man versus machine is our label, not theirs: both authors are mathematicians, one working with an AI, and "
+                  "neither text mentions the other. And a disclosure: these videos were made with Claude, which is the AI that "
+                  "Alpöge credits, and comes from the company he works for. Claude also helped read both texts.",
+             camera=G(GV0, V_CARD[0]), footnote=GRH_STATUS,
+             actions=[say("our label, not theirs", "both authors are mathematicians, one working with an AI;  neither text mentions the other"),
+                      at("disclosure", say("a disclosure", "made with Claude, the AI Alpöge credits, from the company he works for;  it also helped read both texts"))]),
         dict(text="Here is the summit. If the hypothesis holds, every count of primes, however large, comes with a guaranteed "
-                  "error bar of square-root size. At a billion, that bar is twenty-six thousand either side of Gauss's "
-                  "estimate. The true count is off by seventeen hundred.",
+                  "error bar of square-root size, times a log. At a billion, that bar is twenty-six thousand either side of "
+                  "Gauss's estimate. The true count is off by seventeen hundred.",
              camera=G(GW0, W_SCHOEN),
              actions=["exp:snap", tw("gw.schoen", 1, 1), tw("gw.schoenx", 7.9, 0), at("every", tw("gw.schoenx", 18.42, "{every~billion}")),
                       say("if RH:  π(x) within √x log x / 8π of li(x)  (x ≥ 2657)", "x = 10<sup>9</sup>:  π(x) − li(x) = −1 701,  the bar ±26 075")]),
@@ -1783,7 +1792,7 @@ GRH2 = dict(
     id="grh2", title="The same music", subtitle="the formula both proofs aim at",
     setup=GRH_STAGE + GRH_P + GRH_W,
     lines=[
-        dict(text="Both proofs work with the explicit formula, which ties the primes to the zeros. Here it is in the form "
+        dict(text="Both claimed proofs work with the explicit formula, which ties the primes to the zeros. Here it is in the form "
                   "Alpöge's note uses: weigh every prime power n up to X by the natural log of p, times one less than X over "
                   "n, and add them up.",
              camera=G(GP0, P_ALL, P_OBL, el="89.5>50", span=6), footnote=GRH_STATUS,
@@ -1831,7 +1840,7 @@ GRH2 = dict(
     ])
 
 GRH3 = dict(
-    id="grh3", title="Alpöge and Claude, 1: a finite field", subtitle="where the hypothesis is already a theorem",
+    id="grh3", title="Alpöge's road, 1: a finite field", subtitle="where the hypothesis is already a theorem",
     setup=GRH_STAGE + GRH_C,
     lines=[
         dict(text="Alpöge's road starts where the hypothesis is already a theorem. Take the curve y squared equals x cubed "
@@ -1878,7 +1887,7 @@ GRH3 = dict(
     ])
 
 GRH4 = dict(
-    id="grh4", title="Alpöge and Claude, 2: stacks of root q rings", subtitle="Stepanov's method, as Bombieri wrote it",
+    id="grh4", title="Alpöge's road, 2: stacks of root q rings", subtitle="Stepanov's method, as Bombieri wrote it",
     setup=GRH_STAGE + GRH_S,
     lines=[
         dict(text="How do you prove such a bound by counting? In 1969 Sergei Stepanov found a way with polynomials, and "
@@ -1924,7 +1933,7 @@ GRH4 = dict(
     ])
 
 GRH5 = dict(
-    id="grh5", title="Alpöge and Claude, 3: a chain of root X lifts", subtitle="the step the note singles out",
+    id="grh5", title="Alpöge and Claude: a chain of root X lifts", subtitle="the step the note singles out",
     setup=GRH_STAGE + GRH_S + GRH_P,
     lines=[
         dict(text="Over the whole numbers, the note imitates repeated roots another way: with a chain of theta lifts. This is "
@@ -1942,8 +1951,8 @@ GRH5 = dict(
              camera=G(GS0, S_CHAIN, el=60),
              actions=[at("each", tw("gs.won", 1, 1)), at("each", tw("gs.links", 9, "{each~end}", "linear")),
                       say("one lift, one order", "m lifts:  multiplicity m  (the note's timeline, step 8)")]),
-        dict(text="For the weighted prime sum of length X, Claude suggested the chain's length: root X. The note adds: what "
-                  "else could it be?",
+        dict(text="For the weighted prime sum of length X, the note says, Claude, the AI that also helped make these videos, "
+                  "suggested the chain's length: root X. It adds: what else could it be?",
              camera=G(GS0, S_CHAIN, el=60),
              actions=[at("claude", tw("gs.claim", 1, 1)),
                       say("m ≈ √X", "the note: Claude suggested the chain's length, √X;  “And yet, what else could it be?”")]),
@@ -1960,7 +1969,8 @@ GRH5 = dict(
                       say("√X turns", "n sits at radius √n:  turn k ends on k², so the numbers up to X make √X turns")]),
         dict(text="Around the chain, the note's rough timeline, which it says Claude compiled, lists much more: the norms of the "
                   "lifts, a seesaw of periods, an Iwasawa tower. By the note's own count the lifts alone would stop at two "
-                  "thirds, short of one half. If all the rest holds, it gets its square root.",
+                  "thirds, short of one half. He warns that his summary of the parts where Claude is the expert may make no "
+                  "sense, and that the Lean should make everything clear. If all the rest holds, it gets its square root.",
              camera=P_TOWER,
              actions=["exp:snap", tw("gp.lift", 0, 0), at("around", tw("gp.lift", 1, "{around~end}")),
                       say("still to be checked", "norms of the lifts  ·  a seesaw of periods  ·  an Iwasawa tower  ·  “one would stop at 2/3 a priori” (½ is the goal)")],
@@ -1968,11 +1978,12 @@ GRH5 = dict(
     ])
 
 GRH6 = dict(
-    id="grh6", title="Masullo, 1: primes as loops", subtitle="Masullo's orbits, and their combs",
+    id="grh6", title="Masullo's road, 1: primes as loops", subtitle="Masullo's orbits, and their combs",
     setup=GRH_STAGE + GRH_O,
     lines=[
         dict(text="Masullo's road starts between two dreams, one of Alain Connes and one of Christopher Deninger, which read the "
-                  "primes as loops. Under one flow that stretches every number, each prime p is a closed orbit of length log p.",
+                  "primes as loops. Under one flow that stretches every number, each prime p is a closed orbit of length log p: "
+                  "a picture, he says, that organizes his calculation but isn't logically needed.",
              camera=G(GO0, O_LOOPS), footnote=GRH_STATUS,
              actions=["exp:snap", tw("go.loops", 1, 2), at("flow", tw("go.flow", 4.8, "{flow~end}", "linear")),
                       say("primes as loops", "one flow, x → e<sup>u</sup>x:  each prime a closed orbit of length log p")]),
@@ -1994,8 +2005,9 @@ GRH6 = dict(
                   "into annuli.",
              camera=G(GO0, O_COMBS),
              actions=[at("function", tw("go.ff", 1, 1.5)), say("number fields:  yes", "function fields:  the combs share one period  (his §1.7.1)")]),
-        dict(text="Now take a test signal that only sees sizes from one to T. On the loop of p it can only register if a power "
-                  "of p is below T: every larger prime contributes exactly zero. That is Poisson summation.",
+        dict(text="Now take a test signal that only sees sizes from one to T. Poisson summation turns the comb of p into the "
+                  "lengths log p, two log p, and so on, so the signal registers only the powers of p below T, and every larger "
+                  "prime contributes exactly zero.",
              # the window alone (the combs go; the loops come back with the wider shot of the next line)
              camera=G(GO0, O_WINDOW),
              actions=["exp:snap", tw("go.comb", 0, .6), tw("go.ff", 0, .6), tw("go.comma", 0, .6), tw("go.window", 1, 1),
@@ -2010,7 +2022,7 @@ GRH6 = dict(
     ])
 
 GRH7 = dict(
-    id="grh7", title="Masullo, 2: zeros seen through a strip", subtitle="a trace formula for every width",
+    id="grh7", title="Masullo's road, 2: zeros seen through a strip", subtitle="a trace formula for every width",
     setup=GRH_STAGE + GRH_T,
     lines=[
         dict(text="A trace formula has two sides: the loops of the primes, plus a few fixed terms, and the zeros. Masullo "
@@ -2031,7 +2043,8 @@ GRH7 = dict(
                       at("every", tw("gt.a", .05, "{every~end}")), at("every", tw("gt.verdict", 1, 1.5)),
                       say("the same for every a", "the loops (+ fixed terms)  =  zeros in the strip,  for every a > 0")]),
         dict(text="Now suppose a zero sat at three quarters. In a wide strip it is counted; in a narrow one it drops out, and the "
-                  "two sides could no longer balance. So, if every step holds, no zero can sit off the line.",
+                  "two sides could no longer balance. Everything rests on that claim: if the formula holds for every width, no zero can "
+                  "sit off the line.",
              # in a tall frame the strip and the balance do not fit side by side: watch the ghost drop out, then the beam tip
              camera=G(GT0, (T_BOTH, T_STRIP), (T_BOTH, T_BALANCE), span=2, hold="{balance}"),
              actions=[tw("gt.verdict", 0, .5), at("suppose", tw("gt.a", .45, 1)), at("suppose", tw("gt.ghost", 1, 1)),
@@ -2043,11 +2056,11 @@ GRH7 = dict(
              actions=[tw("gt.ghost", 0, 1), tw("gt.verdict", 0, 1), tw("gt.balance", 0, 1), tw("gt.a", .02, 3),
                       say("why ½", "|x|<sup>½</sup>|y|<sup>½</sup> on the diagonal:  |x| · d<sup>×</sup>x = dx  (his §1.2.3)")]),
         dict(text="Weil's positivity criterion isn't used, his introduction says. Weil showed the hypothesis is equivalent to a "
-                  "sign on test functions of a special, positive kind, and Masullo's trace formula excludes them. Yet his "
-                  "unfinished last chapter cites the criterion, by a reference left blank.",
+                  "sign on test functions of a special, positive kind, and Masullo's trace formula excludes them. His closing "
+                  "chapters still name the criterion for the final step, with the reference left blank.",
              camera=G(GT0, (T_BOTH, T_STRIP)),
              actions=[say("no positivity, his introduction says", "his trace formula needs φ = 0 at norm 1, where Weil's positive test functions can't vanish"),
-                      at("yet", say("yet his last chapter cites it", "pp. 528, 533:  “through the Positivity Criterion of Weil, in its form of Theorem ??”"))],
+                      at("closing", say("his closing chapters still name it", "pp. 528, 533:  “through the Positivity Criterion of Weil, in its form of Theorem ??”"))],
              pause=1.4),
     ])
 
@@ -2055,10 +2068,10 @@ GRH8 = dict(
     id="grh8", title="Where they part, and where they meet", subtitle="and what the primes would gain",
     setup=GRH_STAGE + GRH_C + GRH_V + GRH_W,
     lines=[
-        dict(text="In a finite field the critical line winds into a circle, and strips become annuli. Alpöge's proof grows out "
-                  "of that world. Masullo's paper says its method cannot work there.",
+        dict(text="In a finite field the critical line winds into a circle, and strips close up into rings. Alpöge's argument "
+                  "grows out of that world. Masullo's paper says its method cannot work there, because there the combs line up.",
              camera=G(GC0, C_LATTICE), footnote=GRH_STATUS,
-             actions=["exp:snap", tw("gc.lattice", 1, 1), tw("gc.line", 1, 0), tw("gc.wind", 0, 0), at("winds", tw("gc.wind", 1, "{winds~proof}")),
+             actions=["exp:snap", tw("gc.lattice", 1, 1), tw("gc.line", 1, 0), tw("gc.wind", 0, 0), at("winds", tw("gc.wind", 1, "{winds~argument}")),
                       say("finite fields", "Alpöge:  the model   ·   Masullo:  “no”  (his §1.7.1, §14.2)")]),
         dict(text="There, zeros can even collide. Over the field of p squared elements, for the primes on hours eleven, seventeen, "
                   "twenty-three and twenty-nine, our curve's two Frobenius points both land on minus p: a double zero. The "
@@ -2066,19 +2079,23 @@ GRH8 = dict(
              camera=G(GC0, C_MAX),
              actions=["exp:snap", tw("gm.max", 1, 1), tw("gm.p", 11, 0), at("both", tw("gm.sq", 1, "{both~double}")),
                       say("a maximal curve", "F<sub>121</sub>:  α² = ᾱ² = −11,  #E = 144 = 12²")]),
-        dict(text="Where does the one half come from? For Alpöge, the note looks to multiplicity: like the height of a stack, a "
-                  "chain of root X lifts. For Masullo, from the measure, and a strip that shrinks onto the line.",
+        dict(text="Where would the one half come from? Alpöge's note looks to multiplicity: like the height of a stack, a chain "
+                  "of root X lifts. Masullo's pages look to the measure, and a strip that shrinks onto the line.",
              camera=G(GV0, V_CARD[1]),
              actions=["exp:snap", tw("gv.card1", 1, .5), at("where", tw("gv.card1", 6, "{where~end}", "linear")),
                       say("two roads", "multiplicity  ·  the measure")]),
-        dict(text="Where they meet: Weil's explicit formula, theta functions, Hecke characters taken together, and the Riemann "
-                  "Hypothesis over finite fields, Weil's and Deligne's: a model for one, an analogy for the other.",
+        dict(text="Where they meet: Weil's explicit formula, theta functions, Hecke characters, and the Riemann "
+                  "Hypothesis over finite fields, Weil's and Deligne's: a model for one, an analogy for the other. Their reach "
+                  "differs: Masullo claims every number field at once; Alpöge's note, the Generalized hypothesis, and with "
+                  "more time, he expects, the Extended one.",
              camera=G(GV0, V_CARD[2]),
              actions=["exp:snap", tw("gv.card1", 0, .6), tw("gv.card2", 1, .5), at("where", tw("gv.card2", 5, "{where~end}", "linear")),
                       say("where they meet", "")]),
         dict(text="Where they stand: one is code a computer can check; as far as we know, nobody outside has yet confirmed it "
-                  "builds, or that its main theorem really states the hypothesis. The other is pages a person can read, with "
-                  "the chapter that draws its conclusion still to be written.",
+                  "builds, or that its main theorem states the hypothesis, and no written proof has been released yet. The "
+                  "other is "
+                  "pages a person can read, not yet checked outside either; the deduction is only sketched, and the theorem "
+                  "that draws the conclusion is still blank.",
              camera=G(GV0, V_CARD[2]), footnote=GRH_STATUS,
              actions=[at("stand", tw("gv.card2", 6, 1.5)), say("where they stand", "neither verified yet")]),
         dict(text="If either holds, the primes get guaranteed square-root error bars, on every hour of E8's clock. Until then they stay "
