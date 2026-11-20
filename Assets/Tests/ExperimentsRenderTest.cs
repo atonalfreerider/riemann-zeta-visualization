@@ -2248,6 +2248,56 @@ public class ExperimentsRenderTest
         sacks.ClearExperiments();
         }
 
+        if (Wanted('.')) {
+        // SD–SF. The man's side of the claimed proofs (the grh segments): primes as loops and their combs, the test window;
+        // zeros seen through a strip, and the balance a ghost would tip; the two proofs side by side (SacksGrhOrbits.cs,
+        // SacksGrhStrip.cs, SacksGrhCard.cs). Their worlds sit at y = 800.
+        sacks.ShowRoutes(false);
+        sacks.ShowBackdrop(false);
+        float aspect = director.Recorder.Width / (float)director.Recorder.Height;
+        IEnumerator GShot(string name, float ox, float oy, float x0, float x1, float y0, float y1, float el = 89.5f, float wait = .4f)
+        {
+            yield return new WaitForSeconds(wait);
+            const float fov = 50f;
+            Vector3 look = c + new Vector3(ox + (x0 + x1) * .5f, oy + (y0 + y1) * .5f, 0f);
+            float t = Mathf.Tan(fov * .5f * Mathf.Deg2Rad);
+            float d = Mathf.Max((x1 - x0) * .5f / (t * aspect), (y1 - y0) * .5f / t) * 1.1f;
+            float e = el * Mathf.Deg2Rad;
+            Vector3 hdir = new(0f, -1f, 0f);
+            Vector3 pos = look + (hdir * Mathf.Cos(e) + back * Mathf.Sin(e)) * d;
+            Vector3 up = back * Mathf.Cos(e) - hdir * Mathf.Sin(e);
+            yield return Shot(name, pos, look, up, fov);
+        }
+
+        void Run(params string[] actions) => director.RunActions(actions);
+        void Tw(string key, float v) => director.RunActions($"exp:tw:{key}:{v.ToString(System.Globalization.CultureInfo.InvariantCulture)}:0");
+
+        Run("exp:stage", "exp:backdrop:off", "exp:grh:orbits", "exp:grh:strip", "exp:grh:card");
+        Tw("go.loops", 1); Tw("go.flow", 2.2f);
+        yield return GShot("SD1-primes-as-loops", 57250f, 800f, -40f, 40f, -14f, 14f);
+        Tw("go.modes", 1);
+        yield return GShot("SD2-waves-on-the-loop-of-3", 57250f, 800f, -22f, 2f, -12f, 12f);
+        Tw("go.comb", 1); Tw("go.comma", 1);
+        yield return GShot("SD3-the-combs-meet-only-at-zero", 57250f, 800f, -30f, 20f, 30f, 92f);
+        Tw("go.ff", 1);
+        yield return GShot("SD4-a-function-fields-combs-repeat", 57250f, 800f, -30f, 34f, 30f, 92f);
+        Tw("go.window", 1); Tw("go.T", 12);
+        yield return GShot("SD5-only-the-primes-below-T-register", 57250f, 800f, -36f, 36f, -56f, -24f);
+
+        Tw("gt.strip", 1); Tw("gt.zeros", 10); Tw("gt.band", 1); Tw("gt.a", .35f);
+        yield return GShot("SE1-zeros-seen-through-a-strip", 58750f, 800f, -22f, 22f, -6f, 58f);
+        Tw("gt.ghost", 1); Tw("gt.balance", 1); Tw("gt.verdict", 1);
+        yield return GShot("SE2-the-balance-holds-while-the-strip-is-wide", 58750f, 800f, -22f, 64f, -6f, 58f);
+        Tw("gt.a", .1f);
+        yield return GShot("SE3-a-ghost-zero-tips-the-balance", 58750f, 800f, -22f, 64f, -6f, 58f, 89.5f, 1.5f);
+
+        Tw("gv.card0", 6); Tw("gv.card1", 6); Tw("gv.card2", 6);
+        yield return GShot("SF1-two-claims-one-day", 60250f, 800f, -31f, 31f, -23f, 23f);
+        yield return GShot("SF2-two-roads", 60250f, 800f, -31f, 31f, 37f, 83f);
+        yield return GShot("SF3-where-they-meet", 60250f, 800f, -31f, 31f, 97f, 143f);
+        sacks.ClearExperiments();
+        }
+
         UnityEngine.Rendering.AsyncGPUReadback.WaitAllRequests();
         yield return new WaitForSeconds(1f);
         director.Recorder.EndOffscreen();
