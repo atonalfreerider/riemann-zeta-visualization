@@ -301,7 +301,8 @@ public partial class SacksSpiral
         s.ShadowMesh = new GwMesh(s.Shadow, "shadow", Factory.SoftGlowIntensity, -4);
         s.Axes = new GwMesh(s.Chart, "axes", Factory.NoGlow, -11);
         s.BandMesh = new GwMesh(s.Band, "band", Factory.NoGlow, -10);
-        s.GhostMesh = new GwMesh(s.Ghost, "ghost", Factory.GlowIntensity, -9);
+        // the ghost in the soft glow, so its red is not bloomed to white
+        s.GhostMesh = new GwMesh(s.Ghost, "ghost", Factory.SoftGlowIntensity, -9);
         s.ExactMesh = new GwMesh(s.Exact, "exact", Factory.GlowIntensity, -8);
         s.PredMesh = new GwMesh(s.Pred, "prediction", Factory.GlowIntensity, -7);
         s.Panel = new GwMesh(s.Mirrors, "strip", Factory.SoftGlowIntensity, -11);
@@ -735,7 +736,8 @@ public partial class SacksSpiral
     {
         LiveMesh m = s.Arrows.M;
         m.Begin();
-        Color first = Color.Lerp(GrhGold, GrhRed, ghost);
+        // a deeper red than GrhRed for the ghost arrow: the arrows' bright glow would bloom GrhRed to pink
+        Color first = Color.Lerp(GrhGold, new Color(1f, .2f, .14f), ghost);
         for (int j = 1; j <= s.Count; j++)
         {
             Vector3 a = s.Verts[j - 1], b = s.Verts[j], d = b - a;
@@ -1022,7 +1024,7 @@ public partial class SacksSpiral
     {
         LiveMesh m = s.GhostMesh.M;
         m.Begin();
-        GwPlot(m, s.C1, GrhData.WobbleLogX, GrhData.WobbleLogX.Length, new GwSeries { F = GrhData.WobbleGhost, Scale = 1 }, upto, GrhRed, w, .05f);
+        GwPlot(m, s.C1, GrhData.WobbleLogX, GrhData.WobbleLogX.Length, new GwSeries { F = GrhData.WobbleGhost, Scale = 1 }, upto, new Color(1f, .25f, .18f), w, .05f);
         m.End();
     }
 

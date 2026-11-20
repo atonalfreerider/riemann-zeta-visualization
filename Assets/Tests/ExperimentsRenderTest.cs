@@ -2194,7 +2194,8 @@ public class ExperimentsRenderTest
         yield return GShot("SA2-root-X-turns-lifted-into-rings", gp, -31f, 31f, -31f, 31f, 28f);
         Tw("gw.chart", 1); Tw("gw.band", 1); Tw("gw.exact", 1); Tw("gw.pred", 1); Tw("gw.k", 10000); Tw("gw.upto", 18.42f);
         yield return GShot("SA3-the-wobble-from-the-primes-and-from-the-zeros", gw, 9.5f, 86f, -27f, 21f);
-        Tw("gw.chain", 1); Tw("gw.disc", 1); Tw("gw.shadow", 1); Tw("gw.logx", 6f); Tw("gw.labels", 1);
+        // at X = 1 every arrow points the same way: the chain reaches exactly to the rim; slightly later it begins to curl
+        Tw("gw.chain", 1); Tw("gw.disc", 1); Tw("gw.shadow", 1); Tw("gw.logx", .25f); Tw("gw.labels", 1);
         yield return GShot("SA4-the-zeros-chain-in-its-disc", gw, -20f, 53f, -27f, 21f);
         Tw("gw.labels", 0); Tw("gw.ghost", 1); Tw("gw.ghostcurve", 1); Tw("gw.pred", 0); Tw("gw.logx", 5.6f); Tw("gw.upto", 6.5f);
         yield return GShot("SA5-a-zero-at-three-quarters-breaks-out", gw, -32f, 53f, -32f, 32f);
