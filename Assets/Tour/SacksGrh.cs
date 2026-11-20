@@ -1,3 +1,7 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Globalization;
+using TMPro;
 using UnityEngine;
 
 /// <summary>
@@ -12,6 +16,8 @@ using UnityEngine;
 ///                    count; the note's chain of theta lifts (SacksGrhStacks.cs; parameters gs.*)
 ///   exp:grh:spiral   the Sacks spiral with the note's weights on the prime powers up to X and its √X turns (SacksGrhSpiral.cs;
 ///                    parameters gp.*)
+///   exp:grh:zetaline ζ's own critical line beside the curve world's lattice: its first zeros as ticks, never periodic, for the
+///                    contrast with the zeros of a curve over F_p that repeat once a turn (below; parameter gz.line)
 /// Every other exp:grh:VERB goes to the worlds in turn until one takes it. Callouts: exp:callgrh:WORLD/PART:… (GrhPoint).
 /// </summary>
 public partial class SacksSpiral
@@ -34,6 +40,7 @@ public partial class SacksSpiral
             case "curve": GrhCurveInit(); return;
             case "stacks": GrhStacksInit(); return;
             case "spiral": GrhSpiralInit(); return;
+            case "zetaline": GrhZetaLineInit(); return;
         }
 
         if (GrhWobbleCommand(verb, args) || GrhCurveCommand(verb, args) || GrhStacksCommand(verb, args) || GrhSpiralCommand(verb, args)) return;
@@ -51,7 +58,96 @@ public partial class SacksSpiral
             "curve" => GrhCurvePoint(part),
             "stacks" => GrhStacksPoint(part),
             "spiral" => GrhSpiralPoint(part),
+            "zetaline" => GrhZetaLinePoint(part),
             _ => Center,
         };
+    }
+
+    // ---- ζ's critical line beside the curve world's lattice (exp:grh:zetaline; gz.line 0 … 1, gz.zeros 0 … 12) ----------------
+
+    class GzScene
+    {
+        public Transform Root;
+        public LiveMesh Mesh;
+        public TextBox Title, Note;
+        public readonly List<TextBox> Ticks = new();
+        public string Sig = "";
+    }
+
+    GzScene gz;
+    const float GzX = 120f, GzScale = 1.25f, GzY0 = -40f;
+
+    /// <summary>The line's foot (t = 0) in the world: right of the curve world's lattice (which is centred at x = 80).</summary>
+    Vector3 GzBase => GrhCurveOrigin + new Vector3(GzX, GzY0, 0f);
+
+    void GrhZetaLineInit()
+    {
+        ClearTweens("gz.");
+        Transform old = ExpRoot().Find("GRH zeta line");
+        if (old != null) Destroy(old.gameObject);
+        gz = new GzScene { Root = ExpGroup("GRH zeta line").transform };
+        gz.Mesh = new LiveMesh(gz.Root, "line", Factory.SoftGlowIntensity, -8);
+        double[] zs = Main.Instance.zetaZeroValues;
+        for (int k = 0; k < 12 && k < zs.Length; k++)
+        {
+            TextBox l = ExpLabelWide(gz.Root, zs[k].ToString("0.00", CultureInfo.InvariantCulture), GzBase, 16f, GrhGold, TextAlignmentOptions.Left);
+            l.gameObject.SetActive(false);
+            gz.Ticks.Add(l);
+        }
+
+        gz.Title = ExpLabelWide(gz.Root, "ζ:  Re s = ½", GzBase + new Vector3(0f, -3.2f, -.2f), 22f, Color.white);
+        gz.Note = ExpLabelWide(gz.Root, "zeros at 14.13, 21.02, 25.01, …\nno period:  the line never closes", GzBase + new Vector3(0f, -8f, -.2f), 17f, GrhGold);
+        StartCoroutine(GrhZetaLineLoop(gz));
+    }
+
+    IEnumerator GrhZetaLineLoop(GzScene s)
+    {
+        while (s == gz && s.Root != null)
+        {
+            float vis = Tw("gz.line", 0f), zeros = Tw("gz.zeros", 12f);
+            Camera cam = Camera.main;
+            float dist = cam != null ? Vector3.Distance(cam.transform.position, GzBase) : 100f;
+            float w = Mathf.Clamp(dist * .0019f, .04f, 1.2f);
+            string sig = $"{vis:F3}|{zeros:F2}|{w:F3}";
+            if (sig != s.Sig)
+            {
+                s.Sig = sig;
+                double[] zs = Main.Instance.zetaZeroValues;
+                s.Mesh.Begin();
+                Vector3 b = GzBase;
+                float top = 0f;
+                for (int k = 0; k < s.Ticks.Count; k++) top = Mathf.Max(top, (float)zs[k] * GzScale);
+                top += 4f;
+                s.Mesh.Seg(b, b + Vector3.up * top, new Color(1f, 1f, 1f, .85f * vis), w * 1.4f);
+                for (int k = 0; k < s.Ticks.Count; k++)
+                {
+                    float a = Mathf.Clamp01(zeros - k) * vis;
+                    Vector3 at = b + Vector3.up * ((float)zs[k] * GzScale);
+                    s.Mesh.Seg(at + Vector3.left * 1.3f, at + Vector3.right * 1.3f, new Color(GrhGold.r, GrhGold.g, GrhGold.b, a), w * 2.2f);
+                    TextBox l = s.Ticks[k];
+                    bool on = a > .01f && k % 2 == 0; // every other height, so the labels never touch
+                    if (l.gameObject.activeSelf != on) l.gameObject.SetActive(on);
+                    if (on)
+                    {
+                        l.transform.position = at + new Vector3(2f, 0f, -.2f);
+                        l.TextField.alpha = a;
+                    }
+                }
+
+                s.Mesh.End();
+                s.Title.TextField.alpha = vis;
+                s.Note.TextField.alpha = vis;
+            }
+
+            yield return null;
+        }
+    }
+
+    Vector3 GrhZetaLinePoint(string part)
+    {
+        double[] zs = Main.Instance.zetaZeroValues;
+        if (part.StartsWith("zero:") && int.TryParse(part.Substring(5), out int k) && k >= 1 && k <= zs.Length)
+            return GzBase + Vector3.up * ((float)zs[k - 1] * GzScale) + Vector3.back * .2f;
+        return part == "top" ? GzBase + Vector3.up * ((float)zs[Mathf.Min(11, zs.Length - 1)] * GzScale + 4f) : GzBase;
     }
 }

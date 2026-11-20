@@ -1696,6 +1696,7 @@ W_MIRROR, W_SCHOEN, W_HOURS = (2, 38, 47, 97), (96, 148, -21, 24), (168, 220, -2
 # the curve world: E8's clock, the hexagonal lattice (with the straight critical line beside it), the counts, the powers
 C_CLOCK, C_LATTICE, C_LINE = (-27, 27, -27, 27), (53, 107, -34, 30), (66, 96, -58, 58)
 C_COUNTS, C_POWERS = (134, 186, -23, 27), (222, 282, -18, 18)
+C_ZETA = (53, 132, -46, 37)        # the lattice and ζ's own critical line beside it (exp:grh:zetaline, SacksGrh.cs)
 # the stacks world: the necklace (with its bars), what a repeated root looks like, the chain of lifts, the dictionary
 S_NECK, S_BARS, S_DEMO, S_CHAIN, S_DICT = (-24, 24, -22, 24), (-25, 25, -38, 24), (46, 94, -18, 18), (124, 162, -22, 24), (186, 244, -19, 19)
 # the spiral world: the Sacks spiral to 900 (30 turns)
@@ -1707,7 +1708,7 @@ GRH_W = ["exp:grh:wobble", tw("gw.chain", 0, 0), tw("gw.k", 0, 0), tw("gw.logx",
          tw("gw.ghostcurve", 0, 0), tw("gw.shadow", 0, 0), tw("gw.upto", 18.6, 0), tw("gw.hud", 0, 0), tw("gw.labels", 0, 0),
          tw("gw.mirror", 0, 0), tw("gw.turn", 0, 0), tw("gw.flip", 0, 0), tw("gw.mghost", 0, 0), tw("gw.schoen", 0, 0),
          tw("gw.schoenx", 18.42, 0), tw("gw.hours", 0, 0), tw("gw.hoursx", 18.42, 0)]
-GRH_C = ["exp:grh:curve", tw("gc.clock", 0, 0), tw("gc.sort", 0, 0), tw("gc.counts1", 0, 0), tw("gc.lattice", 0, 0), tw("gc.p", 7, 0),
+GRH_C = ["exp:grh:zetaline", tw("gz.line", 0, 0), tw("gz.zeros", 0, 0), "exp:grh:curve", tw("gc.clock", 0, 0), tw("gc.sort", 0, 0), tw("gc.counts1", 0, 0), tw("gc.lattice", 0, 0), tw("gc.p", 7, 0),
          tw("gc.pstep", -1, 0), tw("gc.drop", 0, 0), tw("gc.wind", 0, 0), tw("gc.counts", 0, 0), tw("gc.countsx", 0, 0),
          tw("gc.powers", 0, 0), tw("gc.k", 0, 0), tw("gc.ghost", 0, 0)]
 GRH_S = ["exp:grh:stacks", tw("gs.q", 49, 0), tw("gs.points", 0, 0), tw("gs.rings", 0, 0), tw("gs.pole", 0, 0), tw("gs.bars", 0, 0),
@@ -1800,8 +1801,9 @@ GRH2 = dict(
                       say("#E(F<sub>p<sup>k</sup></sub>) = p<sup>k</sup> + 1 − (α<sup>k</sup> + ᾱ<sup>k</sup>)", "|α<sup>k</sup>| = p<sup>k/2</sup>:  on the circle, a turn")]),
         dict(text="Over the whole numbers there is no p to wind by: the line never closes, and the zeros never repeat. That "
                   "is the gap the note claims to cross.",
-             camera=G(GC0, C_LATTICE),
-             actions=["exp:snap", tw("gc.powers", 0, .5), say("over the whole numbers", "no p to wind by:  ζ's zeros 14.13, 21.02, 25.01, … never repeat")],
+             camera=G(GC0, C_ZETA),
+             actions=["exp:snap", tw("gc.powers", 0, .5), at("line", tw("gz.line", 1, 1.2)), at("zeros", tw("gz.zeros", 12, "{zeros~end}", "linear")),
+                      say("over the whole numbers", "no p to wind by:  ζ's zeros 14.13, 21.02, 25.01, … never repeat")],
              pause=1.4),
     ])
 
@@ -1938,7 +1940,8 @@ GRH5 = dict(
                   "log x holds a prime.",
              camera=G(GW0, W_SCHOEN),
              actions=["exp:snap", tw("gw.schoen", 1, 1), tw("gw.schoenx", 7.9, 0), at("primes#2", tw("gw.schoenx", 18.42, "{primes#2~stretch}")),
-                      say("if RH:  error bars", "|π(x) − li(x)| < √x log x / 8π  (x ≥ 2657, Schoenfeld)  ·  a prime in every (x − 0.88√x log x, x]")],
+                      say("if RH:  error bars", "|π(x) − li(x)| < √x log x / 8π  (x ≥ 2657, Schoenfeld)  ·  a prime in every (x − 0.88√x log x, x]"),
+                      at("stretch", say("x = 10<sup>9</sup>:  RH ⇒  50 823 161 ≤ π(x) ≤ 50 875 309", "the count:  50 847 534  (li(x) − 1 701)"))],
              pause=1.4),
     ])
 

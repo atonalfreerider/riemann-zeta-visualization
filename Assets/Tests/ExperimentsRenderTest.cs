@@ -2160,6 +2160,87 @@ public class ExperimentsRenderTest
         sacks.ClearExperiments();
         }
 
+        if (Wanted('_')) {
+        // SA–SD. The geometry of a claimed proof (the grh segments): the note's weighted prime sum and the zeros' chain, the
+        // curve y² = x³ + 1 over F_p, Bombieri–Stepanov's stacks and the note's chain of lifts, Schoenfeld's band and E8's hours.
+        // The worlds are driven exactly as the videos drive them, through their actions (SacksGrh*.cs).
+        sacks.ShowRoutes(false);
+        sacks.ShowBackdrop(false);
+        float aspect = director.Recorder.Width / (float)director.Recorder.Height;
+        // a box [x0, x1] × [y0, y1] of the world at offset `off` (from the centre), seen at elevation el (azimuth −90°)
+        IEnumerator GShot(string name, float off, float x0, float x1, float y0, float y1, float el = 89.5f, float wait = .3f)
+        {
+            yield return new WaitForSeconds(wait);
+            const float fov = 50f;
+            Vector3 look = c + new Vector3(off + (x0 + x1) * .5f, (y0 + y1) * .5f, 0f);
+            float t = Mathf.Tan(fov * .5f * Mathf.Deg2Rad);
+            float d = Mathf.Max((x1 - x0) * .5f / (t * aspect), (y1 - y0) * .5f / t) * 1.1f;
+            float e = el * Mathf.Deg2Rad;
+            Vector3 hdir = new(0f, -1f, 0f);
+            Vector3 pos = look + (hdir * Mathf.Cos(e) + back * Mathf.Sin(e)) * d;
+            Vector3 up = back * Mathf.Cos(e) - hdir * Mathf.Sin(e);
+            yield return Shot(name, pos, look, up, fov);
+        }
+
+        void Run(params string[] actions) => director.RunActions(actions);
+        void Tw(string key, float v) => director.RunActions($"exp:tw:{key}:{v.ToString(System.Globalization.CultureInfo.InvariantCulture)}:0");
+        const float gw = 56500f, gc = 58000f, gs = 59500f, gp = 60500f;
+
+        // SA. the note's weighted sum on the Sacks spiral, and the wobble from the primes against the zeros
+        Run("exp:stage", "exp:backdrop:off", "exp:grh:spiral", "exp:grh:wobble");
+        Tw("gp.dots", 1); Tw("gp.x", 900); Tw("gp.needles", 1); Tw("gp.curve", 1);
+        yield return GShot("SA1-the-notes-weights-on-the-sacks-spiral", gp, -31f, 31f, -31f, 31f, 52f);
+        Tw("gp.needles", 0); Tw("gp.turns", 1); Tw("gp.lift", 1);
+        yield return GShot("SA2-root-X-turns-lifted-into-rings", gp, -31f, 31f, -31f, 31f, 28f);
+        Tw("gw.chart", 1); Tw("gw.band", 1); Tw("gw.exact", 1); Tw("gw.pred", 1); Tw("gw.k", 10000); Tw("gw.upto", 18.42f);
+        yield return GShot("SA3-the-wobble-from-the-primes-and-from-the-zeros", gw, 14f, 78f, -24f, 25f);
+        Tw("gw.chain", 1); Tw("gw.disc", 1); Tw("gw.shadow", 1); Tw("gw.logx", 6f); Tw("gw.labels", 1);
+        yield return GShot("SA4-the-zeros-chain-in-its-disc", gw, -17f, 42f, -21f, 21f);
+        Tw("gw.labels", 0); Tw("gw.ghost", 1); Tw("gw.ghostcurve", 1); Tw("gw.pred", 0); Tw("gw.logx", 8.5f); Tw("gw.upto", 8.5f);
+        yield return GShot("SA5-a-zero-at-three-quarters-breaks-out", gw, -17f, 42f, -21f, 21f);
+        Tw("gw.mirror", 1); Tw("gw.turn", 1); Tw("gw.flip", 1);
+        yield return GShot("SA6-the-two-mirrors-on-the-line", gw, 2f, 38f, 47f, 97f);
+        Tw("gw.mghost", 1);
+        yield return GShot("SA7-the-two-mirrors-off-the-line", gw, 2f, 38f, 47f, 97f);
+        Tw("gw.schoen", 1);
+        yield return GShot("SA8-schoenfelds-band", gw, 96f, 148f, -21f, 24f);
+        Tw("gw.hours", 1);
+        yield return GShot("SA9-E8s-eight-hours", gw, 168f, 220f, -21f, 24f);
+        sacks.ClearExperiments();
+
+        // SB. y² = x³ + 1 over F_p: E8's clock, Frobenius on the hexagonal lattice, the wound line, the counts, the powers
+        Run("exp:stage", "exp:backdrop:off", "exp:grh:curve");
+        Tw("gc.clock", 1); Tw("gc.sort", 1); Tw("gc.counts1", 1);
+        yield return GShot("SB1-the-curve-sorted-by-E8s-clock", gc, -27f, 27f, -27f, 27f);
+        Tw("gc.lattice", 1); Tw("gc.p", 7); Tw("gc.drop", 1);
+        yield return GShot("SB2-frobenius-on-the-hexagonal-lattice", gc, 53f, 107f, -34f, 30f);
+        Tw("gc.drop", 0); Tw("gc.wind", 0);
+        yield return GShot("SB3-the-critical-line-beside-the-circle", gc, 66f, 96f, -58f, 58f);
+        Tw("gc.wind", 1);
+        yield return GShot("SB4-the-critical-line-wound-onto-the-circle", gc, 53f, 107f, -34f, 30f);
+        Tw("gc.counts", 1); Tw("gc.countsx", 1000);
+        yield return GShot("SB5-the-counts-in-their-band", gc, 134f, 186f, -23f, 27f);
+        Tw("gc.powers", 1); Tw("gc.k", 12); Tw("gc.ghost", 1);
+        yield return GShot("SB6-frobenius-raised-to-powers", gc, 222f, 282f, -18f, 18f);
+        sacks.ClearExperiments();
+
+        // SC. Bombieri–Stepanov's stacks against the pole, a repeated root, the note's chain of lifts, the dictionary
+        Run("exp:stage", "exp:backdrop:off", "exp:grh:stacks");
+        Tw("gs.points", 1); Tw("gs.rings", 7); Tw("gs.pole", 1);
+        yield return GShot("SC1-seven-rings-on-every-point", gs, -24f, 24f, -22f, 24f, 55f);
+        Tw("gs.bars", 1); Tw("gs.fill", 1); Tw("gs.result", 1);
+        yield return GShot("SC2-the-rings-against-the-pole", gs, -25f, 25f, -38f, 24f);
+        Tw("gs.q", 169); Tw("gs.rings", 13);
+        yield return GShot("SC3-thirteen-rings-for-169", gs, -25f, 25f, -38f, 24f, 60f);
+        Tw("gs.demo", 1); Tw("gs.m", 7);
+        yield return GShot("SC4-a-root-seven-times-over", gs, 46f, 94f, -18f, 18f);
+        Tw("gs.chain", 1); Tw("gs.links", 9); Tw("gs.won", 1); Tw("gs.claim", 1);
+        yield return GShot("SC5-the-notes-chain-of-theta-lifts", gs, 124f, 162f, -22f, 24f, 62f);
+        Tw("gs.dict", 5);
+        yield return GShot("SC6-the-dictionary", gs, 186f, 244f, -19f, 19f);
+        sacks.ClearExperiments();
+        }
+
         UnityEngine.Rendering.AsyncGPUReadback.WaitAllRequests();
         yield return new WaitForSeconds(1f);
         director.Recorder.EndOffscreen();
