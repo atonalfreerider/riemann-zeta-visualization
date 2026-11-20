@@ -16,6 +16,12 @@ using UnityEngine;
 ///                    count; the note's chain of theta lifts (SacksGrhStacks.cs; parameters gs.*)
 ///   exp:grh:spiral   the Sacks spiral with the note's weights on the prime powers up to X and its √X turns (SacksGrhSpiral.cs;
 ///                    parameters gp.*)
+///   exp:grh:orbits   the human proof's primes as loops: each prime a closed orbit of length log p, its comb of poles 2πk/log p,
+///                    the combs meeting only at 0 (and nearly at 2¹⁹ ≈ 3¹²), a function field's combs that all repeat, and
+///                    the test window that only the primes below T can reach (SacksGrhOrbits.cs; parameters go.*)
+///   exp:grh:strip    the human proof's strip: zeros seen only within |Re ρ − ½| < a, the balance of the trace formula, a
+///                    ghost zero that would drop out as the strip narrows (SacksGrhStrip.cs; parameters gt.*)
+///   exp:grh:card     the two proofs side by side, row by row (SacksGrhCard.cs; parameters gv.*)
 ///   exp:grh:zetaline ζ's own critical line beside the curve world's lattice: its first zeros as ticks, never periodic, for the
 ///                    contrast with the zeros of a curve over F_p that repeat once a turn (below; parameter gz.line)
 /// Every other exp:grh:VERB goes to the worlds in turn until one takes it. Callouts: exp:callgrh:WORLD/PART:… (GrhPoint).
@@ -30,6 +36,10 @@ public partial class SacksSpiral
     public Vector3 GrhCurveOrigin => Center + new Vector3(GrhCurveOffset, 0f, 0f);
     public Vector3 GrhStackOrigin => Center + new Vector3(GrhStackOffset, 0f, 0f);
     public Vector3 GrhSpiralOrigin => Center + new Vector3(GrhSpiralOffset, 0f, 0f);
+    // the human proof's worlds (and the card that sets the two proofs side by side), a row above, at y = 800
+    public Vector3 GrhOrbitsOrigin => Center + new Vector3(57250f, 800f, 0f);
+    public Vector3 GrhStripOrigin => Center + new Vector3(58750f, 800f, 0f);
+    public Vector3 GrhCardOrigin => Center + new Vector3(60250f, 800f, 0f);
 
     /// <summary>exp:grh:VERB[:ARGS…] (the arguments already resolved for the frame's shape).</summary>
     public void GrhCommand(string verb, string[] args)
@@ -41,9 +51,13 @@ public partial class SacksSpiral
             case "stacks": GrhStacksInit(); return;
             case "spiral": GrhSpiralInit(); return;
             case "zetaline": GrhZetaLineInit(); return;
+            case "orbits": GrhOrbitsInit(); return;
+            case "strip": GrhStripInit(); return;
+            case "card": GrhCardInit(); return;
         }
 
-        if (GrhWobbleCommand(verb, args) || GrhCurveCommand(verb, args) || GrhStacksCommand(verb, args) || GrhSpiralCommand(verb, args)) return;
+        if (GrhWobbleCommand(verb, args) || GrhCurveCommand(verb, args) || GrhStacksCommand(verb, args) || GrhSpiralCommand(verb, args)
+            || GrhOrbitsCommand(verb, args) || GrhStripCommand(verb, args) || GrhCardCommand(verb, args)) return;
         Debug.LogWarning($"exp:grh: no world takes the verb '{verb}'");
     }
 
@@ -59,6 +73,9 @@ public partial class SacksSpiral
             "stacks" => GrhStacksPoint(part),
             "spiral" => GrhSpiralPoint(part),
             "zetaline" => GrhZetaLinePoint(part),
+            "orbits" => GrhOrbitsPoint(part),
+            "strip" => GrhStripPoint(part),
+            "card" => GrhCardPoint(part),
             _ => Center,
         };
     }
