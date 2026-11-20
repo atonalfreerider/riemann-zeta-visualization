@@ -70,8 +70,12 @@ public partial class SacksSpiral
     const float GoNoteX = 11.4f, GoFfX0 = 20f, GoFfX1 = 32f, GoFfRight = 34f, GoDotR = .42f, GoRingR = .9f, GoBandHalf = .75f;
     // P3: the axis of u = log x and its x = 1 end; the bump's height; the flare; the readout's widest line
     static readonly int[] GoWinTicks = { 1, 2, 5, 10, 20, 40 };
-    const float GoWinY = -41f, GoWinX0 = -33f, GoWinUnits = 18f, GoBoxDrop = .55f, GoBumpH = 6f, GoFlareSeconds = .6f;
-    const float GoReadoutW = 64f, GoMarkRowsAt = 1.1f, GoRowGap = .25f;
+    const float GoWinY = -41f, GoBoxDrop = .55f, GoBumpH = 6f, GoFlareSeconds = .6f;
+    // the window's axis: 18 units per unit of log x in a wide frame, 11.5 in a tall one (so it fits a 9:16 frame's width)
+    static float GoWinUnits => Tall ? 11.5f : 18f;
+    static float GoWinX0 => -.5f * GoWinUnits * 3.6889f;
+    static float GoReadoutW => Tall ? 42f : 64f;
+    const float GoMarkRowsAt = 1.1f, GoRowGap = .25f;
     const int GoWinMax = 40, GoBumpSteps = 72;
     // label sizes (font size before LabelBoost)
     const float GoPSize = 22f, GoLenSize = 10f, GoCapSize = 12f, GoWaveSize = 10f, GoTickSize = 10f, GoTitleSize = 16f;
@@ -127,7 +131,7 @@ public partial class SacksSpiral
         public LiveMesh Loops, Beads, Waves, TAxis, Combs, Meet, Comma, Ff, UAxis, Marks, Window;
 
         // P1: each loop's centre (x from O), radius and length log p
-        public readonly float[] LoopX = new float[6], LoopR = new float[6], LoopLog = new float[6];
+        public readonly float[] LoopX = new float[6], LoopY = new float[6], LoopR = new float[6], LoopLog = new float[6];
         public readonly GoLabel[] PTags = new GoLabel[6], LenTags = new GoLabel[6];
         public GoLabel Caption, WaveTag;
 
@@ -203,11 +207,22 @@ public partial class SacksSpiral
             rMax = Mathf.Max(rMax, s.LoopR[i]);
         }
 
-        float x = -total * .5f;
-        for (int i = 0; i < GoLoopP.Length; i++)
+        // one row in a wide frame; in a tall one (SacksSpiral.Tall, set before a chapter's setup runs) two rows of three,
+        // 2, 3, 5 above 7, 11, 13, so the loops fill a 9:16 frame instead of a thin strip across it
+        int perRow = Tall ? 3 : GoLoopP.Length;
+        float[] rowY = Tall ? new[] { 12f, -8f } : new[] { 0f };
+        for (int row = 0, i0 = 0; i0 < GoLoopP.Length; row++, i0 += perRow)
         {
-            s.LoopX[i] = x + s.LoopR[i];
-            x += 2f * s.LoopR[i] + GoLoopGap;
+            int i1 = Mathf.Min(GoLoopP.Length, i0 + perRow);
+            float width = GoLoopGap * (i1 - i0 - 1);
+            for (int i = i0; i < i1; i++) width += 2f * s.LoopR[i];
+            float x = -width * .5f;
+            for (int i = i0; i < i1; i++)
+            {
+                s.LoopX[i] = x + s.LoopR[i];
+                s.LoopY[i] = rowY[Mathf.Min(row, rowY.Length - 1)];
+                x += 2f * s.LoopR[i] + GoLoopGap;
+            }
         }
 
         s.LoopsG = ExpGroup(GoGroup + " loops").transform;
@@ -218,11 +233,15 @@ public partial class SacksSpiral
         s.Waves = new LiveMesh(s.WavesG, "waves", Factory.SoftGlowIntensity, -8);
 
         // in one row under the loops: p (its top clear of the largest loop's tick and flash), its length, then the caption
-        float pTop = -(rMax + 1.15f), pY = pTop - GoHalf(GoPSize);
-        float lenTop = pY - GoHalf(GoPSize) - .3f, lenY = lenTop - GoLines(GoLenSize, 2) * .5f;
-        float capY = lenTop - GoLines(GoLenSize, 2) - .8f - GoHalf(GoCapSize);
+        float capY = 0f;
         for (int i = 0; i < GoLoopP.Length; i++)
         {
+            // the labels of a row sit under its largest loop
+            float rRow = 0f;
+            for (int j = 0; j < GoLoopP.Length; j++) if (s.LoopY[j] == s.LoopY[i]) rRow = Mathf.Max(rRow, s.LoopR[j]);
+            float pTop = s.LoopY[i] - (rRow + 1.15f), pY = pTop - GoHalf(GoPSize);
+            float lenTop = pY - GoHalf(GoPSize) - .3f, lenY = lenTop - GoLines(GoLenSize, 2) * .5f;
+            capY = Mathf.Min(capY, lenTop - GoLines(GoLenSize, 2) - .8f - GoHalf(GoCapSize));
             string p = GoInt(GoLoopP[i]);
             s.PTags[i] = GoTag(s.LoopsG, p, o + new Vector3(s.LoopX[i], pY, -.1f), GoPSize, GrhGold);
             // two lines, so that the labels of the small loops on the left (8 apart) keep clear of each other
@@ -236,7 +255,7 @@ public partial class SacksSpiral
         // over the loop of 3, its lower edge clear of the top of the loop of 5 (the label's second line reaches over it)
         int w = GoWaveLoop;
         string p3 = GoInt(GoLoopP[w]);
-        float waveY = s.LoopR[w + 1] + .6f + GoLines(GoWaveSize, 2) * .5f;
+        float waveY = (Tall ? s.LoopY[w] + s.LoopR[w] + 1.2f : s.LoopR[w + 1] + .6f) + GoLines(GoWaveSize, 2) * .5f;
         s.WaveTag = GoTag(s.WavesG, "waves on the loop of " + p3 + ":\nfrequencies 2πm / log " + p3 + " = " +
             GoF2(2.0 * Math.PI / Math.Log(GoLoopP[w])) + " m", o + new Vector3(s.LoopX[w], waveY, -.1f), GoWaveSize, GrhCyan);
     }
@@ -462,7 +481,7 @@ public partial class SacksSpiral
         float span = 2f * Mathf.PI * trace;
         for (int i = 0; i < GoLoopP.Length; i++)
         {
-            Vector3 c = s.O + new Vector3(s.LoopX[i], 0f, 0f);
+            Vector3 c = s.O + new Vector3(s.LoopX[i], s.LoopY[i], 0f);
             float r = s.LoopR[i];
             // traced counter-clockwise from the base point, as the flow runs
             Vector3 prev = GoOnLoop(c, r, 0f);
@@ -491,7 +510,7 @@ public partial class SacksSpiral
         m.Begin();
         for (int i = 0; i < GoLoopP.Length; i++)
         {
-            Vector3 c = s.O + new Vector3(s.LoopX[i], 0f, 0f);
+            Vector3 c = s.O + new Vector3(s.LoopX[i], s.LoopY[i], 0f);
             float r = s.LoopR[i], fl = GoFlash(flow, s.LoopLog[i]);
             if (fl > .002f)
             {
@@ -516,7 +535,7 @@ public partial class SacksSpiral
         s.SigWaves = sig;
         LiveMesh m = s.Waves;
         m.Begin();
-        Vector3 c = s.O + new Vector3(s.LoopX[GoWaveLoop], 0f, 0f);
+        Vector3 c = s.O + new Vector3(s.LoopX[GoWaveLoop], s.LoopY[GoWaveLoop], 0f);
         float r = s.LoopR[GoWaveLoop];
         for (int mode = 1; mode <= 3; mode++)
         {
@@ -806,7 +825,7 @@ public partial class SacksSpiral
             {
                 int k = Array.IndexOf(GoLoopP, n1);
                 if (k < 0) return o;
-                Vector3 c = o + new Vector3(s.LoopX[k], 0f, 0f);
+                Vector3 c = o + new Vector3(s.LoopX[k], s.LoopY[k], 0f);
                 float r = s.LoopR[k];
                 return (kind == "loop" ? c + new Vector3(0f, r, 0f) : kind == "base" ? c - new Vector3(0f, r, 0f) : GoBeadAt(c, r, s.Flow, s.LoopLog[k])) + lift;
             }

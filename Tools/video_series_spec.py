@@ -1684,11 +1684,14 @@ def GB(o, x0, x1, y0, y1):
     return (ox + x0, ox + x1, oy + y0, oy + y1)
 
 
-def G(o, *boxes, el=89.5, spin=0, **kw):
+def G(o, *boxes, el=89.5, spin=0, tall=None, **kw):
     """A shot of world o: one box, or two to ease between, framed in the safe band of both shapes (as TOP), turning at
-    spin degrees a second."""
-    b = [BOX(*GB(o, *x)) for x in boxes]
-    t = [BOX(*GB(o, *x), tall=True) for x in boxes]
+    spin degrees a second. A box may be a pair (wide box, tall box) for a world laid out differently in a 9:16 frame;
+    tall= gives the whole list of tall boxes instead."""
+    wide = [x[0] if isinstance(x[0], tuple) else x for x in boxes]
+    tl = tall or [x[1] if isinstance(x[0], tuple) else x for x in boxes]
+    b = [BOX(*GB(o, *x)) for x in wide]
+    t = [BOX(*GB(o, *x), tall=True) for x in tl]
     return C(at=alt(">".join(x["at"] for x in b), ">".join(x["at"] for x in t)),
              fit=alt(">".join(x["fit"] for x in b), ">".join(x["fit"] for x in t)), el=el, az=-90, spin=spin, rise=RISE, **kw)
 
@@ -1701,7 +1704,9 @@ C_COUNTS, C_POWERS, C_ZETA, C_MAX = (133, 187, -22, 23), (224, 279, -19.5, 17.5)
 S_NECK, S_STACKS, S_BARS = (-21, 21, -19, 23), (-21, 21, -14, 24.3), (-25.5, 25.5, -37.5, 25.5)
 S_DEMO, S_CHAIN, S_DICT = (48, 92, -19, 14), (112, 154, -18.5, 24.5), (188, 242, -18, 18)
 P_ALL, P_HUD, P_OBL = (-29, 29.5, -29.3, 28.7), (-29.7, 35.3, -31.2, 33.2), (-28.6, 29, -25.7, 15.9)
-O_LOOPS, O_COMBS, O_WINDOW = (-40, 40, -14, 14), (-30, 34, 30, 92), (-36, 36, -56, -24)
+# the loops lie in one row in 16:9 and in two rows of three (2, 3, 5 over 7, 11, 13) in 9:16, where the window shrinks too
+O_LOOPS = ((-40, 40, -14, 14), (-24, 24, -26, 24))
+O_COMBS, O_WINDOW = (-30, 34, 30, 92), ((-36, 36, -56, -24), (-24, 24, -56, -26))
 T_STRIP, T_BOTH, T_BALANCE = (-22, 22, -6, 58), (-22, 64, -6, 58), (26, 64, 0, 44)
 V_CARD = [(-31, 31, 60 * k - 23, 60 * k + 23) for k in range(3)]
 # the lifted tower of √X rings (el 25): the spiral builder's raised framing
