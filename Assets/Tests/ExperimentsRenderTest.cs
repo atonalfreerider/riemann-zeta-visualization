@@ -2214,8 +2214,8 @@ public class ExperimentsRenderTest
         yield return GShot("SB1-the-curve-sorted-by-E8s-clock", gc, -27f, 27f, -27f, 27f);
         Tw("gc.lattice", 1); Tw("gc.p", 7); Tw("gc.drop", 1);
         yield return GShot("SB2-frobenius-on-the-hexagonal-lattice", gc, 53f, 107f, -34f, 30f);
-        Tw("gc.drop", 0); Tw("gc.wind", 0);
-        yield return GShot("SB3-the-critical-line-beside-the-circle", gc, 66f, 96f, -58f, 58f);
+        Tw("gc.drop", 0); Tw("gc.wind", 0); Tw("gc.line", 1);
+        yield return GShot("SB3-the-critical-line-beside-the-circle", gc, 51f, 109f, -57f, 57f);
         Tw("gc.wind", 1);
         yield return GShot("SB4-the-critical-line-wound-onto-the-circle", gc, 53f, 107f, -34f, 30f);
         Tw("gc.counts", 1); Tw("gc.countsx", 1000);
@@ -2234,8 +2234,8 @@ public class ExperimentsRenderTest
         yield return GShot("SC3-thirteen-rings-for-169", gs, -25f, 25f, -38f, 24f, 60f);
         Tw("gs.demo", 1); Tw("gs.m", 7);
         yield return GShot("SC4-a-root-seven-times-over", gs, 46f, 94f, -18f, 18f);
-        Tw("gs.chain", 1); Tw("gs.links", 9); Tw("gs.won", 1); Tw("gs.claim", 1);
-        yield return GShot("SC5-the-notes-chain-of-theta-lifts", gs, 124f, 162f, -22f, 24f, 62f);
+        Tw("gs.chain", 1); Tw("gs.links", 9); Tw("gs.won", 1); Tw("gs.claim", 1); Tw("gs.twist", 35);
+        yield return GShot("SC5-the-notes-chain-of-theta-lifts", gs, 112f, 154f, -18.5f, 24.5f, 60f);
         Tw("gs.dict", 5);
         yield return GShot("SC6-the-dictionary", gs, 186f, 244f, -19f, 19f);
         sacks.ClearExperiments();

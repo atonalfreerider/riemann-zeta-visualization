@@ -1,110 +1,138 @@
-# The geometry of a claimed proof (grh1 … grh6)
+# Man versus machine: two claimed proofs of the Generalized Riemann Hypothesis (grh1 … grh8)
 
-Six short vertical videos (9:16, about a minute each) on the claim, posted on 20 November 2026 by Levent Alpöge, that he
-and Claude have proved the Riemann Hypothesis and the Generalized Riemann Hypothesis. The note ("Remark", four pages) gives
-no paper, only a Lean formalization in fourteen archive parts that, as of this writing, nobody outside the author's circle
-has checked. The videos say so, keep the note's claims apart from established mathematics, and spend most of their time on
-the established geometry the argument grows from and on what the primes would gain: error bars that are guaranteed.
+Eight short vertical videos (9:16, about a minute each). On 20 November 2026 two claimed proofs of the Generalized Riemann
+Hypothesis were dated the same day:
 
-Every number below was computed for these videos (Tools/grh_data.py; the checks are in the commit messages).
+* **the machine** — Levent Alpöge's four-page note "Remark", which credits Claude, an AI, with much of the work, and gives
+  the proof only as Lean code (fourteen archive parts; an informal draft ran past 250 000 pages);
+* **the man** — Alessandro Maria Masullo's "The Music of the Primes", 940 pages written over about twelve years (begun as
+  Brian Conrad's student at Stanford), released early "in light of the current climate", with an unfinished introduction,
+  known glitches, and a final chapter (the deduction of GRH from its trace formula) still holding placeholders.
 
-## grh1 · A claimed proof, and the square root it needs
+As of that day neither had been checked by anyone outside its author's circle. The series says so, keeps each proof's
+claims apart from established mathematics, and spends its time on the geometry: the formula both aim at, the road each
+takes, where they part and where they meet, and what the primes would gain. "Man versus machine" is the series' framing:
+the machine's proof is a human working with an AI, the man's a human with his advisor's help.
 
-1. On November twentieth, 2026, the mathematician Levent Alpöge posted a short note. He believes that he and Claude, an AI,
-   have proved the Riemann Hypothesis, and the generalized one with it.
-   *(home view: the Sacks spiral on its saddle, the master wave, the zeta trail rising; board: "a claimed proof")*
-2. The proof is written in Lean, a language a computer can check line by line. So far nobody outside has checked it. So
-   this is a claim. Here is the geometry behind it.
-3. First, what it would pin down. Weigh every prime power n up to X by log p, times X over n, minus one, and add them up.
-   *(the Sacks spiral, flat: the numbers up to X light, prime powers grow needles of their weight, tall near the centre,
-   fading to nothing at X)*
-4. The total is X log X, minus one plus Euler's gamma, times X, plus a wobble. The note works with exactly this sum.
-5. The Riemann Hypothesis says the wobble never passes zero point zero four six times the square root of X. Counted from
-   every prime up to a hundred million, it stays within about half of that.
-   *(the wobble ÷ √X against log X, with the band ±0.0462)*
-6. And the note's key line: to prove it, chain together about root X theta lifts, each standing in for a repeated root.
-   Why a square root? That's the story of the next five videos.
+Every number was computed for these videos (Tools/grh_data.py; the checks are in the commit messages). Every line was
+checked by a verifier and a skeptic (claims, numbers, faithfulness to both texts) and screened by Jev.
 
-## grh2 · The shadow over a finite field
+## grh1 · Man versus machine
 
-1. The argument descends from a world where the Riemann Hypothesis is a theorem. Take the curve y squared equals x cubed
-   plus one, and count its solutions mod a prime p.
-2. Put each prime on E8's clock of thirty hours. On the gold hours eleven, seventeen, twenty-three and twenty-nine, the
-   curve has exactly p plus one points. Every time.
-3. On the hours one, seven, thirteen and nineteen it wobbles: p plus one, minus a. And a lives on the hexagonal lattice:
-   the curve picks out one of the lattice points at distance root p from the centre, and a is twice its x.
+1. On November twentieth, 2026, two proofs of the same conjecture were dated the same day: the Generalized Riemann
+   Hypothesis, which says where the zeros of zeta and its cousins lie, and so how evenly the primes are spread.
+2. One is a four-page note by the mathematician Levent Alpöge, who credits Claude, an AI, with much of the work. The proof
+   itself is Lean code, which a computer can check step by step.
+3. The other is nine hundred forty pages by Alessandro Masullo, twelve years in the making, released early, he writes,
+   because of the current climate. The chapter that draws the conclusion still has placeholders.
+4. Neither has been checked by anyone outside. So this is not a verdict. It's a look at two very different roads to the
+   same summit.
+5. Here is the summit. If the hypothesis holds, every count of primes comes with a guaranteed error bar. Below a billion,
+   the count is pinned to within twenty-six thousand of Gauss's estimate. It's off by seventeen hundred.
+6. The machine's road starts in a finite field. The man's road starts with the primes as loops. Both aim at one formula.
+
+## grh2 · The same music
+
+1. Both proofs aim at one formula. Weigh every prime power n up to X by log p, times one less than X over n, and add them
+   up.
+2. The total is X log X, minus one plus Euler's gamma, all times X, plus log two pi, plus a wobble. The machine's note
+   works with exactly this sum.
+3. The wobble is built from the zeros: every zero above the axis adds an arrow, two over its size squared long if the
+   zero is on the line, turning by its height times log X.
+4. Chain them, and the tip draws the wobble divided by root X. With ten thousand zeros it matches the sum over the primes,
+   all the way to a hundred million, so closely the two curves can't be told apart.
+5. On the line, every arrow keeps its length, so the chain never leaves a disc whose radius is all the lengths together:
+   zero point zero four six two. A zero at three quarters would break out just after X passes two hundred.
+6. Both proofs claim that never happens, from opposite sides: the machine bounds the primes' side by a square root; the
+   man makes the zeros' side blind to anything off the line.
+
+## grh3 · The machine, 1: a finite field
+
+1. The machine's road starts where the hypothesis is already a theorem. Take the curve y squared equals x cubed plus one,
+   and count its points mod a prime p, plus one point at infinity.
+2. Put each prime on E8's clock of thirty hours. On the hours eleven, seventeen, twenty-three and twenty-nine, the curve
+   has exactly p plus one points. Every time.
+3. On the hours one, seven, thirteen and nineteen it wobbles: p plus one, minus a. And a comes from the hexagonal
+   lattice: the curve picks out a lattice point at distance root p from the centre, and a is twice its x.
 4. For seven, the point sits at x equals minus two: a is minus four, and the curve has twelve points.
 5. A point on the circle is never farther out than the circle. So the wobble is at most two root p: the Riemann
-   Hypothesis for this curve, proved by Helmut Hasse in 1933.
-   *(the counts p + 1 − a for every prime below a thousand, inside the band ±2√p; hours 11, 17, 23, 29 exactly on zero)*
-6. Why call it the Riemann Hypothesis? Wind the critical line onto the circle of radius root p, one turn for every two pi
-   over log p of height. The curve's zeta zeros all land on the two lattice points: on the line, repeating forever.
-7. Over the field of p squared elements, p cubed, and on up, the point is raised to powers: on the circle it just turns.
-   Off the circle it would spiral out, and the counts would burst their band.
-8. Over the whole numbers there is no p to wind by: the line never closes, and the zeros never repeat. That is the gap the
-   note claims to cross.
+   Hypothesis for this curve. Helmut Hasse proved it for every elliptic curve, in the nineteen thirties.
+6. Wind the critical line onto the circle of radius root p, one turn for every two pi over log p of height: the curve's
+   zeta zeros all land on the point and its mirror image. On the line, repeating forever.
+7. Over the whole numbers there is no p to wind by: the line never closes, and the zeros never fall into a repeating
+   pattern. That is the gap both proofs claim to cross.
 
-## grh3 · Stacks of root q rings
+## grh4 · The machine, 2: stacks of root q rings
 
-1. How do you prove a bound like that by counting? In 1969 Sergei Stepanov found a way with polynomials, and Enrico
-   Bombieri turned it into a short proof for every curve: build a function that vanishes at every point of the curve but
-   one.
-2. Not just once. Bombieri's function is a perfect power, a root q-th power, so wherever it vanishes it vanishes root q
-   times over: a stack of root q rings on every point.
-   *(q = 49: the 47 points of the curve over the field of 49 elements besides the point at infinity, then 7 rings on each)*
-3. On a closed curve a function has exactly as many zeros as poles, and this one has a single pole, at infinity, of order
-   about q root q plus three q.
-4. So the rings can't outnumber the pole: forty-seven stacks of seven make three hundred twenty-nine, against four hundred
-   eighty-three. Divide by the height of a stack: at most q plus three root q points, seventy here. The truth is
-   forty-eight.
+1. How do you prove such a bound by counting? In 1969 Sergei Stepanov found a way with polynomials, and Enrico Bombieri
+   turned it into a short proof for every curve: build a function that vanishes at every point we count but one.
+2. Not just once. In a field of q elements, with q a square like forty-nine, Bombieri's function is a root q-th power, so
+   wherever it vanishes it vanishes at least root q times over: a stack of root q rings on every point.
+3. On a closed curve a function has exactly as many zeros as poles, each counted as often as it repeats, and this one has
+   a single pole, at infinity, of order at most q root q plus three q.
+4. So the rings can't outnumber the pole: forty-seven stacks of seven make three hundred twenty-nine, against at most four
+   hundred eighty-three. Divide by the height of a stack and add the point at infinity: at most seventy points. The truth
+   is forty-eight.
 5. With a hundred sixty-nine elements the stacks are thirteen rings tall, and the count allows at most two hundred eight
    points. The truth is one hundred ninety-two. The square root is the height of the stacks.
-6. The height comes free with the field: raising to the power q fixes every point, and q is root q times root q.
-7. Over the whole numbers there is nothing like it. Repeated roots are found with derivatives, and you can't
-   differentiate a whole number. That is the wall the note goes around.
+6. The height comes free with the field: root q is a power of p, so a sum of root q-th powers is itself a root q-th power.
+   Over the whole numbers nothing like it is known: there's no good way to differentiate a whole number.
 
-## grh4 · A chain of root X lifts (the note's claim)
+## grh5 · The machine, 3: a chain of root X lifts
 
-1. Over the whole numbers the note makes its repeated roots another way, from theta lifts. This is the new idea, and it is
-   exactly what the Lean files have to confirm.
-2. A theta lift carries a symmetric object, an automorphic form, from one group of complex rotations to a bigger one. The
-   note chains them: U of X zero, to U of X one, on up to U of X m.
-3. Each lift wins one more order of vanishing: m lifts act like a root repeated m times.
+1. Over the whole numbers, the note imitates repeated roots another way: with a chain of theta lifts. This is the step the
+   note singles out, and like every other step, the Lean files have to confirm it.
+2. A theta lift carries a highly symmetric function, an automorphic form, from one group of complex rotations to a bigger
+   one. The note chains them: U of X nought, to U of X one, on up to U of X m. Those X's are spaces, not our number X.
+3. In the note, each lift wins one more order of multiplicity: m lifts act like a root repeated m times.
 4. For the weighted prime sum of length X, Claude suggested a chain root X long. The note adds: what else could it be?
 5. Over a finite field, a sum of length q needed stacks of root q. Over the whole numbers, a sum of length X gets a chain
-   of root X. The same square root.
-6. On Sacks's spiral you can see the count: the numbers up to X wind around exactly root X times. Picture one lift for
-   every turn.
-7. The rest of the note's twenty-step timeline pays for the chain: the norms of the lifts, a seesaw of periods, an Iwasawa
-   tower. If they hold, the stacks give the square root, and the square root is a prediction about the primes.
+   of root X. On Sacks's spiral the numbers up to X wind around exactly root X times: picture one lift per turn.
+6. Around the chain, the note's twenty-step timeline lists much more: the norms of the lifts, a seesaw of periods, an
+   Iwasawa tower. If all of it holds, the chain gives the square root.
 
-## grh5 · The zeros' chain: the prediction
+## grh6 · The man, 1: primes as loops
 
-1. Here is the prediction. The wobble is built from the zeta zeros: every zero above the axis adds an arrow, two over its
-   size squared long, turning by gamma times log X.
-2. Chain them, and as X grows the chain winds, like zeta's own chain with the roles swapped: zeta's chain turns whole
-   numbers by the zeros' heights, this one turns the zeros by log X.
-3. The tip's height is the wobble over root X. With ten thousand zeros it matches the count from the primes, all the way
-   to a hundred million, so closely that the two curves can't be told apart.
-4. On the line every arrow keeps its length, so the chain can never leave a disc as wide as all the lengths together: two
-   plus gamma minus log four pi, about zero point zero four six.
-5. Why is every length positive? Two symmetries act on the zeros: s to one minus s, a half turn about one half, and s to
-   its mirror image. On the line both land on the same point, so rho times one minus rho is rho times its mirror: its size
-   squared. The note leans on this kind of sign, from Guinand and Weil's explicit formula.
-6. Now move one zero off the line, to three quarters. Its arrow grows like X to the one quarter and spirals out, and by the
-   time X passes two hundred the wobble has broken out of its band. The Riemann Hypothesis says that never happens.
-7. If the proof holds, the primes get guaranteed error bars: from 2657 on, the number of primes up to x stays within root x
-   log x over eight pi of Gauss's li of x, and every stretch of twenty-two twenty-fifths root x log x holds a prime.
+1. The man's road starts from a dream of Alain Connes and Christopher Deninger: read the primes as loops. Under one flow
+   that stretches every number, each prime p is a closed orbit of length log p.
+2. On a loop, functions are waves that fit a whole number of times around. For the loop of p, their frequencies are spaced
+   two pi over log p: a comb. The same comb holds the poles of p's factor in the Euler product.
+3. Every prime has its comb, and two combs meet only at zero, because no whole-number relation ties log two to log three.
+   Two and three come closest near height one hundred nine, where two to the nineteenth almost equals three to the
+   twelfth: the Pythagorean comma. Close, never equal.
+4. Masullo names this independence of the logarithms as a reason his method says yes for number fields. In a function
+   field every comb repeats with one period, and the strips become annuli.
+5. Now take a test signal that only sees lengths from one to T. On the loop of p it can only register if a power of p is
+   below T: every larger prime contributes exactly zero. That is Poisson summation.
+6. Masullo's new tool, orbital Schauder bases, writes each prime's share of a trace in its own loop's waves, and shows
+   that all but finitely many shares vanish.
 
-## grh6 · E8's clock, if the generalized hypothesis holds
+## grh7 · The man, 2: zeros seen through a strip
 
-1. The generalized hypothesis reaches past zeta, to the L-functions that sort the primes onto the eight gold hours of
-   E8's clock.
-2. Each hour gets one eighth of the primes. How evenly? Each hour's wobble is again a chain of turning arrows, one for every
-   zero of eight L-functions.
-3. If those zeros sit on the line, as the note claims, each hour's count stays within about root x log x of one eighth,
-   forever.
-4. And the zeros predict a bias you can see: the hours one and nineteen, where the squares of primes land, run behind the
-   other six.
-5. Proved, these would be guarantees. Until the Lean files are checked, they are what they have been for a hundred and
-   sixty-seven years: predictions.
+1. A trace formula has two sides: the loops of the primes, and the zeros. Masullo measures functions with a norm that
+   sees only a strip of half-width a around the critical line.
+2. Inside the strip, a zero shows up in the trace. Outside, evaluating there isn't even continuous, so the zero can't be
+   seen. In his words, the zeros are victims of the topology.
+3. The primes' side doesn't depend on a, and the trace formula, he writes, holds for every width, however thin.
+4. Now suppose a zero sat at three quarters. In a wide strip it is counted; in a narrow one it drops out, and the two
+   sides could no longer balance. So, if every step holds, no zero can sit off the line.
+5. And the one half? He says it is forced by the measure: twisting by the square root of the norm turns the multiplicative
+   measure into the additive one, along the diagonal.
+6. No positivity is used. Weil showed that a sign for every test function is equivalent to the hypothesis; the test
+   functions Masullo's trace formula needs exclude Weil's positive ones.
+
+## grh8 · Where they part, and where they meet
+
+1. In a finite field the critical line winds into a circle, and strips become annuli. The machine's proof grows out of
+   that world. The man's paper says its method cannot work there.
+2. There, zeros can even collide. Over the field of p squared elements, for the primes on hours eleven, seventeen,
+   twenty-three and twenty-nine, our curve's two Frobenius points both land on minus p: a double zero. The curve is
+   maximal: for eleven, one hundred forty-four points, twelve squared.
+3. Where does the one half come from? For the machine, from multiplicity: the height of a stack, a chain of root X lifts.
+   For the man, from the measure, and a strip that shrinks onto the line.
+4. Where they meet: Weil's explicit formula, theta functions, every Hecke character at once, and Deligne's proof over
+   finite fields as a guide.
+5. Where they stand: one is code a computer can check, not yet checked by anyone outside. The other is pages a person can
+   read, with its last chapter still to be written.
+6. If either holds, the primes get guaranteed error bars, on every hour of E8's clock. Until then they stay predictions,
+   as the Riemann Hypothesis itself has been for a hundred and sixty-seven years.

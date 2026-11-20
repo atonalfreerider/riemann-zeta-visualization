@@ -22,6 +22,8 @@ using UnityEngine;
 ///   exp:grh:strip    the human proof's strip: zeros seen only within |Re ρ − ½| < a, the balance of the trace formula, a
 ///                    ghost zero that would drop out as the strip narrows (SacksGrhStrip.cs; parameters gt.*)
 ///   exp:grh:card     the two proofs side by side, row by row (SacksGrhCard.cs; parameters gv.*)
+///   exp:grh:maximal  y² = x³ + 1 over F_{p²}, p ≡ 2 mod 3: the two Frobenius points squared onto −p, a double zero
+///                    (SacksGrhMaximal.cs; parameters gm.*)
 ///   exp:grh:zetaline ζ's own critical line beside the curve world's lattice: its first zeros as ticks, never periodic, for the
 ///                    contrast with the zeros of a curve over F_p that repeat once a turn (below; parameter gz.line)
 /// Every other exp:grh:VERB goes to the worlds in turn until one takes it. Callouts: exp:callgrh:WORLD/PART:… (GrhPoint).
@@ -54,6 +56,7 @@ public partial class SacksSpiral
             case "orbits": GrhOrbitsInit(); return;
             case "strip": GrhStripInit(); return;
             case "card": GrhCardInit(); return;
+            case "maximal": GrhMaximalInit(); return;
         }
 
         if (GrhWobbleCommand(verb, args) || GrhCurveCommand(verb, args) || GrhStacksCommand(verb, args) || GrhSpiralCommand(verb, args)
@@ -79,6 +82,7 @@ public partial class SacksSpiral
             "orbits" => GrhOrbitsPoint(part),
             "strip" => GrhStripPoint(part),
             "card" => GrhCardPoint(part),
+            "maximal" => GrhMaximalPoint(part),
             _ => Center,
         };
     }
