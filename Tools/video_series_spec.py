@@ -1705,7 +1705,8 @@ S_NECK, S_STACKS, S_BARS = (-21, 21, -19, 23), (-21, 21, -14, 24.3), (-25.5, 25.
 S_DEMO, S_CHAIN, S_DICT = (48, 92, -19, 14), (112, 154, -18.5, 24.5), (188, 242, -18, 18)
 P_ALL, P_HUD, P_OBL = (-29, 29.5, -29.3, 28.7), (-29.7, 35.3, -31.2, 33.2), (-28.6, 29, -25.7, 15.9)
 # the loops lie in one row in 16:9 and in two rows of three (2, 3, 5 over 7, 11, 13) in 9:16, where the window shrinks too
-O_LOOPS = ((-40, 40, -14, 14), (-24, 24, -26, 24))
+O_LOOPS = ((-40, 40, -14, 14), (-24, 24, -31, 24))
+O_LOOPWIN = ((-40, 40, -58, 16), (-26, 26, -60, 26))       # the loops and the window together
 O_COMBS, O_WINDOW = (-30, 34, 30, 92), ((-36, 36, -56, -24), (-24, 24, -56, -26))
 T_STRIP, T_BOTH, T_BALANCE = (-22, 22, -6, 58), (-22, 64, -6, 58), (26, 64, 0, 44)
 V_CARD = [(-31, 31, 60 * k - 23, 60 * k + 23) for k in range(3)]
@@ -1961,7 +1962,7 @@ GRH6 = dict(
         dict(text="On a loop, functions are waves that fit a whole number of times around. For the loop of p, their frequencies "
                   "are spaced two pi over log p: a comb. The same comb holds the poles of p's factor in the Euler product.",
              camera=G(GO0, O_LOOPS, O_COMBS, span=4, hold="{comb}"),
-             actions=[at("waves", tw("go.modes", 1, "{waves~comb}")), at("comb", tw("go.comb", 1, 1.5)),
+             actions=[at("waves", tw("go.modes", 1, "{waves~comb}")), at("comb", tw("go.comb", 1, 1.5)), at("comb", tw("go.loops", 0, 1.5)),
                       say("waves on a loop", "frequencies 2πm / log p:  the poles of 1/(1 − p<sup>−s</sup>)")]),
         dict(text="Every prime has its comb, and two combs meet only at zero, because no whole-number relation ties log two to "
                   "log three. Two and three come close near height one hundred nine, where two to the nineteenth almost "
@@ -1976,11 +1977,11 @@ GRH6 = dict(
         dict(text="Now take a test signal that only sees lengths from one to T. On the loop of p it can only register if a power "
                   "of p is below T: every larger prime contributes exactly zero. That is Poisson summation.",
              camera=G(GO0, O_WINDOW),
-             actions=["exp:snap", tw("go.window", 1, 1), at("only#2", tw("go.T", 12, 0)),
+             actions=["exp:snap", tw("go.loops", 1, 1), tw("go.window", 1, 1), at("only#2", tw("go.T", 12, 0)),
                       say("Poisson summation on each loop", "trace on the loop of p  =  Σ<sub>k</sub> φ(p<sup>k</sup>):  zero once p ≥ T")]),
         dict(text="Masullo's new tool, orbital Schauder bases, writes each prime's share of a trace in its own loop's waves, and, "
                   "he argues, all but finitely many shares vanish.",
-             camera=G(GO0, O_WINDOW, O_LOOPS, span=4),
+             camera=G(GO0, O_WINDOW, O_LOOPWIN, span=4),
              actions=[at("tool", tw("go.T", 30, "{tool~end}")),
                       say("orbital Schauder bases", "a basis of waves on each loop:  only the primes below T are left")],
              pause=1.4),
@@ -2016,7 +2017,7 @@ GRH7 = dict(
         dict(text="And the one half? He says it is forced by the measure: twisting by the square root of the norm turns the "
                   "multiplicative measure into the additive one, along the diagonal.",
              camera=G(GT0, T_STRIP),
-             actions=[tw("gt.ghost", 0, 1), tw("gt.verdict", 0, 1), tw("gt.a", .02, 3),
+             actions=[tw("gt.ghost", 0, 1), tw("gt.verdict", 0, 1), tw("gt.balance", 0, 1), tw("gt.a", .02, 3),
                       say("why ½", "|x|<sup>½</sup>|y|<sup>½</sup> on the diagonal:  |x| · d<sup>×</sup>x = dx  (his §1.2.3)")]),
         dict(text="Weil's positivity criterion isn't used, he writes. Weil showed that a sign for every test function is "
                   "equivalent to the hypothesis; the test functions Masullo's trace formula needs exclude Weil's positive ones.",
