@@ -16,7 +16,9 @@ using UnityEngine;
 /// </summary>
 public partial class SacksSpiral
 {
-    const float GrhWobbleOffset = 132000f, GrhCurveOffset = 136000f, GrhStackOffset = 140000f, GrhSpiralOffset = 144000f;
+    // in the empty band between the E-construction panels (to ~55000) and E8's Lie world (62000): below 65536 positions resolve
+    // to 1/256 of a unit (past 131072 only to 1/64, too coarse for the small rings)
+    const float GrhWobbleOffset = 56500f, GrhCurveOffset = 58000f, GrhStackOffset = 59500f, GrhSpiralOffset = 60500f;
 
     public Vector3 GrhWobbleOrigin => Center + new Vector3(GrhWobbleOffset, 0f, 0f);
     public Vector3 GrhCurveOrigin => Center + new Vector3(GrhCurveOffset, 0f, 0f);
