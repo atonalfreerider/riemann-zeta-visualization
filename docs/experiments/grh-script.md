@@ -92,9 +92,10 @@ by Jev.
 3. In the note, each lift wins one more order of multiplicity: m lifts act like a root repeated m times.
 4. For the weighted prime sum of length X, Claude suggested a chain root X long. The note adds: what else could it be?
 5. Over a finite field, a sum of length q needed stacks of root q. Over the whole numbers, the note's chain for a sum of
-   length X is root X long: the same square root. On Sacks's spiral the numbers up to X take exactly root X turns, since
-   each turn ends on a square: a picture of the count, not of the lifts.
-6. Around the chain, the note's rough timeline, which it says Claude compiled, lists much more: the norms of the lifts, a
+   length X is root X long: the same square root.
+6. On Sacks's spiral the numbers up to X take exactly root X turns, since each turn ends on a square: a picture of the
+   count, not of the lifts.
+7. Around the chain, the note's rough timeline, which it says Claude compiled, lists much more: the norms of the lifts, a
    seesaw of periods, an Iwasawa tower. By the note's own count the lifts alone would stop at two thirds. If all the rest
    holds, it gets its square root.
 

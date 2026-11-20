@@ -1702,7 +1702,7 @@ W_MIRROR, W_SCHOEN, W_HOURS = (-8, 42.5, 44, 91), (97.5, 147, -19, 19.5), (167, 
 C_CLOCK, C_LATTICE, C_LINE = (-26.5, 26.5, -28, 26.5), (51, 109, -31.5, 29.5), (51, 109, -57, 57)
 C_COUNTS, C_POWERS, C_ZETA, C_MAX = (133, 187, -22, 23), (224, 279, -19.5, 17.5), (53, 132, -46, 37), (306, 354, -23, 24)
 S_NECK, S_STACKS, S_BARS = (-21, 21, -19, 23), (-21, 21, -14, 24.3), (-25.5, 25.5, -37.5, 25.5)
-S_DEMO, S_CHAIN, S_DICT = (48, 92, -19, 14), (112, 154, -18.5, 24.5), (188, 242, -18, 18)
+S_DEMO, S_CHAIN, S_DICT = (48, 92, -19, 14), (112, 154, -25, 24.5), (188, 242, -18, 18)
 P_ALL, P_HUD, P_OBL = (-29, 29.5, -29.3, 28.7), (-29.7, 35.3, -31.2, 33.2), (-28.6, 29, -25.7, 15.9)
 # the loops lie in one row in 16:9 and in two rows of three (2, 3, 5 over 7, 11, 13) in 9:16, where the window shrinks too
 O_LOOPS = ((-40, 40, -14, 14), (-24, 24, -31, 24))
@@ -1935,17 +1935,20 @@ GRH5 = dict(
              actions=[at("claude", tw("gs.claim", 1, 1)),
                       say("m ≈ √X", "the note: Claude suggested √X lifts;  “And yet, what else could it be?”")]),
         dict(text="Over a finite field, a sum of length q needed stacks of root q. Over the whole numbers, the note's chain for "
-                  "a sum of length X is root X long: the same square root. On Sacks's spiral the numbers up to X take exactly "
-                  "root X turns, since each turn ends on a square: a picture of the count, not of the lifts.",
+                  "a sum of length X is root X long: the same square root.",
              camera=G(GS0, S_DICT),
-             actions=["exp:snap", at("over", tw("gs.dict", 5, "{over~spiral}", "linear")),
+             actions=["exp:snap", at("over", tw("gs.dict", 5, "{over~end}", "linear")),
                       say("the dictionary", "F<sub>q</sub>: √q rings per point   ·   the integers: √X theta lifts (claimed)")]),
+        dict(text="On Sacks's spiral the numbers up to X take exactly root X turns, since each turn ends on a square: a picture "
+                  "of the count, not of the lifts.",
+             camera=G(GP0, P_ALL),
+             actions=["exp:snap", tw("gp.dots", 1, .8), tw("gp.curve", 1, .8), at("turns", tw("gp.turns", 1, 1.5)),
+                      say("√X turns", "n sits at radius √n:  turn k ends on k², so the numbers up to X make √X turns")]),
         dict(text="Around the chain, the note's rough timeline, which it says Claude compiled, lists much more: the norms of the "
                   "lifts, a seesaw of periods, an Iwasawa tower. By the note's own count the lifts alone would stop at two "
                   "thirds. If all the rest holds, it gets its square root.",
              camera=P_TOWER,
-             actions=["exp:snap", tw("gp.dots", 1, 0), tw("gp.curve", 1, 0), tw("gp.turns", 1, 0), tw("gp.lift", 0, 0),
-                      at("around", tw("gp.lift", 1, "{around~end}")),
+             actions=["exp:snap", tw("gp.lift", 0, 0), at("around", tw("gp.lift", 1, "{around~end}")),
                       say("still to be checked", "norms of the lifts  ·  a seesaw of periods  ·  an Iwasawa tower  ·  “one would stop at 2/3 a priori”")],
              pause=1.4),
     ])
