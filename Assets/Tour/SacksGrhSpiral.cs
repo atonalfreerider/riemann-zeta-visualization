@@ -20,9 +20,10 @@ using UnityEngine;
 ///   gp.needles 0 … 1: the needles grow (and fade in) to height gp.h · Λ(n)(1/n − 1/X) · 30: n = 2 at X = 900 is 10.4 units
 ///   gp.h       (1): the needles' scale
 ///   gp.hud     0 … 1: the sums in the top-right corner, exact in double from the prime powers ≤ X:
-///              X; A = Σ Λ(n)(X/n − 1); M = X log X − (1 + γ)X; the wobble W = A − M (that is S(X)) and W ÷ √X
-///   gp.rh      0 … 1 (0): from ½ the corner adds the line "= log 2π + c √X", c = (W − log 2π)/√X: the part of the wobble the
-///              Riemann Hypothesis bounds by 0.0462 (W ÷ √X itself is 0.065 at X = 900, almost all of it log 2π ÷ 30)
+///              X; A = Σ Λ(n)(X/n − 1); M = X log X − (1 + γ)X; the rest R = A − M (that is S(X)) and R ÷ √X
+///   gp.rh      0 … 1 (0): from ½ the corner adds "= log 2π + wobble" and "wobble = c √X", c = (R − log 2π)/√X: the
+///              part the Riemann Hypothesis bounds by 0.0462 (the trivial zeros' sliver, under 10⁻⁶ once X ≥ 30, left in;
+///              R ÷ √X itself is 0.065 at X = 900, almost all of it log 2π ÷ 30)
 ///   gp.lift    0 … 1: each completed turn K rises out of the page to height K · gp.ring while closing into the circle of its
 ///              mean radius Rs·(K − ½), so the turns become a tower of ⌊√X⌋ rings (a cone); the dots, needles and turn numbers
 ///              fade out; a note fades in above the tower
@@ -80,6 +81,7 @@ public partial class SacksSpiral
         public double HudX = -1;
         public int HudMode = -1;
         public bool HudTall, HudShown;
+        public int CountMode = -1; // where the turn count sits: 0 right of the rim, 1 under it (a 9:16 frame)
         public string HudText = "";
         // the state as drawn, for the callouts
         public double X = GpMax;
@@ -304,6 +306,15 @@ public partial class SacksSpiral
         GpFade(s, 3, s.Needles.Renderer, Mathf.Clamp01(grow * 4f) * stay);
         for (int k = 1; k <= GpTurnLabels; k++) GpLabel(s, k - 1, s.Nums[k - 1], k <= kc ? turns * stay * legible : 0f);
         GpLabel(s, GpTurnLabels, s.Count, turns);
+        int cm = Tall ? 1 : 0;
+        if (cm != s.CountMode)
+        {
+            // in a 9:16 frame the rim's right side is the frame's edge: the count goes under the rim instead
+            s.CountMode = cm;
+            s.Count.Alignment = cm == 1 ? TextAlignmentOptions.Center : TextAlignmentOptions.Left;
+            s.Count.transform.position = s.O + (cm == 1 ? new Vector3(0f, -(GpRs * GpTurnMax + 2.6f), -.1f) : new Vector3(GpRs * GpTurnMax + 1.4f, 0f, -.1f));
+        }
+
         GpLabel(s, GpTurnLabels + 1, s.Note, lift);
         if (kc != s.CountSig)
         {
@@ -479,11 +490,11 @@ public partial class SacksSpiral
             string text = "X = " + GpFmt(x, Math.Abs(x - Math.Round(x)) < 1e-9 ? 0 : 1)
                 + "\nΣ Λ(n)(X/n − 1) = " + GpFmt(a, 1)
                 + "\nX log X − (1 + γ)X = " + GpFmt(main, 1)
-                + "\nwobble = " + GpFmt(wob, 2) + " = " + GpFmt(wob / rt, 3) + " √X";
+                + "\nthe rest = " + GpFmt(wob, 2) + " = " + GpFmt(wob / rt, 3) + " √X";
             if (mode == 1)
             {
                 double c = (wob - Math.Log(2.0 * Math.PI)) / rt, cr = Math.Round(c, 3, MidpointRounding.AwayFromZero);
-                text += "\n= log 2π " + (cr < 0 ? "− " : "+ ") + GpFmt(Math.Abs(c), 3) + " √X";
+                text += "\n= log 2π + wobble\nwobble = " + (cr < 0 ? "−" : "") + GpFmt(Math.Abs(c), 3) + " √X";
             }
 
             // the corner is 480 pixels wide in a tall frame: the longest line fits at 70 %

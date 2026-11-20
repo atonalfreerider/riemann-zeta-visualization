@@ -5,7 +5,7 @@ using TMPro;
 using UnityEngine;
 
 /// <summary>
-/// Charts for the segments on the claimed proof of the Riemann Hypothesis (grh1 … grh6): a frame in the plane of the page
+/// Charts for the man-versus-machine segments (grh1 … grh8): a frame in the plane of the page
 /// (x to the right, y up, the camera looking down +z), its data ranges, and helpers that draw axes, ticks, a band and
 /// polylines into a LiveMesh, so a chart whose curves grow every frame is still one draw call per layer.
 /// </summary>

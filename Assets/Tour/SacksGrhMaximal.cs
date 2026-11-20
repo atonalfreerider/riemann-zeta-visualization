@@ -41,9 +41,11 @@ public partial class SacksSpiral
         gm.Title = ExpLabelWide(gm.Root, "", c + new Vector3(0f, GmRadius + 6.5f, -.2f), 22f, Color.white);
         gm.Alpha = ExpLabelWide(gm.Root, "", c, 20f, GrhCyan, TextAlignmentOptions.Left);
         gm.Conj = ExpLabelWide(gm.Root, "", c, 20f, GrhCyan, TextAlignmentOptions.Left);
-        // inside the circle, beside the point where the two meet (outside it would leave the frame on the left)
-        gm.Meet = ExpLabelWide(gm.Root, "", c + new Vector3(-GmRadius + 3.2f, 3.4f, -.2f), 20f, GrhRed, TextAlignmentOptions.Left);
-        gm.Count = ExpLabelWide(gm.Root, "", c + new Vector3(0f, -GmRadius - 6.5f, -.2f), 20f, Color.white);
+        // inside the circle, above the axis and the point where the two meet (outside it would leave a 9:16 frame on the
+        // left); small enough that both lines stay inside the circle
+        gm.Meet = ExpLabelWide(gm.Root, "", c + new Vector3(-GmRadius + 3.8f, 5f, -.2f), 14f, GrhRed, TextAlignmentOptions.Left);
+        // two lines, so the count fits a 9:16 frame's width
+        gm.Count = ExpLabelWide(gm.Root, "", c + new Vector3(0f, -GmRadius - 6.8f, -.2f), 18f, Color.white);
         StartCoroutine(GrhMaximalLoop(gm));
     }
 
@@ -129,7 +131,7 @@ public partial class SacksSpiral
         s.Conj.TextField.alpha = vis * (1f - meet);
         s.Meet.TextField.text = $"over F<sub>{q}</sub>:  α² = ᾱ² = −{ps}\na double zero";
         s.Meet.TextField.alpha = meet;
-        s.Count.TextField.text = $"#E(F<sub>{q}</sub>) = {q} + 1 + {2 * p} = {GrhNum(count)} = {p + 1}²:  maximal";
+        s.Count.TextField.text = $"#E(F<sub>{q}</sub>) = {q} + 1 + {2 * p} = {GrhNum(count)} = {p + 1}²\nthe most Hasse allows:  maximal";
         s.Count.TextField.alpha = meet;
     }
 

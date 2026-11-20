@@ -246,7 +246,7 @@ public partial class SacksSpiral
             "points: a sum\nof length q", "primes: a sum\nof length X",
             "x → x<sup>q</sup>\nfixes every point", "no Frobenius,\nno derivative",
             "a √q-th power:\n√q rings per point", sx + " theta lifts,\none order each",
-            "≤ q + 3√q points\n(Bombieri, 1973)", "wobble ≤ " + band + "·" + sx + "\n(if it holds)",
+            "≤ q + 3√q points\n(Bombieri's count, g = 1)", "wobble ≤ " + band + "·" + sx + "\n(if it holds)",
         };
         float textW = GsDictColW - 2f * GsDictPad;
         for (int i = 0; i < 10; i++)
@@ -417,13 +417,13 @@ public partial class SacksSpiral
 
         if (s.PoleTag?.Box != null)
         {
-            s.PoleTag.Box.TextField.text = $"pole at ∞:  order {pole}";
+            s.PoleTag.Box.TextField.text = $"pole at ∞:  order ≤ {pole}";
             GsFit(s.PoleTag, 15f, 22f);
         }
 
         if (s.BarPTag?.Box != null)
         {
-            s.BarPTag.Box.TextField.text = $"pole at ∞:  {pole}";
+            s.BarPTag.Box.TextField.text = $"pole at ∞:  ≤ {pole}";
             GsFit(s.BarPTag, 15f, 40f);
         }
 

@@ -5,8 +5,9 @@ using TMPro;
 using UnityEngine;
 
 /// <summary>
-/// The segments on the claimed proof of the Riemann Hypothesis (grh1 … grh6; docs/experiments/grh-script.md). Four worlds,
-/// each at its own origin far from the others, each set up by one action and then driven by eased parameters (exp:tw):
+/// The man-versus-machine segments on two claimed proofs of the Generalized Riemann Hypothesis (grh1 … grh8;
+/// docs/experiments/grh-script.md). Nine worlds, each at its own origin far from the others, each set up by one action and
+/// then driven by eased parameters (exp:tw):
 ///   exp:grh:wobble   the note's weighted prime sum: the zeros' chain, the chart of its wobble, the two mirrors, the ghost
 ///                    zero, Schoenfeld's band and E8's eight hours (SacksGrhWobble.cs; parameters gw.*)
 ///   exp:grh:curve    y² = x³ + 1 over F_p: E8's clock sorting the primes, the hexagonal lattice and the circle of radius √p,

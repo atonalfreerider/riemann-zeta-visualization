@@ -8,8 +8,8 @@ using UnityEngine;
 /// <summary>
 /// The card of the grh segments (exp:grh:card): the two claimed proofs of the Generalized Riemann Hypothesis that appeared on
 /// 20 November 2026, side by side, row by row. (A) Levent Alpöge working with Claude, an AI: a four-page note and a Lean
-/// formalization in fourteen archive parts; (B) Alessandro Maria Masullo, "The Music of the Primes": 940 pages, about twelve
-/// years of work. The series calls them "the machine" (a human working with an AI) and "the man" (a human); the first card's
+/// formalization in fourteen archive parts; (B) Alessandro Maria Masullo, "The Music of the Primes": 940 pages, nearly
+/// twelve years of work. The series calls them "the machine" (a human working with an AI) and "the man" (a human); the first card's
 /// headers name the people. The card takes no side: both columns have the same sizes, weight, outline and brightness, and
 /// neither colour says right or wrong (no gold, no red): column A blue (GrhBlue), column B orange (1, .62, .28), each header
 /// its column's colour taken 30 % toward white and set bold.
@@ -64,7 +64,7 @@ public partial class SacksSpiral
             new[] { "Levent~Alpöge,^with~Claude", "Alessandro Masullo" },
             new[] { "a human working^with~an~AI", "a human,^with his advisor’s~help" },
             new[] { "a 4-page note +^Lean~code in~14~parts", "a 940-page manuscript" },
-            new[] { "about six weeks,^by~its~timeline", "about twelve~years" },
+            new[] { "about six weeks,^by~its~timeline", "nearly twelve~years" },
             new[] { "RH, and^the~generalized~RH", "GRH for every^Hecke~L-function" },
             new[] { "not yet checked^by~anyone~outside", "not yet checked^by~anyone~outside" },
         },
@@ -73,10 +73,10 @@ public partial class SacksSpiral
             new[] { "Alpöge,~with~Claude", "Masullo" },
             new[] { "starts from finite~fields^(Stepanov)", "starts from a trace~formula^(Connes,~Deninger)" },
             new[] { "repeated roots,^from~√X~theta~lifts", "primes as loops,^orbital~bases" },
-            new[] { "says Guinand–Weil^“had~the~sign”", "says it never uses^Weil’s~positivity" },
+            new[] { "says Guinand–Weil^“had~the~sign”", "intro: no Weil~positivity;^last~chapter~cites~it" },
             // the exponent ½ at 75 % of the text (a superscript's half size × 150 %): at half size the digits of the fraction
             // glyph would be too small to read
-            new[] { "the~½:~√X,^the~height of the~stacks", "the~½:~|x|<sup><size=150%>½</size></sup>^in~the~measure" },
+            new[] { "the~½:~√X lifts,^like~a~stack’s~height", "the~½:~|x|<sup><size=150%>½</size></sup>^in~the~measure" },
             new[] { "function fields:^the~model", "function fields:^“no”" },
         },
         new[]
@@ -84,8 +84,8 @@ public partial class SacksSpiral
             new[] { "both" },
             new[] { "Weil’s explicit~formula:^primes~against~zeros" },
             new[] { "theta~functions^(theta~lifts~/~adelic~θ-functions)" },
-            new[] { "Hecke characters,^all~at~once" },
-            new[] { "RH over finite~fields^(Weil,~Deligne)~as~a~guide" },
+            new[] { "Hecke characters,^taken~together" },
+            new[] { "RH over finite~fields (Weil,~Deligne):^a~model~for~one, an~analogy~for~the~other" },
             new[] { "neither verified yet" },
         },
     };

@@ -24,7 +24,7 @@ using UnityEngine;
 ///     gc.pstep    ≥ 0: the current prime is CurveP[round(gc.pstep)] instead (default −1: off)
 ///     gc.circle   0 … 1 (default 1): the circle of radius √p (gold for p ≡ 1 mod 3, cyan for p ≡ 2 mod 3) with its 12
 ///                 lattice points as gold rings, the circles of the smaller primes faintly, and α, ᾱ (or i√p, −i√p)
-///     gc.drop     0 … 1: a dashed drop from α to the real axis, "x = a/2 = …" at its foot and the count under the lattice
+///     gc.drop     0 … 1: a dashed drop from α to the real axis, "Re α = a/2 = …" at its foot and the count under the lattice
 ///                 ("GRH curve drop")
 ///     gc.line     0 … 1 (default 0): the critical line, drawn out both ways from the circle's point (R, 0), with "Re s = ½"
 ///                 and "one turn of the circle = 2π / log p of height" by its first gap ("GRH curve wind")
@@ -466,7 +466,7 @@ public partial class SacksSpiral
             string ps = GcI(p);
             s.Alpha.SetText(split ? "α" : "i√p");
             s.Conj.SetText(split ? "ᾱ" : "−i√p");
-            s.Foot.SetText("x = a/2 = " + GcI(a / 2));
+            s.Foot.SetText("Re α = a/2 = " + GcI(a / 2));
             s.Readout.SetText(split
                 ? "p = " + ps + ":   a = " + GcI(a) + ",   #E(F<sub>" + ps + "</sub>) = " + ps + " + 1 " + (a < 0 ? "+ " : "− ") + GcI(Math.Abs(a)) + " = " + GcI(p + 1 - a)
                 : "p = " + ps + ":   a = 0,   #E(F<sub>" + ps + "</sub>) = " + ps + " + 1 = " + GcI(p + 1));

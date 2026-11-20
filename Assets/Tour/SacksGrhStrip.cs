@@ -210,7 +210,7 @@ public partial class SacksSpiral
         // the pans' contents and the labels under them (placed with the pans, every time the beam moves)
         s.LeftG = ExpGroup(GtGroup + " left").transform;
         s.Left = GtMesh(s, s.LeftG, "primes", Factory.SoftGlowIntensity, -7);
-        s.LeftTag = GtTag(s.LeftG, "primes:  the loops\n<size=80%>(the same for every a)</size>", o, GtPanSize, GrhGold,
+        s.LeftTag = GtTag(s.LeftG, "primes:  the loops\n<size=80%>(+ fixed terms; the same for every a)</size>", o, GtPanSize, GrhGold,
             TextAlignmentOptions.Center, 15f);
         s.RightG = ExpGroup(GtGroup + " right").transform;
         s.Right = GtMesh(s, s.RightG, "zeros in the strip", Factory.SoftGlowIntensity, -7);
