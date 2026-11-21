@@ -66,7 +66,8 @@ public partial class SacksSpiral
     // P2: the axis, the four columns, the notes right of them, F₂(t)'s panel (its title kept left of GoFfRight)
     static readonly int[] GoCombP = { 2, 3, 5, 7 };
     static readonly float[] GoCombX = { -14f, -6f, 2f, 10f }, GoFfX = { 22f, 26f, 30f };
-    const float GoAxisX = -20f, GoT0Y = 36f, GoTScale = .5f, GoTMin = -4f, GoTMax = 112f, GoTDots = 110f, GoTTick = 20f;
+    // the teeth run to 122, past the comma at ≈ 109, so 5's and 7's combs do not all stop level just under it
+    const float GoAxisX = -20f, GoT0Y = 36f, GoTScale = .5f, GoTMin = -4f, GoTMax = 124f, GoTDots = 122f, GoTTick = 20f;
     const float GoNoteX = 11.4f, GoFfX0 = 20f, GoFfX1 = 32f, GoFfRight = 34f, GoDotR = .42f, GoRingR = .9f, GoBandHalf = .75f;
     // P3: the axis of u = log x and its x = 1 end; the bump's height; the flare; the readout's widest line
     static readonly int[] GoWinTicks = { 1, 2, 5, 10, 20, 40 };
@@ -249,7 +250,7 @@ public partial class SacksSpiral
                 GoLenSize, GoWhite);
         }
 
-        s.Caption = GoTag(s.BeadsG, "one flow, x → e<sup>u</sup>x:  each prime a loop of length log p", o + new Vector3(0f, capY, -.1f),
+        s.Caption = GoTag(s.BeadsG, "one flow, x → e<sup><size=150%>u</size></sup>x:  each prime a loop of length log p", o + new Vector3(0f, capY, -.1f),
             GoCapSize, GoWhite);
 
         // over the loop of 3, its lower edge clear of the top of the loop of 5 (the label's second line reaches over it)

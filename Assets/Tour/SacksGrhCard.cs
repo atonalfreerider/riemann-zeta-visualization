@@ -66,7 +66,7 @@ public partial class SacksSpiral
             new[] { "a 4-page note +^Lean~code in~14~parts", "a 940-page manuscript" },
             new[] { "about six weeks,^by~its~timeline", "nearly twelve~years" },
             new[] { "RH, and^the~generalized~RH", "GRH for every^Hecke~L-function" },
-            new[] { "not yet checked^by~anyone~outside", "not yet checked^by~anyone~outside" },
+            new[] { "not yet checked^by~outsiders", "not yet checked^by~outsiders" },
         },
         new[]
         {

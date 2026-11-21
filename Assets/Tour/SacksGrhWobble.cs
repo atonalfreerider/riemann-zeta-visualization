@@ -390,7 +390,7 @@ public partial class SacksSpiral
         for (int j = 0; j < 3; j++) s.Tags[j] = GwTag(s.Chain, $"γ<sub>{j + 1}</sub> = {GwF(j < zs.Length ? zs[j] : 0, "0.00")}", O, 14f, GrhGold);
         s.Tags[3] = GwTag(s.Chain, "zero at ¾", O, 16f, GrhRed);
         // the disc's radius, under its lower right (its right end clear of the chart's left edge at x = 18)
-        s.DiscTag = GwTag(s.Disc, $"radius 2 + γ − log 4π = {GwF(GrhData.Band, "0.0000")}", O, 20f, Color.white, TextAlignmentOptions.Right);
+        s.DiscTag = GwTag(s.Disc, $"radius 2 + γ<sub>E</sub> − log 4π = {GwF(GrhData.Band, "0.0000")}", O, 20f, Color.white, TextAlignmentOptions.Right);
         s.DiscTag.Move(GwAt(s.DiscTag, O + new Vector3(GwChartLeft - 2f, -GwDiscR - 2.3f, 0f), 1f, 1f));
         // x ticks at X = 10 … 10⁸ and the caption under them
         s.XTicks = new GwLabel[8];
@@ -578,7 +578,7 @@ public partial class SacksSpiral
         }
 
         if (s.Arrows.Show(chain) && s.Arrows.Changed(cs)) GwArrows(s, ghost, w);
-        if (s.ShadowMesh.Show(shadow) && s.ShadowMesh.Changed(cs)) GwShadowMesh(s, logx, w);
+        if (s.ShadowMesh.Show(shadow) && s.ShadowMesh.Changed(cs)) GwShadowMesh(s, logx, ghost, w);
         ulong ls = s.TagSig;
         for (int t = 0; t < 4; t++)
         {
@@ -948,7 +948,7 @@ public partial class SacksSpiral
     }
 
     /// <summary>The tip (a white dot), its shadow straight across to the chart, the exact curve's point there and the cursor.</summary>
-    void GwShadowMesh(GwScene s, float logx, float w)
+    void GwShadowMesh(GwScene s, float logx, float ghost, float w)
     {
         LiveMesh m = s.ShadowMesh.M;
         GrhChart c = s.C1;
@@ -956,7 +956,9 @@ public partial class SacksSpiral
         float x = s.ShadowX, z = s.O.z;
         m.Seg(new Vector3(x, c.Origin.y, z - .05f), new Vector3(x, c.Origin.y + c.H, z - .05f), new Color(1f, 1f, 1f, .42f), w * .45f);
         GwDash(m, s.Tip + Vector3.back * .06f, new Vector3(x, s.Tip.y, z - .06f), new Color(1f, 1f, 1f, .9f), w * .8f, Mathf.Max(1f, 8f * w), Mathf.Max(.7f, 5.6f * w));
-        GwDot(m, c.P(logx, GwExactAt(logx), .2f), Mathf.Max(.28f, 2.8f * w), Color.white);
+        // the primes' curve at the cursor: only where the data starts (X ≥ 2; below it the sample would be clamped) and not
+        // while a zero is moved (the chain then follows the ghost, the primes' curve does not)
+        if (logx >= GwLn2 - 1e-4f && ghost < .5f) GwDot(m, c.P(logx, GwExactAt(logx), .2f), Mathf.Max(.28f, 2.8f * w), Color.white);
         GwDot(m, s.Tip + Vector3.back * .2f, Mathf.Max(.3f, 3.2f * w), Color.white);
         m.End();
     }

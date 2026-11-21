@@ -129,7 +129,8 @@ public partial class SacksSpiral
         s.Conj.TextField.text = e < .5f ? $"ᾱ/√{ps} = −i" : $"ᾱ²/{ps} = −1";
         s.Conj.transform.position = pc + new Vector3(1.4f, -1.4f, -.2f);
         s.Conj.TextField.alpha = vis * (1f - meet);
-        s.Meet.TextField.text = $"over F<sub>{q}</sub>:  α² = ᾱ² = −{ps}\na double zero";
+        // on a dark band: the circle's axes run through it
+        s.Meet.TextField.text = $"<mark=#000000C8>over F<sub>{q}</sub>:  α² = ᾱ² = −{ps}</mark>\n<mark=#000000C8>a double zero</mark>";
         s.Meet.TextField.alpha = meet;
         s.Count.TextField.text = $"#E(F<sub>{q}</sub>) = {q} + 1 + {2 * p} = {GrhNum(count)} = {p + 1}²\nthe most Hasse allows:  maximal";
         s.Count.TextField.alpha = meet;

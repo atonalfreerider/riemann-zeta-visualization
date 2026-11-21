@@ -5583,17 +5583,17 @@
         },
         {
           "id": "grh1_06",
-          "text": "Here is the summit. If the hypothesis holds, every count of primes, however large, comes with a guaranteed error bar of square-root size, times a log. At a billion, that bar is twenty-six thousand either side of Gauss's estimate. The true count is off by seventeen hundred.",
+          "text": "Here is the summit. If the hypothesis holds, every count of primes, however large, comes with a guaranteed error bar of square-root size, times a log. At a hundred million, that bar is about seven thousand three hundred either side of Gauss's estimate. The true count is off by seven hundred fifty-four.",
           "camera": "orbit:on=centre;at=56622.2,0.2,0;fit=113.3,63.7^50.8,90.2;el=89.5;az=-90;spin=0;raise=0.035^0.045",
           "actions": [
             "exp:snap",
             "exp:tw:gw.schoen:1:1",
             "exp:tw:gw.schoenx:7.9:0",
-            "delay:2.25:exp:tw:gw.schoenx:18.42:7.73",
-            "exp:say:if RH:  π(x) within √x log x / 8π of li(x)  (x ≥ 2657)|x = 10<sup>9</sup>:  π(x) − li(x) = −1 701,  the bar ±26 075"
+            "delay:2.62:exp:tw:gw.schoenx:18.42:7.11",
+            "exp:say:if RH:  π(x) within √x log x / 8π of li(x)  (x ≥ 2657)|at 100 million:  π(x) − li(x) = −754,  the bar ±7 329"
           ],
           "pause": 0.8,
-          "caption": "Here is the summit. If the hypothesis holds, every count of primes, however large, comes with a guaranteed error bar of square-root size, times a log. At a billion, that bar is {26,000|twenty-six thousand} either side of Gauss's estimate. The true count is off by {1,700|seventeen hundred}."
+          "caption": "Here is the summit. If the hypothesis holds, every count of primes, however large, comes with a guaranteed error bar of square-root size, times a log. At {100 million|a hundred million}, that bar is about {7,300|seven thousand three hundred} either side of Gauss's estimate. The true count is off by {754|seven hundred fifty-four}."
         },
         {
           "id": "grh1_07",
@@ -5678,15 +5678,15 @@
           "actions": [
             "exp:tw:gp.hud:1:1",
             "exp:tw:gp.rh:1:0",
-            "exp:say:Σ Λ(n)(X/n − 1) = X log X − (1 + γ)X + log 2π + wobble − sliver|the sum and its main terms: the note's step 5"
+            "exp:say:Σ Λ(n)(X/n − 1) = X log X − (1 + γ<sub>E</sub>)X + log 2π + wobble − sliver|the sum and its main terms: the note's step 5"
           ],
           "pause": 0.8,
-          "caption": "The total is {X log X − (1 + γ)X|X log X, minus X times the sum of one and Euler's gamma}, plus {log 2π|log two pi}, plus a wobble, and a sliver that soon dies away."
+          "caption": "The total is {X log X − (1 + γ)X|X log X, minus X times the sum of one and Euler's gamma}, plus {log 2π|log two pi}, plus a wobble, and a sliver that soon dies away."
         },
         {
           "id": "grh2_03",
           "text": "Divided by root X, the wobble is built from the zeros: every zero above the axis adds an arrow, two over its size squared long if the zero is on the line, turning by its height times log X.",
-          "camera": "orbit:on=centre;at=56500.0,0.0,0;fit=70.6,39.7^28.7,51.0;el=89.5;az=-90;spin=0;raise=0.035^0.045",
+          "camera": "orbit:on=centre;at=56500.0,0.5,0;fit=50.0,28.1^20.5,36.5;el=89.5;az=-90;spin=0;raise=0.035^0.045",
           "actions": [
             "exp:tw:gp.hud:0:0.4",
             "exp:snap",
@@ -5716,7 +5716,7 @@
             "delay:5.18:exp:tw:gw.pred:1:0.6",
             "delay:5.18:exp:tw:gw.logx:18.42:9.69",
             "delay:5.18:exp:tw:gw.upto:18.42:9.69",
-            "exp:say:gold: from the primes   ·   cyan: from 10 000 zeros|they agree to 0.00003 √X, all the way to X = 10<sup>8</sup>"
+            "exp:say:gold: from the primes   ·   cyan: from 10 000 zeros|they agree to 0.00003 √X, all the way to X = 100 million"
           ],
           "pause": 0.8,
           "caption": "Chain them, and the height of the tip traces the wobble divided by root X. With {10,000|ten thousand} zeros it matches the sum over the primes, all the way to {100 million|a hundred million}, so closely the two curves can't be told apart."
@@ -5734,7 +5734,7 @@
             "delay:9.37:exp:tw:gw.ghost:1:1",
             "delay:9.37:exp:tw:gw.ghostcurve:1:1",
             "delay:9.37:exp:tw:gw.logx:6.2:5.68:linear",
-            "exp:say:the disc:  Σ 2/(¼ + γ²) = 2 + γ − log 4π = 0.0462|the first zero moved to ¾ + 14.13i:  out of the band by X ≈ 205"
+            "exp:say:the disc:  radius 0.0462|Σ 2/(¼ + γ²) = 2 + γ<sub>E</sub> − log 4π  ·  the first zero moved to ¾ + 14.13i:  out of the band by X ≈ 205"
           ],
           "pause": 0.8,
           "caption": "On the line, every arrow keeps its length, so the chain never leaves a disc whose radius is all the lengths together: {0.0462|zero point zero four six two}. Move the first zero to three quarters, and the chain breaks out just after X passes {200|two hundred}."
@@ -5791,7 +5791,8 @@
           "actions": [
             "exp:snap",
             "exp:tw:gc.clock:1:2",
-            "exp:say:a curve over a finite field|y² = x³ + 1:  its points mod p, and one at infinity"
+            "exp:say:a curve over a finite field|y² = x³ + 1:  its points mod p, and one at infinity",
+            "delay:8.12:exp:callgrh:curve/clock/p=7:0.5,-0.8,0.12,ffffff:each dot is a prime p, on its hour p mod 30"
           ],
           "pause": 0.8,
           "footnote": "claims of 20 Nov 2026 · not yet checked outside their authors' circles, as far as we know · made with Claude (Anthropic)"
@@ -5826,7 +5827,7 @@
           "camera": "orbit:on=centre;at=58080.0,-1.0,0;fit=179.5,101.0^63.5,112.8;el=89.5;az=-90;spin=0;raise=0.035^0.045",
           "actions": [
             "delay:0.56:exp:callgrh:curve/lattice/alpha:-0.6,0.8,0.12,ffd973:α = −2 + √3 i:  |α|² = 7",
-            "delay:4.44:exp:callgrh:curve/lattice/foot:0.7,-0.6,0.12,ffffff:Re α = −2:  a = −4,  #E = 7 + 1 + 4 = 12",
+            "delay:4.44:exp:callgrh:curve/lattice/foot:-0.6,-0.7,0.12,ffffff:a = −4,  #E = 7 + 1 + 4 = 12",
             "exp:say:p = 7|#E(F<sub>7</sub>) = 7 + 1 − (−4) = 12"
           ],
           "pause": 0.8,
@@ -5850,14 +5851,16 @@
         {
           "id": "grh3_06",
           "text": "Wind the critical line onto the circle of radius root p, one turn for every two pi over log p of height: the curve's zeta zeros all land on the point and its mirror image. On the line, repeating forever.",
-          "camera": "orbit:on=centre;at=58080.0,0.0,0>58080.0,-1.0,0;fit=335.4,188.7>179.5,101.0^118.6,210.9>63.5,112.8;el=89.5;az=-90;spin=0;raise=0.035^0.045;span=6;hold=6.89",
+          "camera": "orbit:on=centre;at=58080.0,0.0,0>58080.0,-1.0,0;fit=335.4,188.7>179.5,101.0^118.6,210.9>63.5,112.8;el=89.5;az=-90;spin=0;raise=0.035^0.045;span=4;hold=1.39",
           "actions": [
             "exp:snap",
             "exp:tw:gc.pstep:-1:0",
             "exp:tw:gc.p:7:0",
             "exp:tw:gc.drop:0:0.5",
             "exp:tw:gc.line:1:1.5",
-            "delay:6.89:exp:tw:gc.wind:1:6.72",
+            "exp:tw:gc.clock:0:1",
+            "exp:tw:gc.counts:0:1",
+            "delay:1.39:exp:tw:gc.wind:1:7.48",
             "exp:say:the critical line, wound|s → p<sup>s</sup> takes Re s = ½ onto |z| = √p;  zeros where p<sup>s</sup> = α or ᾱ"
           ],
           "pause": 0.8
@@ -5906,7 +5909,7 @@
           "camera": "orbit:on=centre;at=59500.0,2.0,0;fit=123.6,69.5^43.7,77.7;el=89.5;az=-90;spin=0;raise=0.035^0.045",
           "actions": [
             "exp:snap",
-            "delay:10.95:exp:tw:gs.points:1:3.31",
+            "delay:1.51:exp:tw:gs.points:1:9.44",
             "exp:say:Stepanov 1969, Bombieri 1973|a function that vanishes at every point we count but one"
           ],
           "pause": 0.8,
@@ -5929,8 +5932,8 @@
           "camera": "orbit:on=centre;at=59500.0,5.2,0;fit=112.7,63.4^43.1,76.6;el=70;az=-90;spin=0;raise=0.035^0.045",
           "actions": [
             "delay:9.99:exp:tw:gs.pole:1:1.5",
-            "delay:10.69:exp:callgrh:stacks/inf:0.55,-0.8,0.07,59e8d9:P<sub>∞</sub>:  the only pole",
-            "exp:say:zeros = poles  (with multiplicity)|the pole at ∞:  order ≤ 7 · 6 + 49 · 9 = 483"
+            "delay:10.69:exp:callgrh:stacks/inf:0.9,-0.45,0.07,59e8d9:P<sub>∞</sub>:  the only pole",
+            "exp:say:zeros = poles  (with multiplicity)|the pole at ∞:  order ≤ q√q + 3q − √q = 343 + 147 − 7 = 483"
           ],
           "pause": 0.8
         },
@@ -5941,7 +5944,7 @@
           "actions": [
             "exp:uncall",
             "exp:tw:gs.bars:1:1",
-            "delay:2.04:exp:tw:gs.fill:1:3.77",
+            "delay:2.04:exp:tw:gs.fill:1:1.78",
             "delay:8.53:exp:tw:gs.result:1:1.2",
             "exp:say:329 ≤ 483|47 · 7 ≤ 483  →  N ≤ 70;  the true count: 48"
           ],
@@ -5951,7 +5954,7 @@
         {
           "id": "grh4_05",
           "text": "With a hundred sixty-nine elements the stacks are thirteen rings tall, and the count allows at most two hundred eight points; the truth is one hundred ninety-two. This count bounds only from above, a little more loosely than Hasse; Bombieri's full proof sharpens it in ever larger fields. Either way, the square root is the height of the stacks.",
-          "camera": "orbit:on=centre;at=59500.0,-6.0,0;fit=185.4,104.3^65.6,116.5;el=89.5>60;az=-90;spin=0;raise=0.035^0.045;span=4",
+          "camera": "orbit:on=centre;at=59500.0,-6.0,0;fit=185.4,104.3^65.6,116.5;el=89.5>72;az=-90;spin=0;raise=0.035^0.045;span=4",
           "actions": [
             "delay:0.20:exp:tw:gs.q:169:0",
             "delay:0.20:exp:tw:gs.rings:0:0",
@@ -5969,7 +5972,8 @@
           "camera": "orbit:on=centre;at=59500.0,-6.0,0>59570.0,-2.5,0;fit=185.4,104.3>97.1,54.6^65.6,116.5>45.1,80.2;el=89.5;az=-90;spin=0;raise=0.035^0.045;span=3;hold=10.08",
           "actions": [
             "delay:10.08:exp:tw:gs.demo:1:1",
-            "delay:10.08:exp:tw:gs.m:7:9.94",
+            "delay:12.87:exp:tw:gs.m:2:0.8",
+            "delay:14.91:exp:tw:gs.m:7:1.2",
             "exp:say:Frobenius|√q is a power of p:  (a + b)<sup>√q</sup> = a<sup>√q</sup> + b<sup>√q</sup>,  so a √q-th power is free"
           ],
           "pause": 1.4
@@ -6015,7 +6019,7 @@
         {
           "id": "grh5_01",
           "text": "Over the whole numbers, the note imitates repeated roots another way: with a chain of theta lifts. This is the step the note singles out, and like every other step, the Lean files have to confirm it.",
-          "camera": "orbit:on=centre;at=59633.0,-0.2,0;fit=145.6,81.9^51.5,91.6;el=60;az=-90;spin=0;raise=0.035^0.045",
+          "camera": "orbit:on=centre;at=59640.0,-14.0,0;fit=64.7,36.4^28.7,51.0;el=60;az=-90;spin=0;raise=0.035^0.045",
           "actions": [
             "exp:snap",
             "exp:tw:gs.chain:1:1",
@@ -6028,8 +6032,9 @@
         {
           "id": "grh5_02",
           "text": "A theta lift carries a highly symmetric function, an automorphic form, from one group to another, here groups of complex rotations. The note chains them: U of X nought, to U of X one, on up to U of X m. Those X's are spaces, not our number X.",
-          "camera": "orbit:on=centre;at=59633.0,-0.2,0;fit=145.6,81.9^51.5,91.6;el=60;az=-90;spin=0;raise=0.035^0.045",
+          "camera": "orbit:on=centre;at=59640.0,-14.0,0>59633.0,-0.2,0;fit=64.7,36.4>145.6,81.9^28.7,51.0>51.5,91.6;el=60;az=-90;spin=0;raise=0.035^0.045;span=4;hold=8.50",
           "actions": [
+            "delay:4.90:exp:tw:gs.links:2:1",
             "delay:8.50:exp:tw:gs.links:6:6.60:linear",
             "exp:say:theta lifts|U(X<sub>0</sub>) → U(X<sub>1</sub>) → … → U(X<sub>m</sub>):  totally definite unitary groups"
           ],
@@ -6062,8 +6067,9 @@
           "camera": "orbit:on=centre;at=59715.0,0.0,0;fit=105.9,59.6^55.4,98.4;el=89.5;az=-90;spin=0;raise=0.035^0.045",
           "actions": [
             "exp:snap",
-            "exp:tw:gs.dict:1.6:1.2",
-            "delay:2.86:exp:tw:gs.dict:5:8.39:linear",
+            "exp:tw:gs.dict:2.6:1.5",
+            "delay:2.86:exp:tw:gs.dict:3.6:0.8",
+            "delay:9.33:exp:tw:gs.dict:5:1",
             "exp:say:the dictionary|F<sub>q</sub>: √q rings per point   ·   the integers: √X theta lifts (claimed)"
           ],
           "pause": 0.8
@@ -6084,7 +6090,7 @@
         {
           "id": "grh5_07",
           "text": "Around the chain, the note's rough timeline, which it says Claude compiled, lists much more: the norms of the lifts, a seesaw of periods, an Iwasawa tower. By the note's own count the lifts alone would stop at two thirds, short of one half. He warns that his summary of the parts where Claude is the expert may make no sense, and that the Lean should make everything clear. If all the rest holds, it gets its square root.",
-          "camera": "orbit:on=centre;at=60504.1,0,-14.5^60506.8,0,-16.9;fit=181.5,102.1^79.0,140.5;el=25;az=-90;spin=0;raise=0.035^0.045",
+          "camera": "orbit:on=centre;at=60504.1,0,-14.5^60499.8,0,-16.9;fit=181.5,102.1^79.0,140.5;el=25;az=-90;spin=0;raise=0.035^0.045",
           "actions": [
             "exp:snap",
             "exp:tw:gp.lift:0:0",
@@ -6121,7 +6127,7 @@
             "exp:snap",
             "exp:tw:go.loops:1:2",
             "delay:7.40:exp:tw:go.flow:4.8:10.44:linear",
-            "exp:say:primes as loops|one flow, x → e<sup>u</sup>x:  each prime a closed orbit of length log p"
+            "exp:say:primes as loops|one flow, x → e<sup><size=150%>u</size></sup>x:  each prime a closed orbit of length log p"
           ],
           "pause": 0.8,
           "footnote": "claims of 20 Nov 2026 · not yet checked outside their authors' circles, as far as we know · made with Claude (Anthropic)"
@@ -6129,22 +6135,22 @@
         {
           "id": "grh6_02",
           "text": "On a loop, functions are built from waves that fit a whole number of times around. For the loop of p, their frequencies are spaced two pi over log p: a comb. The same comb holds the poles of p's factor in the Euler product.",
-          "camera": "orbit:on=centre;at=57250.0,800.0,0>57252.0,861.0,0^57250.0,796.5,0>57252.0,861.0,0;fit=82.4,46.3>182.4,102.6^57.2,101.7>65.6,116.7;el=89.5;az=-90;spin=0;raise=0.035^0.045;span=4;hold=10.10",
+          "camera": "orbit:on=centre;at=57250.0,800.0,0>57252.0,864.0,0^57250.0,796.5,0>57252.0,864.0,0;fit=82.4,46.3>200.1,112.5^57.2,101.7>70.8,125.8;el=89.5;az=-90;spin=0;raise=0.035^0.045;span=0.8;hold=10.10",
           "actions": [
             "delay:1.67:exp:tw:go.modes:1:8.43",
-            "delay:10.10:exp:tw:go.comb:1:1.5",
-            "delay:10.10:exp:tw:go.loops:0:1.5",
-            "delay:10.10:exp:tw:go.modes:0:1.5",
-            "exp:say:waves on a loop|frequencies 2πm / log p:  the poles of 1/(1 − p<sup>−s</sup>)"
+            "delay:10.80:exp:tw:go.comb:1:1.2",
+            "delay:10.10:exp:tw:go.loops:0:0.6",
+            "delay:10.10:exp:tw:go.modes:0:0.6",
+            "exp:say:waves on a loop|frequencies 2πm / log p:  the poles of 1/(1 − p<sup><size=150%>−s</size></sup>)"
           ],
           "pause": 0.8
         },
         {
           "id": "grh6_03",
           "text": "Every prime has its comb, and two combs meet only at zero, because no whole-number relation ties the logs of two primes, like log two and log three. Two and three come close near height one hundred nine, where two to the nineteenth almost equals three to the twelfth: the Pythagorean comma. Close, never equal.",
-          "camera": "orbit:on=centre;at=57252.0,861.0,0;fit=182.4,102.6^65.6,116.7;el=89.5;az=-90;spin=0;raise=0.035^0.045",
+          "camera": "orbit:on=centre;at=57252.0,864.0,0;fit=200.1,112.5^70.8,125.8;el=89.5;az=-90;spin=0;raise=0.035^0.045",
           "actions": [
-            "delay:16.74:exp:tw:go.comma:1:1.5",
+            "delay:10.41:exp:tw:go.comma:1:1.5",
             "exp:say:they meet only at 0|2<sup>19</sup> = 524 288,  3<sup>12</sup> = 531 441:  the Pythagorean comma"
           ],
           "pause": 0.8,
@@ -6153,9 +6159,10 @@
         {
           "id": "grh6_04",
           "text": "Masullo names this independence of the logarithms as a reason his method says yes for number fields. In a function field all the combs share one period, so they meet again and again, and vertical strips close up into annuli.",
-          "camera": "orbit:on=centre;at=57252.0,861.0,0;fit=182.4,102.6^65.6,116.7;el=89.5;az=-90;spin=0;raise=0.035^0.045",
+          "camera": "orbit:on=centre;at=57252.0,864.0,0;fit=200.1,112.5^70.8,125.8;el=89.5;az=-90;spin=0;raise=0.035^0.045",
           "actions": [
             "delay:6.11:exp:tw:go.ff:1:1.5",
+            "delay:6.11:exp:tw:go.comma:0:1",
             "exp:say:number fields:  yes|function fields:  the combs share one period  (his §1.7.1)"
           ],
           "pause": 0.8
@@ -6178,10 +6185,9 @@
         {
           "id": "grh6_06",
           "text": "Masullo's tool, orbital Schauder bases, new by his account, writes each prime's share of a trace in its own loop's waves, and, he argues, all but finitely many shares vanish.",
-          "camera": "orbit:on=centre;at=57250.0,760.0,0>57250.0,779.0,0^57250.0,759.0,0>57250.0,783.0,0;fit=94.2,53.0>217.7,122.5^49.2,87.5>89.5,159.1;el=89.5;az=-90;spin=0;raise=0.035^0.045;span=4",
+          "camera": "orbit:on=centre;at=57250.0,760.0,0^57250.0,759.0,0;fit=94.2,53.0^49.2,87.5;el=89.5;az=-90;spin=0;raise=0.035^0.045",
           "actions": [
             "delay:0.45:exp:tw:go.T:30:10.74",
-            "delay:0.45:exp:tw:go.loops:1:1.5",
             "exp:say:orbital Schauder bases|a basis of waves on each loop:  only the primes below T are left"
           ],
           "pause": 1.4
@@ -6202,6 +6208,7 @@
         "exp:tw:gt.a:0.5:0",
         "exp:tw:gt.band:0:0",
         "exp:tw:gt.balance:0:0",
+        "exp:tw:gt.hold:0:0",
         "exp:tw:gt.verdict:0:0"
       ],
       "lines": [
@@ -6226,7 +6233,7 @@
           "camera": "orbit:on=centre;at=58750.0,826.0,0;fit=188.3,105.9^66.6,118.4;el=89.5;az=-90;spin=0;raise=0.035^0.045",
           "actions": [
             "delay:3.11:exp:tw:gt.ghost:1:1",
-            "delay:10.60:exp:tw:gt.a:0.2:2",
+            "delay:4.39:exp:tw:gt.a:0.2:2",
             "exp:say:victims of the topology|point evaluation is continuous only inside the strip"
           ],
           "pause": 0.8
@@ -6234,7 +6241,7 @@
         {
           "id": "grh7_03",
           "text": "The side of the primes doesn't depend on a, and the trace formula, he writes, holds for every width, however thin.",
-          "camera": "orbit:on=centre;at=58750.0,826.0,0>58771.0,826.0,0^58750.0,826.0,0>58795.0,822.0,0;fit=188.3,105.9>188.3,105.9^66.6,118.4>45.8,81.4;el=89.5;az=-90;spin=0;raise=0.035^0.045;span=3;hold=2.31",
+          "camera": "orbit:on=centre;at=58750.0,826.0,0>58771.0,826.0,0^58750.0,826.0,0>58796.5,822.0,0;fit=188.3,105.9>188.3,105.9^66.6,118.4>45.8,81.4;el=89.5;az=-90;spin=0;raise=0.035^0.045;span=3;hold=2.31",
           "actions": [
             "exp:tw:gt.ghost:0:1",
             "exp:tw:gt.a:0.45:1.5",
@@ -6248,13 +6255,17 @@
         {
           "id": "grh7_04",
           "text": "Now suppose a zero sat at three quarters. In a wide strip it is counted; in a narrow one it drops out, and the two sides could no longer balance. Everything rests on that claim: if the formula holds for every width, no zero can sit off the line.",
-          "camera": "orbit:on=centre;at=58771.0,826.0,0>58771.0,826.0,0^58750.0,826.0,0>58795.0,822.0,0;fit=188.3,105.9>188.3,105.9^66.6,118.4>45.8,81.4;el=89.5;az=-90;spin=0;raise=0.035^0.045;span=2;hold=8.26",
+          "camera": "orbit:on=centre;at=58771.0,826.0,0>58771.0,826.0,0^58750.0,826.0,0>58796.5,822.0,0;fit=188.3,105.9>188.3,105.9^66.6,118.4>45.8,81.4;el=89.5;az=-90;spin=0;raise=0.035^0.045;span=2;hold=8.26",
           "actions": [
             "exp:tw:gt.verdict:0:0.5",
+            "exp:tw:gt.hold:1:0",
+            "exp:tw:gt.balance:0:0.8",
             "delay:0.04:exp:tw:gt.a:0.45:1",
             "delay:0.04:exp:tw:gt.ghost:1:1",
             "delay:4.90:exp:tw:gt.a:0.1:2.5",
-            "delay:8.26:exp:tw:gt.verdict:1:1",
+            "delay:8.26:exp:tw:gt.balance:1:0.6",
+            "delay:9.16:exp:tw:gt.hold:0:0.2",
+            "delay:9.16:exp:tw:gt.verdict:1:1",
             "exp:say:a ghost would tip the balance|counted for a > ¼, dropped for a < ¼"
           ],
           "pause": 0.8
@@ -6268,7 +6279,7 @@
             "exp:tw:gt.verdict:0:1",
             "exp:tw:gt.balance:0:1",
             "exp:tw:gt.a:0.02:3",
-            "exp:say:why ½||x|<sup>½</sup>|y|<sup>½</sup> on the diagonal:  |x| · d<sup>×</sup>x = dx  (his §1.2.3)"
+            "exp:say:why ½||x|<sup><size=150%>½</size></sup>|y|<sup><size=150%>½</size></sup> on the diagonal:  |x| · d<sup><size=150%>×</size></sup>x = dx  (his §1.2.3)"
           ],
           "pause": 0.8
         },
@@ -6378,8 +6389,9 @@
           "camera": "orbit:on=centre;at=60250.0,860.0,0;fit=135.3,76.1^63.6,113.0;el=89.5;az=-90;spin=0;raise=0.035^0.045",
           "actions": [
             "exp:snap",
-            "exp:tw:gv.card1:1:0.5",
-            "delay:0.00:exp:tw:gv.card1:6:13.19:linear",
+            "exp:tw:gv.card1:3.6:1.2",
+            "delay:3.47:exp:tw:gv.card1:4.6:0.6",
+            "delay:11.03:exp:tw:gv.card1:6:1",
             "exp:say:two roads|multiplicity  ·  the measure"
           ],
           "pause": 0.8
@@ -6392,7 +6404,11 @@
             "exp:snap",
             "exp:tw:gv.card1:0:0.6",
             "exp:tw:gv.card2:1:0.5",
-            "delay:0.00:exp:tw:gv.card2:5:23.27:linear",
+            "delay:1.01:exp:tw:gv.card2:1.6:0.5",
+            "delay:2.43:exp:tw:gv.card2:2.6:0.5",
+            "delay:3.71:exp:tw:gv.card2:3.6:0.5",
+            "delay:5.02:exp:tw:gv.card2:4.6:0.5",
+            "delay:13.21:exp:say:their reach differs|Masullo:  every number field at once   ·   Alpöge's note:  GRH, and ERH with more time",
             "exp:say:where they meet"
           ],
           "pause": 0.8
@@ -6400,9 +6416,11 @@
         {
           "id": "grh8_05",
           "text": "Where they stand: one is code a computer can check; as far as we know, nobody outside has yet confirmed it builds, or that its main theorem states the hypothesis, and no written proof has been released yet. The other is pages a person can read, not yet checked outside either; the deduction is only sketched, and the theorem that draws the conclusion is still blank.",
-          "camera": "orbit:on=centre;at=60250.0,920.0,0;fit=135.3,76.1^63.6,113.0;el=89.5;az=-90;spin=0;raise=0.035^0.045",
+          "camera": "orbit:on=centre;at=60250.0,800.0,0;fit=135.3,76.1^63.6,113.0;el=89.5;az=-90;spin=0;raise=0.035^0.045",
           "actions": [
-            "delay:0.29:exp:tw:gv.card2:6:1.5",
+            "exp:snap",
+            "exp:tw:gv.card2:0:0.6",
+            "exp:tw:gv.card0:6:1.2",
             "exp:say:where they stand|neither verified yet"
           ],
           "pause": 0.8,

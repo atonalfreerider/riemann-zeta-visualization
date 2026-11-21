@@ -466,7 +466,8 @@ public partial class SacksSpiral
             string ps = GcI(p);
             s.Alpha.SetText(split ? "α" : "i√p");
             s.Conj.SetText(split ? "ᾱ" : "−i√p");
-            s.Foot.SetText("Re α = a/2 = " + GcI(a / 2));
+            // on a dark band: it sits inside the circle, among the lattice's dots
+            s.Foot.SetText("<mark=#000000C8>Re α = a/2 = " + GcI(a / 2) + "</mark>");
             s.Readout.SetText(split
                 ? "p = " + ps + ":   a = " + GcI(a) + ",   #E(F<sub>" + ps + "</sub>) = " + ps + " + 1 " + (a < 0 ? "+ " : "− ") + GcI(Math.Abs(a)) + " = " + GcI(p + 1 - a)
                 : "p = " + ps + ":   a = 0,   #E(F<sub>" + ps + "</sub>) = " + ps + " + 1 = " + GcI(p + 1));

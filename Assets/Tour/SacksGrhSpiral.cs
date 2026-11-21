@@ -489,7 +489,7 @@ public partial class SacksSpiral
             double main = x * Math.Log(x) - (1.0 + GpEuler) * x, wob = a - main, rt = Math.Sqrt(x);
             string text = "X = " + GpFmt(x, Math.Abs(x - Math.Round(x)) < 1e-9 ? 0 : 1)
                 + "\nΣ Λ(n)(X/n − 1) = " + GpFmt(a, 1)
-                + "\nX log X − (1 + γ)X = " + GpFmt(main, 1)
+                + "\nX log X − (1 + γ<sub>E</sub>)X = " + GpFmt(main, 1)
                 + "\nthe rest = " + GpFmt(wob, 2) + " = " + GpFmt(wob / rt, 3) + " √X";
             if (mode == 1)
             {

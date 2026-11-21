@@ -119,7 +119,7 @@ They are kept off the VR dock.
 
 | Segment | Id | What it shows |
 |---|---|---|
-| Man versus machine | `grh1` | the home view; the card of the two claims, row by row (who, what form, how long, how far, checked by whom); Schoenfeld's band: if RH, π(x) is within √x log x / 8π of li(x), at 10⁹ ±26 075 against an actual miss of 1 701; the card of the two roads |
+| Man versus machine | `grh1` | the home view; the card of the two claims, row by row (who, what form, how long, how far, checked by whom); Schoenfeld's band: if RH, π(x) is within √x log x / 8π of li(x), at 10⁸ ±7 329 against an actual miss of 754; the card of the two roads |
 | The same music | `grh2` | the Sacks spiral to 900 with needles of weight log p · (X/n − 1) on the prime powers up to X (the note's sum) and its main terms X log X − (1 + γ)X + log 2π; the zeros' chain, one arrow 2/\|ρ\|² per zero turned by γ · log X, its tip's height the wobble ÷ √X, from 10 000 zeros against the primes to 10⁸; the disc of radius 0.0462 = 2 + γ − log 4π; the first zero moved to ¾ + 14.13i, out of the band by X ≈ 205 |
 | Alpöge's road, 1: a finite field | `grh3` | y² = x³ + 1 counted mod p on E8's clock: p + 1 points on hours 11, 17, 23, 29; on 1, 7, 13, 19 Frobenius as the Eisenstein integer of norm p on the hexagonal lattice (p = 7: α = −2 + √3 i, a = −4, 12 points); \|a\| ≤ 2√p (Hasse); the critical line wound onto the circle of radius √p, its zeros landing on α and ᾱ; ζ's own critical line, its zeros in no pattern |
 | Alpöge's road, 2: stacks of root q rings | `grh4` | Bombieri–Stepanov over F₄₉: 47 points with 7 rings each against the single pole at ∞ (order ≤ 483): N ≤ 70, truth 48; over F₁₆₉ 13 rings, N ≤ 208, truth 192; why the height comes free: √q is a power of p |

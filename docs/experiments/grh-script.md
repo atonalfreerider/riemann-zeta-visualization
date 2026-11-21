@@ -43,8 +43,8 @@ texts, fairness), and screened by Jev, an AI model from TypeSafe. No outside mat
    text mentions the other. And a disclosure: these videos were made with Claude, which is the AI that Alpöge credits,
    and comes from the company he works for. Claude also helped read both texts.
 6. Here is the summit. If the hypothesis holds, every count of primes, however large, comes with a guaranteed error bar
-   of square-root size, times a log. At a billion, that bar is twenty-six thousand either side of Gauss's estimate. The
-   true count is off by seventeen hundred.
+   of square-root size, times a log. At a hundred million, that bar is about seven thousand three hundred either side of
+   Gauss's estimate. The true count is off by seven hundred fifty-four.
 7. Alpöge's road starts in a finite field. Masullo's road pictures the primes as loops. Both work with one formula.
 
 ## grh2 · The same music

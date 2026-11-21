@@ -28,6 +28,7 @@ using UnityEngine;
 ///   gt.band    0 … 1 (0): the band x ∈ (−20a, 20a) over the whole height, translucent cyan with crisp edges, and its
 ///              label at its top, "‖·‖_a:  |Re s − ½| &lt; a = 0.35" with the live value of gt.a (two decimals)
 ///   gt.balance 0 … 1 (0): the balance, its two stacks and the labels under the pans
+///   gt.hold    0 … 1 (0): at 1 the beam stays level whatever is missing; let go, it tips (eased) where the camera can see it
 ///   gt.verdict 0 … 1 (0): the verdict above the beam: "balanced for every a" (white) while level, "unbalanced: …" (red)
 ///              once tipped (its alpha also × gt.balance)
 /// A dot inside the band (|σ| &lt; a; the zeros on the line are inside every band) is drawn bright with a soft ring; outside
@@ -221,7 +222,7 @@ public partial class SacksSpiral
         s.VerdictG = ExpGroup(GtGroup + " verdict").transform;
         s.Level = GtTag(s.VerdictG, "balanced for every a", o, GtLevelSize, Color.white, TextAlignmentOptions.Center, 26f);
         GtMove(s.Level, GtP(o, GtPostX, GtLevelBottom + s.Level.H * .5f, .2f));
-        s.Tipped = GtTag(s.VerdictG, "<b>unbalanced:</b>\nthe trace formula would fail —\nso no zero can sit off the line", o, GtTippedSize,
+        s.Tipped = GtTag(s.VerdictG, "<b>unbalanced:</b>\nif the formula holds for every a,\nno zero can sit off the line", o, GtTippedSize,
             GrhRed, TextAlignmentOptions.Center, 26f);
         GtMove(s.Tipped, GtP(o, GtPostX, GtTippedBottom + s.Tipped.H * .5f, .2f));
     }
@@ -267,7 +268,7 @@ public partial class SacksSpiral
     {
         // every key, every frame (a key first read late would jump on its first tween instead of easing)
         float strip = Tw("gt.strip", 0f), zeros = Tw("gt.zeros", 0f), ghost = Tw("gt.ghost", 0f), a = Tw("gt.a", .5f);
-        float band = Tw("gt.band", 0f), balance = Tw("gt.balance", 0f), verdict = Tw("gt.verdict", 0f);
+        float band = Tw("gt.band", 0f), balance = Tw("gt.balance", 0f), verdict = Tw("gt.verdict", 0f), hold = Tw("gt.hold", 0f);
         strip = Mathf.Clamp01(strip);
         zeros = Mathf.Clamp(zeros, 0f, s.Gamma.Length);
         ghost = Mathf.Clamp01(ghost);
@@ -280,7 +281,8 @@ public partial class SacksSpiral
         // but fell outside tips the beam 9°; the zeros on the line are inside every band, so they never go missing
         bool rightIn = GtInside(GtGhostSigma, a), leftIn = GtInside(-GtGhostSigma, a);
         float missing = ghost * ((rightIn ? 0f : 1f) + (leftIn ? 0f : 1f));
-        float tiltTo = GtDegPerDisc * missing, inTo = rightIn && leftIn ? 1f : 0f;
+        // gt.hold keeps the beam level while the camera is elsewhere, so the tip can happen on camera once it is let go
+        float tiltTo = GtDegPerDisc * missing * (1f - Mathf.Clamp01(hold)), inTo = rightIn && leftIn ? 1f : 0f;
         if (!s.Primed)
         {
             s.Primed = true;

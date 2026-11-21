@@ -192,7 +192,8 @@ public class CaptionDisplay : MonoBehaviour
         else
         {
             maxPageCharacters = 58;
-            SetAnchor(titleRect, x, 0.78f, new Vector2(960, 400));
+            // the title card sits clear of the caption board (a two-line title at .78 reached under it)
+            SetAnchor(titleRect, x, 0.70f, new Vector2(960, 400));
             chapterTitle.rectTransform.sizeDelta = new Vector2(960, 240);
             chapterSubtitle.rectTransform.sizeDelta = new Vector2(960, 120);
             SetAnchor(backdropRect, x, 0.2f, new Vector2(980, 330));

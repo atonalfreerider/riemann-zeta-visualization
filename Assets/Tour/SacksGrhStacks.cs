@@ -227,7 +227,7 @@ public partial class SacksSpiral
         // centred on the picture (the won label on the left, the names on the right)
         s.ClaimG = ExpGroup("GRH Stacks claim").transform;
         float top = GsLinkCentre(b, GsMaxLinks - 1).y + GsLinkRy;
-        s.Claim = GsTag(s.ClaimG, "m = √X lifts, each one more order of vanishing\n(" + Tint(GrhViolet, "the note's claim") + ")",
+        s.Claim = GsTag(s.ClaimG, "m ≈ √X lifts, each one more order of vanishing\n(" + Tint(GrhViolet, "the note's claim") + ")",
             new Vector3(o.x + GsChainX - 7f, top + 2f + 2f * GsHalf(14f), b.z - .1f), 14f, GsWhite);
         GsFit(s.Claim, 14f, 40f);
     }
@@ -431,7 +431,7 @@ public partial class SacksSpiral
         {
             // the font has no ⇒: the implication is written with →
             s.Result.Box.TextField.text = $"{s.N} × {rs} ≤ {pole}   →   N ≤ {GrhNum(s.Bound)}   (true count: {GrhNum(s.N + 1)})\n" +
-                                          "genus g:  N ≤ q + (2g + 1)√q + 1   (Bombieri, 1973)";
+                                          "for any genus g:  N ≤ q + 1 + (2g + 1)√q   (Bombieri, 1973)";
             GsFit(s.Result, 14f, 44f);
         }
 
