@@ -230,7 +230,7 @@ texts, fairness), and screened by Jev, an AI model from TypeSafe. No outside mat
 8. So on the primes' side, each test signal sees an exact, finite list: nothing unknown there.
 9. All the uncertainty sits with the zeros, in the gap, and that is where Masullo's strip comes in.
 
-## grh7 · Masullo's road, 2: zeros seen through a strip
+## grh7 · Masullo's road, 2: zeros through a strip
 *a trace formula for every width*
 
 1. A trace formula is a balance, like the explicit formula of episode two: on one side the primes, on the other the

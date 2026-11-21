@@ -1823,13 +1823,13 @@ FUNNEL_CLOSE = C(at="68000,0,-16>68004,0,-6", fit="124,140>36,28", el="26>22", a
 S_DEMO2, S_CLOCK, S_PASCAL = (48, 92, -21, 19), (56, 84, -65, -35), (52, 88, -77, -35)
 S_U, S_LINKS, S_LINKS_LOW = (124, 156, -54, -31), (119, 157, -21, 15), (120, 154, -22, 1)
 S_TOPSTACK = (-20, 20, 4, 32)                                        # the necklace's top points, their stacks and the tag over them
-W_TURNING = (-24, 24, -24, 24)                                       # the first three arrows (×4) as they turn with X
+W_TURNING = (-30, 18, -24, 24)                                       # the first three arrows (×4) as they turn with X (their tags reach left)
 STAIR_T = (33, 66, -28, 28)                                          # the tour's staircase lab (from the centre), clear of the captions
 
 GRH2 = dict(
     id="grh2", title="The same music", subtitle="the formula both proofs aim at, built from the primes and from the zeros",
     setup=GRH_STAGE + GRH_P + GRH_W + GRH_G + FW_INIT + PW_INIT + [tw("gp.x", 1, 0), tw("gp.h", .32, 0), tw("gp.ramp", 0, 0),
-                                                                   tw("gp.dim", .06, 0), tw("gp.count", 0, 0)],
+                                                                   tw("gp.dim", .06, 0), tw("gp.count", 0, 0), tw("gw.cyan", 1, 0)],
     lines=[
         # the Sacks spiral from scratch: the number line winding out to X = 100, its end marked
         dict(text="Both claimed proofs work with one formula, the explicit formula, which ties the primes to zeta's zeros. Start "
@@ -1849,7 +1849,7 @@ GRH2 = dict(
              actions=["exp:snap", at("signature", "exp:mute:GB factor columns:1.2"), at("arm", "exp:fwhl:12:logs"),
                       at("seven", "exp:fwunhl:12"), at("seven", "exp:fwhl:7:logs"),
                       at("eight", "exp:fwunhl:7"), at("eight", "exp:fwhl:8:logs"), at("six#1", "exp:fwunhl:8"), at("six#1", "exp:fwhl:6:logs"),
-                      at("signature", say("a number's signature on E8's clock", "a column log n tall, one piece log p per prime factor")),
+                      say("a number's signature on E8's clock", "a column log n tall, one piece log p per prime factor"),
                       at("seven", say("7  ·  8 = 2·2·2  ·  6 = 2·3", "one piece  ·  three pieces of log 2  ·  log 2 + log 3"))]),
         # the needles at the weight Λ(n) alone: every prime power one piece, log p
         dict(text="The formula gives every prime power one such piece: a needle log p tall. Four and eight stand as tall as two; "
@@ -1858,7 +1858,7 @@ GRH2 = dict(
              actions=["exp:snap", tw("gp.turns", 0, .6), tw("gp.needles", 0, 0), at("needle", tw("gp.needles", 1, 1.5)),
                       at("eight", call("grh", "spiral/needle=8", .6, -.8, "8 = 2³:  log 2", frac=.15, col="ff9940")),
                       at("nine", call("grh", "spiral/needle=9", .7, .8, "9 = 3²:  log 3", frac=.15, col="ff9940")),
-                      at("six", call("grh", "spiral/n=6", -.9, .2, "6 = 2·3:  no needle", frac=.15, col=RED)),
+                      at("six", call("grh", "spiral/n=6", -.55, .85, "6 = 2·3:  no needle", frac=.15, col=RED)),
                       say("a needle on every prime power p<sup>k</sup>", "log p tall:  Λ(n), the weight the explicit formula counts")]),
         # the note's ramp (X/n − 1) at X = 100: near needles grow, far ones shrink to nothing
         dict(text="Alpöge's note then reweights the needles, to smooth the count: each is multiplied by one less than X over n. "
@@ -1902,7 +1902,7 @@ GRH2 = dict(
                   "the chain closes: its end lands exactly on zero. That is the first zero.",
              # the whole chain while it is described; the close-up only as t rises to the zero
              camera=PC(at="11.5,-17.5,0>6,0,0", fit="114.7,64.5>48,30", hold="{raise}", span="{raise~closes}", rise=RISE,
-                       tall=dict(at="11.5,-18,0>5,0,0", fit="41.6,74>20.5,36.4")),
+                       tall=dict(at="11.5,-18,0>5,0,0", fit="41.6,74>25.6,45.5")),
              actions=["exp:uncall", "exp:snap", tw("pw.n", 1000, 0), tw("pw.tail", 1, 0), tw("pw.t", 1, 0),
                       at("raise", tw("pw.t", 14.134725, "{raise~closes}", "geo")),
                       at("lands", call("pathzeta", 0, 0, 0, "ζ(½ + 14.13i) = 0", col=GOLD)),
@@ -1921,7 +1921,7 @@ GRH2 = dict(
                   "and the steps sharpen with every wave.",
              camera=TOP(STAIR_T),
              # each step on its words: the line, lowered on "lower", the first wave on "pour", the rest through "sharpen"
-             actions=["exp:snap", "stairlab:terms:0.15", at("lower", "stairlab:const:0.1"), at("lower", "stairlab:trivial:0.06"),
+             actions=["exp:snap", "stairlab:terms:0.15", at("lower", "stairlab:trivial:0.06"), at("lower+0.2", "stairlab:const:0.1"),
                       at("pour", "stairlab:waves:0:1:0.12"), at("time", "stairlab:waves:1:3:0.1"), at("sharpen", "stairlab:waves:3:all:0.2")]),
         # here, smoothed: the cyan curve from K zeros closes in on the gold one
         dict(text="The note's weights smooth that staircase. Chain the zeros' arrows, and the height of the tip traces the cyan "
@@ -1929,10 +1929,12 @@ GRH2 = dict(
                   "lies right on gold, all the way to a hundred million.",
              # the chart alone (in 9:16 the chain beside it pushed the chart's right half off the frame); the gold dimmed to an
              # underlay, so the cyan line shows on it instead of both blooming into one white band
-             camera=G(GW0, W_CHART),
+             camera=G(GW0, W_CHAIN, W_CHART, span=2.5, hold="{one}"),
              actions=["stairlab:off", "exp:snap", tw("gw.labels", 0, 0), tw("gw.mag", 1, 0), tw("gw.k", 1, 0), tw("gw.logx", 4.605, 0),
-                      tw("gw.upto", 18.42, 0), tw("gw.chart", 1, .8), tw("gw.ytitle", 1, .8), tw("gw.legend", 1, .8), tw("gw.exact", 1, .8),
-                      tw("gw.shadow", 0, 0), at("cyan", tw("gw.golddim", .35, .8)), at("cyan", tw("gw.pred", 1, 1)),
+                      tw("gw.upto", 18.42, 0), tw("gw.chart", 1, .8), tw("gw.ytitle", 0, 0), tw("gw.legend", 0, 0), tw("gw.exact", 1, .8),
+                      tw("gw.curveglow", .45, 0), tw("gw.shadow", 1, .8), at("one", tw("gw.shadow", 0, .8)), at("one", tw("gw.ytitle", 1, 1)),
+                      at("one", tw("gw.legend", 1, 1)),
+                      at("cyan", tw("gw.golddim", .35, .8)), at("cyan", tw("gw.pred", 1, 1)),
                       at("ten#1", tw("gw.k", 10, 1.2, "geo")), at("thousand", tw("gw.k", 10000, 1.2, "geo")),
                       say("cyan:  the zeros' prediction", "the tip's height, Σ 2 cos(γ log X)/|ρ|², over the first K zeros")]),
         # why it matters: the zeros fix how far the primes can stray; a zero off the line would break the band
@@ -1945,14 +1947,15 @@ GRH2 = dict(
              # at X = 1 every arrow points the same way: the chain straightens out and reaches exactly to the disc's rim
              actions=[tw("gw.ytitle", 0, .5), tw("gw.legend", 0, .5), at("keeps", tw("gw.logx", 0, "{keeps~disc}")),
                       at("disc", tw("gw.disc", 1, 1.5)), at("wobble", tw("gw.band", 1, 1.5)), at("wobble", tw("gw.ytitle", 1, 1)),
-                      at("wobble", tw("gw.legend", 1, 1)),
+                      at("wobble", tw("gw.legend", 1, 1)), at("wobble", tw("gw.disc", 0, 1.5)),
                       say("the zeros decide how far the primes stray", "if every zero is on the critical line:  the chain stays in a disc of radius 0.0462")]),
         dict(text="Move the first zero off the line, to real part three quarters, and its arrow grows like X to the one quarter: "
                   "the chain breaks out just after X passes two hundred.",
-             camera=G(GW0, W_CHAIN, W_CHART, span=3, hold="{breaks}"),
-             actions=[tw("gw.ytitle", 0, .5), tw("gw.legend", 0, .5), at("breaks", tw("gw.ytitle", 1, 1)),
+             camera=G(GW0, W_CHAIN, W_CHART, span=1.5, hold="{passes}"),
+             actions=[tw("gw.ytitle", 0, .5), tw("gw.legend", 0, .5), tw("gw.disc", 1, .8), at("passes", tw("gw.ytitle", 1, 1)),
+                      at("passes", tw("gw.disc", 0, 1.2)), at("passes", tw("gw.chain", 0, 1.2)),
                       at("move", tw("gw.pred", 0, 1)), at("move", tw("gw.golddim", 1, 1)), at("move", tw("gw.ghost", 1, 1)),
-                      at("move", tw("gw.ghostcurve", 1, 1)), at("move", tw("gw.hud", 1, .8)),
+                      at("move", tw("gw.ghostcurve", 1, 1)),
                       at("move", tw("gw.logx", 6.2, "{move~end}", "linear")),
                       say("a zero off the line", "the first zero at ¾ + 14.13i:  its arrow grows like X<sup>¼</sup>, out of the band by X ≈ 205")]),
         # the tour's map: where that zero would sit, and what it alone would cost the count of primes at 10⁸
@@ -1993,7 +1996,7 @@ GRH3 = dict(
         dict(text="To sort the primes, the tour used E8's clock. E8's two hundred forty roots sit in eight rings of thirty; one "
                   "symmetry, c, turns them by one hour, so the clock has thirty hours. Eight of them, the ones sharing no factor "
                   "with thirty, are gold.",
-             camera=C(at=f"36300,0,0>{BOX(*WHEEL5)['at']}", fit=f"44,50>{BOX(*WHEEL5)['fit']}", el=89.5, az=-90, spin=0, hold="{clock#2}",
+             camera=C(at=f"36300,0,0>{BOX(*WHEEL5)['at']}", fit=f"44,50>{BOX(*WHEEL5)['fit']}", el=89.5, az=-90, spin=0, hold="{turns}",
                       span=3, rise=RISE, tall=dict(at=f"36300,0,0>{BOX(*WHEEL5, tall=True)['at']}", fit=f"30,53>{BOX(*WHEEL5, tall=True)['fit']}")),
              # the walk (and its boards) only once c and the hours have been said: from "Eight", the gold ones
              actions=["exp:snap", "exp:show:E8 rings", say("E8's clock", "240 roots in 8 rings of 30;  one symmetry, c, turns them one hour"),
@@ -2008,7 +2011,7 @@ GRH3 = dict(
                       at("seven#1", "exp:e8hl:7:spokein"), at("thirtyseven", "exp:e8hl:37"), at("sixtyseven", "exp:e8hl:67"),
                       at("ninetyseven", "exp:e8hl:97"), at("six#1", "exp:e8hl:6:spokein"), at("thirtysix", "exp:e8hl:36"),
                       at("sixtysix", "exp:e8hl:66"), at("composite", "exp:e8hl:49:spokein"),
-                      at("fortynine", call("e8", 49, 0, 0, "49 = 7·7:  hour 19", frac=.12, col=RED)),
+                      at("fortynine", call("e8", 49, 0, 0, "49 = 7·7", frac=.12, col=RED)),
                       at("past", say("a number's hour on E8's clock", "primes past 5:  only on the 8 gold arms   ·   6, 36, 66:  off them")),
                       at("composite", say("a composite on a gold arm", "only as a product of gold-arm primes:  49 = 7·7, hour 7·7 = 49 → 19"))]),
         dict(text="Now keep only the primes, each on its hour's arm, farther out as p grows. For our curve the hour mod three "
@@ -2103,7 +2106,7 @@ GRH4 = dict(
                   "just a to the seventh plus b to the seventh:} in Pascal's row seven every middle number is a multiple of seven, "
                   "and on the clock they vanish.",
              camera=G(GS0, S_PASCAL),
-             actions=["exp:snap", at("row", tw("gs.pascal", 1, 1)), at("multiple", tw("gs.pascal", 2, 1.6)),
+             actions=["exp:snap", tw("gs.hoptag", 0, .4), at("row", tw("gs.pascal", 1, 1)), at("multiple", tw("gs.pascal", 2, 1.6)),
                       say("the freshman's dream, true on the clock", "(a + b)<sup>7</sup> = a<sup>7</sup> + 7a<sup>6</sup>b + … + b<sup>7</sup> = a<sup>7</sup> + b<sup>7</sup>")],
              pause=2.0),
         # each ring becomes a stack of 7: root q
@@ -2129,7 +2132,7 @@ GRH4 = dict(
                   "the height of the stacks.",
              camera=G(GS0, S_BARS, el="89.5>72", span=4),
              actions=[at("hundred", tw("gs.q", 169, 0)), at("hundred", tw("gs.rings", 0, 0)), at("hundred", tw("gs.points", 1, 0)),
-                      at("stacks", tw("gs.rings", 13, "{stacks~allows}")), at("allows", tw("gs.fill", 1, 0)),
+                      at("hundred", tw("gs.fill", 0, 0)), at("stacks", tw("gs.rings", 13, "{stacks~allows}")), at("allows", tw("gs.fill", 1, 1)),
                       say("q = 169 = 13<sup>2</sup>", "191 · 13 = 2 483 ≤ 2 691  →  N ≤ 208;  the true count: 192")]),
         dict(text="The height comes free with the field: seven is the field's own prime. Over the whole numbers nothing like it "
                   "is known. To find a repeated root you look where the graph lies flat, its derivative zero, and there's no good "
@@ -2170,7 +2173,7 @@ GRH5 = dict(
              # function's board from the start and its series once the three counts are said
              actions=["exp:snap", tw("gs.chain", 0, 0), "exp:show:E8 rings", at("first", "exp:show:E8 tower A"),
                       say("a theta function:  a lattice's points counted by size", "E8:  240 points at the first size, 2 160 at the next, …"),
-                      at("third", say("a theta function:  a lattice's points counted by size", "E8:  1 + 240z + 2 160z<sup>2</sup> + 6 720z<sup>3</sup> + …  (z<sup>n</sup>: the points of size 2n)"))],
+                      at("third", say("a theta function:  a lattice's points counted by size", "E8:  1 + 240z + 2 160z<sup><size=125%>2</size></sup> + 6 720z<sup><size=125%>3</size></sup> + …  (z<sup><size=125%>n</size></sup>: the points of size 2n)"))],
              pause=2.6),
         # groups of rotations: U(1) turns one arrow (the tour's chain), U(2) two together
         dict(text="Each theta lift in the note's chain carries a function from one group of rotations to a bigger one. Recall "
@@ -2187,7 +2190,7 @@ GRH5 = dict(
                   "group with highly symmetric functions on it, automorphic forms. On the first group, U of X nought, the note "
                   "writes pi for a family of such forms.",
              camera=G(GS0, S_LINKS_LOW, el=60),
-             actions=["exp:snap", tw("gs.u", 0, .6), tw("gs.chain", 1, .8), at("link", tw("gs.links", 1, 4)),
+             actions=["exp:snap", tw("gs.u", 0, 0), tw("gs.chain", 1, .8), at("link", tw("gs.links", 1, 4)),
                       say("our sketch of the chain", "each link:  a group with automorphic forms on it;  the first:  π on U(X<sub>0</sub>)")]),
         # the standard theta correspondence, in words (the note gives only the result, π ↦ π ⊞ µ_j[t])
         dict(text="To build the next link, a theta function of both groups at once, counting lattice points in a space built "
@@ -2311,7 +2314,7 @@ GRH6 = dict(
     ])
 
 GRH7 = dict(
-    id="grh7", title="Masullo's road, 2: zeros seen through a strip", subtitle="a trace formula for every width",
+    id="grh7", title="Masullo's road, 2: zeros through a strip", subtitle="a trace formula for every width",
     # discovery four's families (xs4) are set up too, for the zeros this project has seen leave a line
     setup=GRH_STAGE + GRH_T + GRH_G + GRH_W + ["exp:t5lattice3", "exp:t5families:76000,-8,0", "exp:hide:LA lattices", "exp:hide:LC zeros"],
     lines=[
@@ -2319,7 +2322,8 @@ GRH7 = dict(
         dict(text="A trace formula is a balance, like the explicit formula of episode two: on one side the primes, on the other "
                   "the zeros. There, the gold curve from the primes and the cyan curve from the zeros came out the same.",
              camera=G(GW0, W_CHART), footnote=GRH_STATUS,
-             actions=["exp:snap", tw("gw.chain", 0, 0), tw("gw.k", 10000, 0), tw("gw.upto", 18.42, 0), at("3.3", tw("gw.chart", 1, 1)),
+             actions=["exp:snap", tw("gw.chain", 0, 0), tw("gw.k", 10000, 0), tw("gw.upto", 18.42, 0), tw("gw.curveglow", .45, 0),
+                      at("3.3", tw("gw.chart", 1, 1)),
                       at("3.3", tw("gw.ytitle", 1, 1)), at("3.3", tw("gw.legend", 1, 1)), at("primes#1", tw("gw.exact", 1, 1)),
                       at("zeros#1", tw("gw.golddim", .35, .8)), at("zeros#1", tw("gw.pred", 1, 1)),
                       say("a trace formula:  a balance", "the primes' side  =  the zeros' side  (episode two:  gold = cyan)")]),
@@ -2338,7 +2342,7 @@ GRH7 = dict(
         dict(text="The side of the primes doesn't depend on a, and the trace formula, he writes, holds for every width, "
                   "however thin.",
              camera=G(GT0, (T_STRIP, T_STRIP), (T_BOTH, T_BALANCE), span=3, hold="{trace}"),
-             actions=[tw("gt.ghost", 0, 1), tw("gt.a", .45, 1.5), at("trace+1.5", tw("gt.balance", 1, 1.2)),
+             actions=[tw("gt.ghost", 0, 1), tw("gt.a", .45, 1.5), at("trace+2.7", tw("gt.balance", 1, .4)),
                       at("every", tw("gt.a", .05, "{every~end}")), at("every", tw("gt.verdict", 1, 1.5)),
                       say("the same for every a", "the loops (+ fixed terms)  =  zeros in the strip,  for every a > 0")]),
         dict(text="Now suppose a zero sat at three quarters. In a wide strip it is counted; in a narrow one it drops out, and the "
@@ -2349,9 +2353,9 @@ GRH7 = dict(
              # the balance hides while the camera is on the strip (its left pan stood at the frame's edge) and is held level;
              # it comes back as the camera reaches it, and only then tips: the tip happens on camera
              actions=[tw("gt.verdict", 0, .5), tw("gt.hold", 1, 0), tw("gt.balance", 0, .8), at("suppose", tw("gt.a", .45, 1)),
-                      at("suppose", tw("gt.ghost", 1, 1)), at("narrow", tw("gt.a", .1, 2.5)), at("balance", tw("gt.balance", 1, .6)),
+                      at("suppose", tw("gt.ghost", 1, 1)), at("narrow", tw("gt.a", .1, 2.5)), at("balance+1.7", tw("gt.balance", 1, .4)),
                       # let go only once the pan is fully in frame (the pan settles about 1.6 s after "balance")
-                      at("balance+1.9", tw("gt.hold", 0, .2)), at("balance+1.9", tw("gt.verdict", 1, 1)),
+                      at("balance+2.1", tw("gt.hold", 0, .2)), at("balance+2.1", tw("gt.verdict", 1, 1)),
                       say("a ghost would tip the balance", "counted for a > ¼, dropped for a < ¼")]),
         # on the tour's map: a strip of half-width ⅜ is the whole gap, ⅛ to ⅞; narrowed to nothing, it sweeps the gap
         dict(text="On the tour's map, a strip of half-width three eighths spans the whole gap and its mirror image, from one "
@@ -2395,7 +2399,8 @@ GRH8 = dict(
                   "grows out of that world. Masullo's paper says its method cannot work there, because there the combs line up.",
              camera=G(GC0, C_LATTICE), footnote=GRH_STATUS,
              # the line once the title card has gone (standing straight, it ran through the header, the board and the card)
-             actions=["exp:snap", tw("gc.lattice", 1, 1), tw("gc.line", 0, 0), tw("gc.wind", 0, 0), at("3.3", tw("gc.line", 1, .6)),
+             actions=["exp:snap", tw("gc.lattice", 0, 0), at("3.3", tw("gc.lattice", 1, 1)), tw("gc.line", 0, 0), tw("gc.wind", 0, 0),
+                      at("3.3", tw("gc.line", 1, .6)),
                       at("3.5", tw("gc.wind", 1, "{winds~argument}")),
                       say("finite fields", "Alpöge:  the model   ·   Masullo:  “no”  (his §1.7.1, §14.2)")]),
         dict(text="There, zeros can even collide. Over the field of p squared elements, for the primes on hours eleven, seventeen, "
@@ -2417,7 +2422,7 @@ GRH8 = dict(
                   "more time, he expects, the Extended one.",
              # each row on its own words; for their reach, the first card's own row of it
              camera=G(GV0, V_CARD[2], V_CARD[0], span=1.2, hold="{reach}"),
-             actions=["exp:snap", tw("gv.card1", 0, .6), tw("gv.card2", 1, .5), at("explicit", tw("gv.card2", 2, .5)),
+             actions=["exp:snap", tw("gv.card1", 0, 0), tw("gv.card2", 1, .5), at("explicit", tw("gv.card2", 2, .5)),
                       at("theta", tw("gv.card2", 3, .5)), at("hecke", tw("gv.card2", 4, .5)), at("riemann", tw("gv.card2", 5, .5)),
                       at("reach", tw("gv.card2", 0, .6)), at("reach", tw("gv.card0", 5, 1)),
                       at("reach", say("their reach differs", "Masullo:  every number field at once   ·   Alpöge's note:  GRH, and ERH with more time")),

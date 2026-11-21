@@ -106,8 +106,8 @@ public partial class SacksSpiral
                 Vector3 tagAt = E8Hour(h, e8SpiralTo * 1.05f + Mathf.Max(3f, e8WheelLabel * .09f));
                 if (tagInside)
                 {
-                    Vector3 d = (E8Hour(h, 1f) - E8Hour(h, 0f)).normalized, side = new(-d.y, d.x, 0f);
-                    if (side.y < 0f) side = -side;
+                    // clockwise of the arm (toward hour h + 1): an arm lit on the hour before (6 beside 7) is on the other side
+                    Vector3 d = (E8Hour(h, 1f) - E8Hour(h, 0f)).normalized, side = new(d.y, -d.x, 0f);
                     tagAt = E8Hour(h, e8SpiralTo * .72f) + side * Mathf.Max(2.2f, e8WheelLabel * .07f);
                 }
 

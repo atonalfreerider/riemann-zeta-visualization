@@ -5701,7 +5701,8 @@
         "exp:tw:gp.h:0.32:0",
         "exp:tw:gp.ramp:0:0",
         "exp:tw:gp.dim:0.06:0",
-        "exp:tw:gp.count:0:0"
+        "exp:tw:gp.count:0:0",
+        "exp:tw:gw.cyan:1:0"
       ],
       "lines": [
         {
@@ -5736,7 +5737,7 @@
             "delay:14.43:exp:fwhl:8:logs",
             "delay:17.07:exp:fwunhl:8",
             "delay:17.07:exp:fwhl:6:logs",
-            "delay:1.20:exp:say:a number's signature on E8's clock|a column log n tall, one piece log p per prime factor",
+            "exp:say:a number's signature on E8's clock|a column log n tall, one piece log p per prime factor",
             "delay:13.09:exp:say:7  ·  8 = 2·2·2  ·  6 = 2·3|one piece  ·  three pieces of log 2  ·  log 2 + log 3"
           ],
           "pause": 0.8,
@@ -5753,7 +5754,7 @@
             "delay:3.29:exp:tw:gp.needles:1:1.5",
             "delay:5.41:exp:callgrh:spiral/needle=8:0.6,-0.8,0.15,ff9940:8 = 2³:  log 2",
             "delay:7.00:exp:callgrh:spiral/needle=9:0.7,0.8,0.15,ff9940:9 = 3²:  log 3",
-            "delay:8.67:exp:callgrh:spiral/n=6:-0.9,0.2,0.15,ff6b5a:6 = 2·3:  no needle",
+            "delay:8.67:exp:callgrh:spiral/n=6:-0.55,0.85,0.15,ff6b5a:6 = 2·3:  no needle",
             "exp:say:a needle on every prime power p<sup>k</sup>|log p tall:  Λ(n), the weight the explicit formula counts"
           ],
           "pause": 0.8
@@ -5822,7 +5823,7 @@
         {
           "id": "grh2_08",
           "text": "Now the zeros. In the tour, zeta was a chain of arrows, one for every whole number n, each turned by t times log n, with a tail standing in for the arrows past a point. Raise t, the height, and at fourteen point one three the chain closes: its end lands exactly on zero. That is the first zero.",
-          "camera": "orbit:on=pathplane;at=11.5,-17.5,0>6,0,0^11.5,-18,0>5,0,0;fit=114.7,64.5>48,30^41.6,74>20.5,36.4;el=89.5;az=-90;spin=0;raise=0.035^0.045;span=4.15;hold=11.61",
+          "camera": "orbit:on=pathplane;at=11.5,-17.5,0>6,0,0^11.5,-18,0>5,0,0;fit=114.7,64.5>48,30^41.6,74>25.6,45.5;el=89.5;az=-90;spin=0;raise=0.035^0.045;span=4.15;hold=11.61",
           "actions": [
             "exp:uncall",
             "exp:snap",
@@ -5839,7 +5840,7 @@
         {
           "id": "grh2_09",
           "text": "The explicit formula swaps the roles: one arrow for every zero above the axis, about two over its height squared long, turned by its height times log X. As X grows, every arrow turns.",
-          "camera": "orbit:on=centre;at=56500.0,0.0,0;fit=141.2,79.4^49.9,88.8;el=89.5;az=-90;spin=0;raise=0.035^0.045",
+          "camera": "orbit:on=centre;at=56494.0,0.0,0;fit=141.2,79.4^49.9,88.8;el=89.5;az=-90;spin=0;raise=0.035^0.045",
           "actions": [
             "exp:uncall",
             "exp:snap",
@@ -5865,8 +5866,8 @@
           "actions": [
             "exp:snap",
             "stairlab:terms:0.15",
-            "delay:7.71:stairlab:const:0.1",
             "delay:7.71:stairlab:trivial:0.06",
+            "delay:7.91:stairlab:const:0.1",
             "delay:10.10:stairlab:waves:0:1:0.12",
             "delay:11.62:stairlab:waves:1:3:0.1",
             "delay:12.73:stairlab:waves:3:all:0.2"
@@ -5877,7 +5878,7 @@
         {
           "id": "grh2_11",
           "text": "The note's weights smooth that staircase. Chain the zeros' arrows, and the height of the tip traces the cyan curve, made from zeros alone, never a prime. One zero gives a rough wave; ten come close; with ten thousand, cyan lies right on gold, all the way to a hundred million.",
-          "camera": "orbit:on=centre;at=56547.8,-3.0,0;fit=141.2,79.4^78.4,139.5;el=89.5;az=-90;spin=0;raise=0.035^0.045",
+          "camera": "orbit:on=centre;at=56500.0,-2.0,0>56547.8,-3.0,0;fit=105.9,59.6>141.2,79.4^41.0,72.9>78.4,139.5;el=89.5;az=-90;spin=0;raise=0.035^0.045;span=2.5;hold=10.41",
           "actions": [
             "stairlab:off",
             "exp:snap",
@@ -5887,10 +5888,14 @@
             "exp:tw:gw.logx:4.605:0",
             "exp:tw:gw.upto:18.42:0",
             "exp:tw:gw.chart:1:0.8",
-            "exp:tw:gw.ytitle:1:0.8",
-            "exp:tw:gw.legend:1:0.8",
+            "exp:tw:gw.ytitle:0:0",
+            "exp:tw:gw.legend:0:0",
             "exp:tw:gw.exact:1:0.8",
-            "exp:tw:gw.shadow:0:0",
+            "exp:tw:gw.curveglow:0.45:0",
+            "exp:tw:gw.shadow:1:0.8",
+            "delay:10.41:exp:tw:gw.shadow:0:0.8",
+            "delay:10.41:exp:tw:gw.ytitle:1:1",
+            "delay:10.41:exp:tw:gw.legend:1:1",
             "delay:5.92:exp:tw:gw.golddim:0.35:0.8",
             "delay:5.92:exp:tw:gw.pred:1:1",
             "delay:12.27:exp:tw:gw.k:10:1.2:geo",
@@ -5912,6 +5917,7 @@
             "delay:17.44:exp:tw:gw.band:1:1.5",
             "delay:17.44:exp:tw:gw.ytitle:1:1",
             "delay:17.44:exp:tw:gw.legend:1:1",
+            "delay:17.44:exp:tw:gw.disc:0:1.5",
             "exp:say:the zeros decide how far the primes stray|if every zero is on the critical line:  the chain stays in a disc of radius 0.0462"
           ],
           "pause": 0.8,
@@ -5920,16 +5926,18 @@
         {
           "id": "grh2_13",
           "text": "Move the first zero off the line, to real part three quarters, and its arrow grows like X to the one quarter: the chain breaks out just after X passes two hundred.",
-          "camera": "orbit:on=centre;at=56500.0,-2.0,0>56547.8,-3.0,0;fit=105.9,59.6>141.2,79.4^41.0,72.9>78.4,139.5;el=89.5;az=-90;spin=0;raise=0.035^0.045;span=3;hold=6.35",
+          "camera": "orbit:on=centre;at=56500.0,-2.0,0>56547.8,-3.0,0;fit=105.9,59.6>141.2,79.4^41.0,72.9>78.4,139.5;el=89.5;az=-90;spin=0;raise=0.035^0.045;span=1.5;hold=7.80",
           "actions": [
             "exp:tw:gw.ytitle:0:0.5",
             "exp:tw:gw.legend:0:0.5",
-            "delay:6.35:exp:tw:gw.ytitle:1:1",
+            "exp:tw:gw.disc:1:0.8",
+            "delay:7.80:exp:tw:gw.ytitle:1:1",
+            "delay:7.80:exp:tw:gw.disc:0:1.2",
+            "delay:7.80:exp:tw:gw.chain:0:1.2",
             "delay:0.00:exp:tw:gw.pred:0:1",
             "delay:0.00:exp:tw:gw.golddim:1:1",
             "delay:0.00:exp:tw:gw.ghost:1:1",
             "delay:0.00:exp:tw:gw.ghostcurve:1:1",
-            "delay:0.00:exp:tw:gw.hud:1:0.8",
             "delay:0.00:exp:tw:gw.logx:6.2:9.62:linear",
             "exp:say:a zero off the line|the first zero at ¾ + 14.13i:  its arrow grows like X<sup>¼</sup>, out of the band by X ≈ 205"
           ],
@@ -6040,7 +6048,7 @@
         {
           "id": "grh3_02",
           "text": "To sort the primes, the tour used E8's clock. E8's two hundred forty roots sit in eight rings of thirty; one symmetry, c, turns them by one hour, so the clock has thirty hours. Eight of them, the ones sharing no factor with thirty, are gold.",
-          "camera": "orbit:on=centre;at=36300,0,0>36300.0,0.0,0;fit=44,50>270.7,152.3^30,53>95.7,170.2;el=89.5;az=-90;spin=0;raise=0.035^0.045;span=3;hold=10.87",
+          "camera": "orbit:on=centre;at=36300,0,0>36300.0,0.0,0;fit=44,50>270.7,152.3^30,53>95.7,170.2;el=89.5;az=-90;spin=0;raise=0.035^0.045;span=3;hold=8.99",
           "actions": [
             "exp:snap",
             "exp:show:E8 rings",
@@ -6065,7 +6073,7 @@
             "delay:10.95:exp:e8hl:36",
             "delay:11.64:exp:e8hl:66",
             "delay:13.39:exp:e8hl:49:spokein",
-            "delay:17.45:exp:calle8:49:0,0,0.12,ff6b5a:49 = 7·7:  hour 19",
+            "delay:17.45:exp:calle8:49:0,0,0.12,ff6b5a:49 = 7·7",
             "delay:4.03:exp:say:a number's hour on E8's clock|primes past 5:  only on the 8 gold arms   ·   6, 36, 66:  off them",
             "delay:13.39:exp:say:a composite on a gold arm|only as a product of gold-arm primes:  49 = 7·7, hour 7·7 = 49 → 19"
           ],
@@ -6293,6 +6301,7 @@
           "camera": "orbit:on=centre;at=59570.0,-56.0,0;fit=123.6,69.5^43.7,77.7;el=89.5;az=-90;spin=0;raise=0.035^0.045",
           "actions": [
             "exp:snap",
+            "exp:tw:gs.hoptag:0:0.4",
             "delay:9.22:exp:tw:gs.pascal:1:1",
             "delay:11.82:exp:tw:gs.pascal:2:1.6",
             "exp:say:the freshman's dream, true on the clock|(a + b)<sup>7</sup> = a<sup>7</sup> + 7a<sup>6</sup>b + … + b<sup>7</sup> = a<sup>7</sup> + b<sup>7</sup>"
@@ -6334,8 +6343,9 @@
             "delay:0.20:exp:tw:gs.q:169:0",
             "delay:0.20:exp:tw:gs.rings:0:0",
             "delay:0.20:exp:tw:gs.points:1:0",
+            "delay:0.20:exp:tw:gs.fill:0:0",
             "delay:2.10:exp:tw:gs.rings:13:2.37",
-            "delay:4.47:exp:tw:gs.fill:1:0",
+            "delay:4.47:exp:tw:gs.fill:1:1",
             "exp:say:q = 169 = 13<sup>2</sup>|191 · 13 = 2 483 ≤ 2 691  →  N ≤ 208;  the true count: 192"
           ],
           "pause": 0.8,
@@ -6469,7 +6479,7 @@
             "exp:show:E8 rings",
             "delay:8.04:exp:show:E8 tower A",
             "exp:say:a theta function:  a lattice's points counted by size|E8:  240 points at the first size, 2 160 at the next, …",
-            "delay:14.69:exp:say:a theta function:  a lattice's points counted by size|E8:  1 + 240z + 2 160z<sup>2</sup> + 6 720z<sup>3</sup> + …  (z<sup>n</sup>: the points of size 2n)"
+            "delay:14.69:exp:say:a theta function:  a lattice's points counted by size|E8:  1 + 240z + 2 160z<sup><size=125%>2</size></sup> + 6 720z<sup><size=125%>3</size></sup> + …  (z<sup><size=125%>n</size></sup>: the points of size 2n)"
           ],
           "pause": 2.6,
           "caption": "Theta lifts are built from theta functions, which count the points of a lattice by size. E8's lattice, for example, has {240|two hundred forty} points at the first size, its roots; {2,160|two thousand one hundred sixty} at the next; {6,720|six thousand seven hundred twenty} at the third."
@@ -6494,7 +6504,7 @@
           "camera": "orbit:on=centre;at=59637.0,-10.5,0;fit=67.7,38.1^34.9,62.0;el=60;az=-90;spin=0;raise=0.035^0.045",
           "actions": [
             "exp:snap",
-            "exp:tw:gs.u:0:0.6",
+            "exp:tw:gs.u:0:0",
             "exp:tw:gs.chain:1:0.8",
             "delay:5.05:exp:tw:gs.links:1:4",
             "exp:say:our sketch of the chain|each link:  a group with automorphic forms on it;  the first:  π on U(X<sub>0</sub>)"
@@ -6760,7 +6770,7 @@
     },
     {
       "id": "grh7",
-      "title": "Masullo's road, 2: zeros seen through a strip",
+      "title": "Masullo's road, 2: zeros through a strip",
       "subtitle": "a trace formula for every width",
       "setup": [
         "exp:stage",
@@ -6829,6 +6839,7 @@
             "exp:tw:gw.chain:0:0",
             "exp:tw:gw.k:10000:0",
             "exp:tw:gw.upto:18.42:0",
+            "exp:tw:gw.curveglow:0.45:0",
             "delay:3.30:exp:tw:gw.chart:1:1",
             "delay:3.30:exp:tw:gw.ytitle:1:1",
             "delay:3.30:exp:tw:gw.legend:1:1",
@@ -6874,7 +6885,7 @@
           "actions": [
             "exp:tw:gt.ghost:0:1",
             "exp:tw:gt.a:0.45:1.5",
-            "delay:3.81:exp:tw:gt.balance:1:1.2",
+            "delay:5.01:exp:tw:gt.balance:1:0.4",
             "delay:4.06:exp:tw:gt.a:0.05:1.88",
             "delay:4.06:exp:tw:gt.verdict:1:1.5",
             "exp:say:the same for every a|the loops (+ fixed terms)  =  zeros in the strip,  for every a > 0"
@@ -6892,9 +6903,9 @@
             "delay:0.04:exp:tw:gt.a:0.45:1",
             "delay:0.04:exp:tw:gt.ghost:1:1",
             "delay:4.90:exp:tw:gt.a:0.1:2.5",
-            "delay:8.26:exp:tw:gt.balance:1:0.6",
-            "delay:10.16:exp:tw:gt.hold:0:0.2",
-            "delay:10.16:exp:tw:gt.verdict:1:1",
+            "delay:9.96:exp:tw:gt.balance:1:0.4",
+            "delay:10.36:exp:tw:gt.hold:0:0.2",
+            "delay:10.36:exp:tw:gt.verdict:1:1",
             "exp:say:a ghost would tip the balance|counted for a > ¼, dropped for a < ¼"
           ],
           "pause": 0.8
@@ -7041,7 +7052,8 @@
           "camera": "orbit:on=centre;at=58080.0,-1.0,0;fit=179.5,101.0^63.5,112.8;el=89.5;az=-90;spin=0;raise=0.035^0.045",
           "actions": [
             "exp:snap",
-            "exp:tw:gc.lattice:1:1",
+            "exp:tw:gc.lattice:0:0",
+            "delay:3.30:exp:tw:gc.lattice:1:1",
             "exp:tw:gc.line:0:0",
             "exp:tw:gc.wind:0:0",
             "delay:3.30:exp:tw:gc.line:1:0.6",
@@ -7083,7 +7095,7 @@
           "camera": "orbit:on=centre;at=60250.0,920.0,0>60250.0,800.0,0;fit=135.3,76.1>135.3,76.1^63.6,113.0>63.6,113.0;el=89.5;az=-90;spin=0;raise=0.035^0.045;span=1.2;hold=13.21",
           "actions": [
             "exp:snap",
-            "exp:tw:gv.card1:0:0.6",
+            "exp:tw:gv.card1:0:0",
             "exp:tw:gv.card2:1:0.5",
             "delay:1.01:exp:tw:gv.card2:2:0.5",
             "delay:2.43:exp:tw:gv.card2:3:0.5",

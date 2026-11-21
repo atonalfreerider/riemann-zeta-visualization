@@ -52,6 +52,7 @@ using UnityEngine;
 ///   gs.dict    0 … 5: P4: the header (from .5) and rows 1 … 4 (row r from r + .5), each fading in over half a unit
 ///   gs.clock   0 … 1: P5, the 7-hour clock;  gs.hop 1 … 7 (default 1): the hand on 3^k mod 7, hopping k = 1 … 7 (the hops
 ///              drawn as chords), "3^k = … → hour h" under the clock, "c⁷ = c for every hour" at 7
+///   gs.hoptag  (1): the hop's readout and "c⁷ = c" (0 hides them, keeping the clock)
 ///   gs.pascal  0 … 2: under the clock, Pascal's row 7 (0 … 1), its middle numbers turning to 0 (1 … 1.6) and
 ///              "(a + b)⁷ = a⁷ + b⁷" (1.5 … 2)
 /// Verb: exp:grh:stacksflare:PART[:RADIUS[:SECONDS]], a white flare at a callout part. Callouts: exp:callgrh:stacks/PART
@@ -81,7 +82,7 @@ public partial class SacksSpiral
     const float GsBoxH = 2.2f, GsBlockW = 3f, GsBarLeft = -7f, GsLinkTopGap = 8.5f, GsTopGapW = 1.8f;
     const float GsTopW = 4f * GsBlockW + GsTopGapW;
     const int GsDrawnLinks = 4;
-    const float GsWonDx = -14f, GsWonR = .75f, GsWonHs = .55f;
+    const float GsWonDx = -13f, GsWonR = .75f, GsWonHs = .55f;
     const int GsMaxLinks = 12;
     // P3's foot: U(1) and U(2), two circles either side of x = GsChainX
     const float GsUY = -40f, GsUDx = 4.2f, GsUR = 2.8f;
@@ -444,7 +445,7 @@ public partial class SacksSpiral
         float demo = Tw("gs.demo", 0f), m = Tw("gs.m", 1f), droots = Tw("gs.droots", 0f), neckTag = Tw("gs.necktag", 0f);
         float chain = Tw("gs.chain", 0f), links = Tw("gs.links", 0f), won = Tw("gs.won", 0f);
         float claim = Tw("gs.claim", 0f), dict = Tw("gs.dict", 0f), u = Tw("gs.u", 0f), uturn = Tw("gs.uturn", 0f);
-        float clock = Tw("gs.clock", 0f), hop = Tw("gs.hop", 1f), pascal = Tw("gs.pascal", 0f);
+        float clock = Tw("gs.clock", 0f), hop = Tw("gs.hop", 1f), pascal = Tw("gs.pascal", 0f), hopTag = Tw("gs.hoptag", 1f);
         Tw("gs.twist", 0f); // kept for old scripts
 
         Vector3 o = GrhStackOrigin;
@@ -471,7 +472,7 @@ public partial class SacksSpiral
         if (s.DemoG != null) GsDemo(s, o, demo, m, droots);
         if (s.ChainG != null) GsChain(s, o, chain, links);
         if (s.UG != null) GsU(s, o, u, uturn);
-        if (s.ClockG != null && s.PascalG != null) GsClock(s, o, clock, hop, pascal);
+        if (s.ClockG != null && s.PascalG != null) GsClock(s, o, clock, hop, pascal, hopTag);
         if (s.WonG != null) GsWon(s, o, won, links);
         if (s.ClaimG != null) GsShow(s.Claim, Mathf.Clamp01(claim));
         if (s.DictG != null) GsDict(s, dict);
@@ -1000,13 +1001,13 @@ public partial class SacksSpiral
             s.UMesh.End();
         }
 
-        GsShow(s.U1Tag, a1 * (1f - a2));
-        GsShow(s.U2Tag, a2);
+        GsShow(s.U1Tag, a1 * Mathf.Clamp01(1f - a2 * 2f));
+        GsShow(s.U2Tag, Mathf.Clamp01(a2 * 2f - 1f));
     }
 
     // ---- P5: the 7-hour clock and Pascal's row 7 ---------------------------------------------------------------------------
 
-    void GsClock(GsScene s, Vector3 o, float clock, float hop, float pascal)
+    void GsClock(GsScene s, Vector3 o, float clock, float hop, float pascal, float hopTag)
     {
         float a = Mathf.Clamp01(clock), hp = Mathf.Clamp(hop, 1f, 7f);
         long sig = GsMix(GsMix(GsMix(GsSeed, GsKey(a)), GsKey(hp, 1000f)), GsKey(s.W));
@@ -1053,8 +1054,9 @@ public partial class SacksSpiral
         for (int h = 0; h < 7; h++) GsShow(s.Hours[h], a);
         // the hop's readout and c⁷ = c give way to Pascal's row, which takes their place under the clock
         float row = Mathf.Clamp01(p * 2f);
-        GsShow(s.HopTag, a * Mathf.Clamp01((hop - .6f) * 3f) * (1f - row));
-        GsShow(s.Fermat, a * Mathf.Clamp01((hp - 6.6f) / .4f) * (1f - row));
+        float keep = Mathf.Clamp01(hopTag) * (1f - row);
+        GsShow(s.HopTag, a * Mathf.Clamp01((hop - .6f) * 3f) * keep);
+        GsShow(s.Fermat, a * Mathf.Clamp01((hp - 6.6f) / .4f) * keep);
         // Pascal's row, then its middle numbers turning to 0, then the identity
         float rowA = Mathf.Clamp01(p * 2f), turn = Mathf.Clamp01((p - 1f) / .6f);
         for (int i = 0; i < 8; i++)

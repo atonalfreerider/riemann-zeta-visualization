@@ -37,6 +37,8 @@ using UnityEngine;
 ///   gw.ghostcurve  0 … 1: the prediction with the ghost (red), clipped to the frame
 ///   gw.upto        log X up to which the three curves are drawn (default 18.6)
 ///   gw.dot         0 … 1: a gold dot on the primes' curve at gw.logx (one point of the gold curve, before it is drawn)
+///   gw.cyan        0 … 1: the zeros' arrows (and their tip) drawn cyan instead of gold, the colour of the zeros' curve
+///   gw.curveglow   (1): the glow of the chart's gold and cyan curves (low keeps their colours apart where they agree)
 ///   gw.golddim     (1): the gold curve's alpha factor: under the cyan one set it low (.35), so where the two agree the cyan line
 ///                  shows on a gold underlay instead of both blooming into one white band
 ///   gw.ytitle      0 … 1: "the wobble ÷ √X" over the chart's top-left corner
@@ -249,6 +251,7 @@ public partial class SacksSpiral
         public readonly float[] TagAlpha = new float[4];
         public GwLabel DiscTag, BandTag, Caption, TickUp, TickZero, TickDown, YTitle, Legend;
         public int LegendK = -2;
+        public float CurveGlow = 1f;
         public GwLabel[] XTicks;
         public GwLabel Rho, Half, Re0, Re1, TurnTag, FlipTag, OnLine, OffLine;
         public GwLabel SchoenTitle, SchoenTag;
@@ -635,6 +638,15 @@ public partial class SacksSpiral
         if (s.BandMesh.Show(band) && s.BandMesh.Changed(ws)) GwBandP1(s, w);
         s.BandTag.Set(band);
         ulong us = GwMix(ws, GwQ(upto, 1e-4));
+        // the curves' glow: low, so gold and cyan keep their colours where they lie on each other
+        float curveGlow = Mathf.Clamp(Tw("gw.curveglow", 1f), 0f, 1f);
+        if (Mathf.Abs(curveGlow - s.CurveGlow) > .01f)
+        {
+            s.CurveGlow = curveGlow;
+            Factory.SetIntensity(s.ExactMesh.M.Renderer, Factory.GlowIntensity * curveGlow);
+            Factory.SetIntensity(s.PredMesh.M.Renderer, Factory.GlowIntensity * curveGlow);
+        }
+
         if (s.ExactMesh.Show(exact * Mathf.Clamp01(Tw("gw.golddim", 1f))) && s.ExactMesh.Changed(us)) GwExactMesh(s, upto, w);
         // one gold point of the primes' curve, at the dial
         if (s.DotMesh.Show(Tw("gw.dot", 0f)) && s.DotMesh.Changed(GwMix(ws, GwQ(logx, 1e-5))))
@@ -776,7 +788,8 @@ public partial class SacksSpiral
         LiveMesh m = s.Arrows.M;
         m.Begin();
         // a deeper red than GrhRed for the ghost arrow: the arrows' bright glow would bloom GrhRed to pink
-        Color first = Color.Lerp(GrhGold, new Color(1f, .2f, .14f), ghost);
+        Color arrowCol = Color.Lerp(GrhGold, GrhCyan, Mathf.Clamp01(Tw("gw.cyan", 0f)));
+        Color first = Color.Lerp(arrowCol, new Color(1f, .2f, .14f), ghost);
         for (int j = 1; j <= s.Count; j++)
         {
             Vector3 a = s.Verts[j - 1], b = s.Verts[j], d = b - a;
@@ -784,7 +797,7 @@ public partial class SacksSpiral
             // shorter than positions here resolve (1/256 of a unit): still summed, just not drawn
             if (len < .003f) continue;
             float wj = w * s.Width[j - 1];
-            Color col = j == 1 ? first : GrhGold;
+            Color col = j == 1 ? first : arrowCol;
             m.Seg(a, b, col, wj);
             if (j <= GwHeadCount && len > .02f) GwHead(m, b, d / len, Mathf.Min(len * .38f, wj * 3.2f + .15f), col, wj * .85f);
         }
