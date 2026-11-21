@@ -1701,7 +1701,7 @@ W_CHAIN, W_CHAINCHART, W_CHART = (-20, 20, -20, 16), (-20, 53, -27, 21), (9.5, 8
 W_ARROWS = (-33, 6, -24, 8)                                        # the first three arrows, close
 W_MIRROR, W_SCHOEN, W_HOURS = (-8, 42.5, 44, 91), (97.5, 147, -19, 19.5), (167, 229, -19, 19.5)
 C_CLOCK, C_LATTICE, C_LINE = (-26.5, 26.5, -28, 26.5), (51, 109, -31.5, 29.5), (51, 109, -57, 57)
-C_CIRCLE = (62, 98, -17, 17)                                         # the √p circle close, where the zeros land
+C_CIRCLE = (57, 103, -23, 23)                                        # the √p circle closer, where the zeros land (closer still, the lattice ran under the board)
 C_COUNTS, C_POWERS, C_ZETA, C_MAX = (133, 187, -22, 23), (224, 279, -19.5, 17.5), (53, 132, -46, 37), (306, 354, -23, 24)
 S_NECK, S_STACKS, S_BARS = (-21, 21, -19, 23), ((-21, 21, -14, 24.3), (-21, 21, -18, 24.3)), (-25.5, 25.5, -37.5, 25.5)
 S_DEMO, S_CHAIN, S_DICT = (48, 92, -19, 14), (112, 154, -25, 24.5), (188, 242, -18, 18)
@@ -1834,7 +1834,7 @@ GRH2 = dict(
                       at("ten", tw("gw.trail", 0, 1)), at("ten", tw("gw.logx", .69, 0)), at("ten", tw("gw.upto", .69, 0)),
                       at("ten", tw("gw.exact", 1, .6)), at("ten", tw("gw.pred", 1, .6)),
                       at("ten", tw("gw.logx", 18.42, "{ten~end}")), at("ten", tw("gw.upto", 18.42, "{ten~end}")),
-                      say("gold: the primes   ·   cyan: 10 000 zeros, drawn on top", "they agree to 0.00003 √X, all the way to X = 100 million")]),
+                      say("gold: the primes   ·   cyan: 10\u00a0000 zeros, drawn on top", "they agree to 0.00003 √X, all the way to X = 100 million")]),
         dict(text="On the line, every arrow keeps its length, so the chain never leaves a disc whose radius is all the lengths "
                   "together: zero point zero four six two. That disc is a square-root error bar on this weighted count of "
                   "primes. Move the first zero to three quarters, and the chain breaks out just after X passes two hundred.",
@@ -1944,7 +1944,7 @@ GRH4 = dict(
                   "minus root q.",
              # el 70, not lower: the pole's order tag must stay inside the necklace, clear of its far side
              camera=G(GS0, S_STACKS, el=70),
-             actions=[at("pole", tw("gs.pole", 1, 1.5)), at("infinity#2", call("grh", "stacks/inf", 1, -.1, "P<sub>∞</sub>:  the only pole", frac=.07, col=CYAN)),  # from the lower right: the order tag is above, "P∞" below
+             actions=[at("pole", tw("gs.pole", 1, 1.5)),
                       say("zeros = poles  (with multiplicity)", "the pole at ∞:  order ≤ q√q + 3q − √q = 343 + 147 − 7 = 483")]),
         dict(text="So the rings can't outnumber the pole: forty-seven stacks of seven make three hundred twenty-nine, against "
                   "at most four hundred eighty-three. Divide by the height of a stack and add the point at infinity: at most "
@@ -2068,15 +2068,20 @@ GRH6 = dict(
                   "prime contributes exactly zero.",
              # the window alone (the combs go; the loops come back with the wider shot of the next line)
              camera=G(GO0, O_WINDOW),
+             # the lengths on their words: the powers of 2 sit at log 2, 2 log 2, 3 log 2 on this axis; 13 is past T
              actions=["exp:snap", tw("go.comb", 0, .6), tw("go.ff", 0, .6), tw("go.comma", 0, .6), tw("go.window", 1, 1),
                       at("only#2", tw("go.T", 12, 0)),
+                      at("log", call("grh", "orbits/mark=2", -.3, 1, "log 2", frac=.06, col=CYAN)),
+                      at("two", call("grh", "orbits/mark=4", 0, 1, "2 log 2", frac=.06, col=CYAN)),
+                      at("powers", call("grh", "orbits/mark=8", .3, 1, "3 log 2", frac=.06, col=CYAN)),
+                      at("larger", "exp:uncall"), at("larger", call("grh", "orbits/mark=13", .4, 1, "13 > T:  zero", frac=.06, col=RED)),
                       say("Poisson summation on each loop", "trace on the loop of p  =  Σ<sub>k</sub> φ(p<sup><size=150%>k</size></sup>):  zero once p ≥ T")]),
         dict(text="Masullo's tool, orbital Schauder bases, new by his account, writes each prime's share of a trace in its own "
                   "loop's waves, and, he argues, all but finitely many shares vanish. Open the window to thirty, and what is "
                   "left are the primes the tour's sieve found up to thirty, and their powers.",
              # the window alone, at a size its list can be read
              camera=G(GO0, O_WINDOW),
-             actions=[at("thirty", tw("go.T", 30, 2.5)),
+             actions=["exp:uncall", at("thirty", tw("go.T", 30, 2.5)),
                       say("orbital Schauder bases", "a basis of waves on each loop:  only the prime powers below T are left")]),
         # the two sides each with its own picture: the finite list on the window, then the gap
         dict(text="So on the primes' side, each test signal sees an exact, finite list: nothing unknown there.",
@@ -2121,7 +2126,8 @@ GRH7 = dict(
              # it comes back as the camera reaches it, and only then tips: the tip happens on camera
              actions=[tw("gt.verdict", 0, .5), tw("gt.hold", 1, 0), tw("gt.balance", 0, .8), at("suppose", tw("gt.a", .45, 1)),
                       at("suppose", tw("gt.ghost", 1, 1)), at("narrow", tw("gt.a", .1, 2.5)), at("balance", tw("gt.balance", 1, .6)),
-                      at("balance+0.9", tw("gt.hold", 0, .2)), at("balance+0.9", tw("gt.verdict", 1, 1)),
+                      # let go only once the pan is fully in frame (the pan settles about 1.6 s after "balance")
+                      at("balance+1.9", tw("gt.hold", 0, .2)), at("balance+1.9", tw("gt.verdict", 1, 1)),
                       say("a ghost would tip the balance", "counted for a > ¼, dropped for a < ¼")]),
         # on the tour's map: a strip of half-width ⅜ is the whole gap, ⅛ to ⅞; narrowed to nothing, it sweeps the gap
         dict(text="On the tour's map, a strip of half-width three eighths spans the whole gap and its mirror image, from one "
@@ -2185,11 +2191,11 @@ GRH8 = dict(
                   "Hypothesis over finite fields, Weil's and Deligne's: a model for one, an analogy for the other. Their reach "
                   "differs: Masullo claims every number field at once; Alpöge's note, the Generalized hypothesis, and with "
                   "more time, he expects, the Extended one.",
-             camera=G(GV0, V_CARD[2]),
-             # each row on its own words; their reach on its own board
+             # each row on its own words; for their reach, the first card's own row of it
+             camera=G(GV0, V_CARD[2], V_CARD[0], span=1.2, hold="{reach}"),
              actions=["exp:snap", tw("gv.card1", 0, .6), tw("gv.card2", 1, .5), at("explicit", tw("gv.card2", 2, .5)),
                       at("theta", tw("gv.card2", 3, .5)), at("hecke", tw("gv.card2", 4, .5)), at("riemann", tw("gv.card2", 5, .5)),
-                      at("reach", tw("gv.card2", 1, .6)),
+                      at("reach", tw("gv.card2", 0, .6)), at("reach", tw("gv.card0", 5, 1)),
                       at("reach", say("their reach differs", "Masullo:  every number field at once   ·   Alpöge's note:  GRH, and ERH with more time")),
                       say("where they meet", "")]),
         dict(text="Where they stand: one is code a computer can check; as far as we know, nobody outside has yet confirmed it "

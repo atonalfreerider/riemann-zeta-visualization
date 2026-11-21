@@ -5732,7 +5732,7 @@
             "delay:5.18:exp:tw:gw.pred:1:0.6",
             "delay:5.18:exp:tw:gw.logx:18.42:9.69",
             "delay:5.18:exp:tw:gw.upto:18.42:9.69",
-            "exp:say:gold: the primes   ·   cyan: 10 000 zeros, drawn on top|they agree to 0.00003 √X, all the way to X = 100 million"
+            "exp:say:gold: the primes   ·   cyan: 10 000 zeros, drawn on top|they agree to 0.00003 √X, all the way to X = 100 million"
           ],
           "pause": 0.8,
           "caption": "Chain them, and the height of the tip traces the wobble divided by root X. With {10,000|ten thousand} zeros it matches the sum over the primes, all the way to {100 million|a hundred million}, so closely the two curves can't be told apart."
@@ -5905,7 +5905,7 @@
         {
           "id": "grh3_06",
           "text": "Wind the critical line onto the circle of radius root p, one turn for every two pi over log p of height: the curve's zeta zeros all land on the point and its mirror image. On the line, repeating forever.",
-          "camera": "orbit:on=centre;at=58080.0,0.0,0>58080.0,0.0,0;fit=335.4,188.7>100.0,56.3^118.6,210.9>36.9,65.6;el=89.5;az=-90;spin=0;raise=0.035^0.045;span=4;hold=1.39",
+          "camera": "orbit:on=centre;at=58080.0,0.0,0>58080.0,0.0,0;fit=335.4,188.7>135.3,76.1^118.6,210.9>47.9,85.1;el=89.5;az=-90;spin=0;raise=0.035^0.045;span=4;hold=1.39",
           "actions": [
             "exp:snap",
             "exp:tw:gc.pstep:-1:0",
@@ -6015,7 +6015,6 @@
           "camera": "orbit:on=centre;at=59500.0,5.2,0^59500.0,3.2,0;fit=112.7,63.4^44.0,78.2;el=70;az=-90;spin=0;raise=0.035^0.045",
           "actions": [
             "delay:9.99:exp:tw:gs.pole:1:1.5",
-            "delay:10.69:exp:callgrh:stacks/inf:1,-0.1,0.07,59e8d9:P<sub>∞</sub>:  the only pole",
             "exp:say:zeros = poles  (with multiplicity)|the pole at ∞:  order ≤ q√q + 3q − √q = 343 + 147 − 7 = 483"
           ],
           "pause": 0.8
@@ -6321,6 +6320,11 @@
             "exp:tw:go.comma:0:0.6",
             "exp:tw:go.window:1:1",
             "delay:12.11:exp:tw:go.T:12:0",
+            "delay:7.81:exp:callgrh:orbits/mark=2:-0.3,1,0.06,59e8d9:log 2",
+            "delay:8.85:exp:callgrh:orbits/mark=4:0,1,0.06,59e8d9:2 log 2",
+            "delay:12.53:exp:callgrh:orbits/mark=8:0.3,1,0.06,59e8d9:3 log 2",
+            "delay:15.13:exp:uncall",
+            "delay:15.13:exp:callgrh:orbits/mark=13:0.4,1,0.06,ff6b5a:13 > T:  zero",
             "exp:say:Poisson summation on each loop|trace on the loop of p  =  Σ<sub>k</sub> φ(p<sup><size=150%>k</size></sup>):  zero once p ≥ T"
           ],
           "pause": 0.8
@@ -6330,6 +6334,7 @@
           "text": "Masullo's tool, orbital Schauder bases, new by his account, writes each prime's share of a trace in its own loop's waves, and, he argues, all but finitely many shares vanish. Open the window to thirty, and what is left are the primes the tour's sieve found up to thirty, and their powers.",
           "camera": "orbit:on=centre;at=57250.0,760.0,0^57250.0,759.0,0;fit=94.2,53.0^49.2,87.5;el=89.5;az=-90;spin=0;raise=0.035^0.045",
           "actions": [
+            "exp:uncall",
             "delay:12.40:exp:tw:go.T:30:2.5",
             "exp:say:orbital Schauder bases|a basis of waves on each loop:  only the prime powers below T are left"
           ],
@@ -6451,8 +6456,8 @@
             "delay:0.04:exp:tw:gt.ghost:1:1",
             "delay:4.90:exp:tw:gt.a:0.1:2.5",
             "delay:8.26:exp:tw:gt.balance:1:0.6",
-            "delay:9.16:exp:tw:gt.hold:0:0.2",
-            "delay:9.16:exp:tw:gt.verdict:1:1",
+            "delay:10.16:exp:tw:gt.hold:0:0.2",
+            "delay:10.16:exp:tw:gt.verdict:1:1",
             "exp:say:a ghost would tip the balance|counted for a > ¼, dropped for a < ¼"
           ],
           "pause": 0.8
@@ -6631,7 +6636,7 @@
         {
           "id": "grh8_04",
           "text": "Where they meet: Weil's explicit formula, theta functions, Hecke characters, and the Riemann Hypothesis over finite fields, Weil's and Deligne's: a model for one, an analogy for the other. Their reach differs: Masullo claims every number field at once; Alpöge's note, the Generalized hypothesis, and with more time, he expects, the Extended one.",
-          "camera": "orbit:on=centre;at=60250.0,920.0,0;fit=135.3,76.1^63.6,113.0;el=89.5;az=-90;spin=0;raise=0.035^0.045",
+          "camera": "orbit:on=centre;at=60250.0,920.0,0>60250.0,800.0,0;fit=135.3,76.1>135.3,76.1^63.6,113.0>63.6,113.0;el=89.5;az=-90;spin=0;raise=0.035^0.045;span=1.2;hold=13.21",
           "actions": [
             "exp:snap",
             "exp:tw:gv.card1:0:0.6",
@@ -6640,7 +6645,8 @@
             "delay:2.43:exp:tw:gv.card2:3:0.5",
             "delay:3.71:exp:tw:gv.card2:4:0.5",
             "delay:5.02:exp:tw:gv.card2:5:0.5",
-            "delay:13.21:exp:tw:gv.card2:1:0.6",
+            "delay:13.21:exp:tw:gv.card2:0:0.6",
+            "delay:13.21:exp:tw:gv.card0:5:1",
             "delay:13.21:exp:say:their reach differs|Masullo:  every number field at once   ·   Alpöge's note:  GRH, and ERH with more time",
             "exp:say:where they meet"
           ],
