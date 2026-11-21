@@ -31,6 +31,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("recording", help="recording folder containing timeline.json")
     parser.add_argument("-o", "--output", help="output mp4 (default: <dir>/tour.mp4)")
+    parser.add_argument("--keep-first-frame", action="store_true",
+                        help="keep frame 0 (by default it is cut: it is captured before the chapter's own scene is set up)")
     args = parser.parse_args()
 
     if not shutil.which("ffmpeg"):
@@ -56,11 +58,14 @@ def main():
         shutil.copy(video, output)
         return
 
-    cmd = ["ffmpeg", "-y", "-i", str(video)]
+    # frame 0 is captured before the chapter's own scene is set up (a flash of the previous scene, and the cover many
+    # players pick): cut it, and start every clip one frame earlier
+    trim = 0 if args.keep_first_frame else 1
+    cmd = ["ffmpeg", "-y"] + (["-ss", f"{trim / fps:.6f}"] if trim else []) + ["-i", str(video)]
     filters = []
     for i, clip in enumerate(clips):
         cmd += ["-i", str(audio_file(clip["id"]))]
-        delay_ms = int(round(clip["frame"] / fps * 1000))
+        delay_ms = int(round(max(0, clip["frame"] - trim) / fps * 1000))
         filters.append(f"[{i + 1}:a]adelay={delay_ms}|{delay_ms}[a{i}]")
     mix_inputs = "".join(f"[a{i}]" for i in range(len(clips)))
     filters.append(f"{mix_inputs}amix=inputs={len(clips)}:normalize=0:dropout_transition=0,apad[aout]")
@@ -69,7 +74,8 @@ def main():
         "-map", "0:v", "-map", "[aout]",
         # the narration is padded with silence and cut at the end of the video: the film runs to its last frame,
         # not to the end of the last spoken line
-        "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", str(output)
+        *(["-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p"] if trim else ["-c:v", "copy"]),
+        "-c:a", "aac", "-b:a", "192k", "-shortest", str(output)
     ]
     subprocess.run(cmd, check=True)
     print(f"wrote {output}")

@@ -2298,6 +2298,40 @@ public class ExperimentsRenderTest
         sacks.ClearExperiments();
         }
 
+        if (Wanted(',')) {
+        // SG. the gap: the critical strip as a map of what is known, what a zero in the gap would cost the primes, and the
+        // two claims' sweeps across it (exp:grh:gap at (59500, 800))
+        void Run2(params string[] actions) => director.RunActions(actions);
+        void Tw2(string key, float v) => director.RunActions($"exp:tw:{key}:{v.ToString(System.Globalization.CultureInfo.InvariantCulture)}:0");
+        float aspect = director.Recorder.Width / (float)director.Recorder.Height;
+        IEnumerator GShot2(string name, float ox, float oy, float x0, float x1, float y0, float y1, float el = 89.5f, float wait = .5f)
+        {
+            yield return new WaitForSeconds(wait);
+            const float fov = 50f;
+            Vector3 look = c + new Vector3(ox + (x0 + x1) * .5f, oy + (y0 + y1) * .5f, 0f);
+            float t = Mathf.Tan(fov * .5f * Mathf.Deg2Rad);
+            float d = Mathf.Max((x1 - x0) * .5f / (t * aspect), (y1 - y0) * .5f / t) * 1.1f;
+            float e = el * Mathf.Deg2Rad;
+            Vector3 hdir = new(0f, -1f, 0f);
+            Vector3 pos = look + (hdir * Mathf.Cos(e) + back * Mathf.Sin(e)) * d;
+            Vector3 up = back * Mathf.Cos(e) - hdir * Mathf.Sin(e);
+            yield return Shot(name, pos, look, up, fov);
+        }
+
+        Run2("exp:stage", "exp:backdrop:off", "exp:grh:gap");
+        Tw2("gg.panel", 1); Tw2("gg.zeros", 1); Tw2("gg.wall", 1); Tw2("gg.gap", 1);
+        yield return GShot2("SG1-the-gap-between-the-line-and-the-wall", 59500f, 800f, -27f, 27f, -9f, 37f);
+        Tw2("gg.gt", 14.1347f); Tw2("gg.ghost", 1); Tw2("gg.exp", 1);
+        yield return GShot2("SG2-what-a-zero-in-the-gap-would-cost-the-primes", 59500f, 800f, -27f, 27f, -27f, 37f);
+        Tw2("gg.ghost", 0); Tw2("gg.liftmid", 1); Tw2("gg.liftv", 1); Tw2("gg.lift", 2f / 3f);
+        yield return GShot2("SG3-the-lifts-alone-two-thirds", 59500f, 800f, -27f, 27f, -27f, 37f);
+        Tw2("gg.liftv", 0); Tw2("gg.lift", 1); Tw2("gg.av", 1); Tw2("gg.a", .12f);
+        yield return GShot2("SG4-masullos-strip-narrowing", 59500f, 800f, -27f, 27f, -27f, 37f);
+        Tw2("gg.a", 0f);
+        yield return GShot2("SG5-the-gap-closed-if-a-claim-holds", 59500f, 800f, -27f, 27f, -27f, 37f);
+        sacks.ClearExperiments();
+        }
+
         UnityEngine.Rendering.AsyncGPUReadback.WaitAllRequests();
         yield return new WaitForSeconds(1f);
         director.Recorder.EndOffscreen();

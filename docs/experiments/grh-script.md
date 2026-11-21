@@ -22,6 +22,13 @@ with the disclosure that these videos were made with Claude, the AI one of them 
 and that Claude also helped read both texts; the small print on every episode repeats the status and the disclosure. Each
 proof's claims are kept apart from established mathematics, and each author's claims are attributed to him.
 
+The thread through every episode is the tour's own unknown space. Its chapter 9 ("A Wall at Seven Eighths") leaves the
+band from ½ to ⅞ open, "where the hypothesis still lives"; a zero there at real part β would let π(x) − li(x) grow like
+x^β. Each episode ties its piece back to how evenly the primes are spread and returns to that map (the world
+exp:grh:gap): the gap open over the integers, already closed over finite fields, and swept shut, if either claim holds,
+by the note's lifts or by Masullo's narrowing strip. The episodes also call back to the rest of the project: the tour's
+staircase, sieve and Sacks spiral, discovery four's zeros off a line, and the race on E8's hours.
+
 Every number was computed for these videos (Tools/grh_data.py; the checks are in the commit messages). Every line was
 checked by separate Claude sessions acting as verifier, skeptic and framing reviewer (claims, numbers, faithfulness to both
 texts, fairness), and screened by Jev, an AI model from TypeSafe. No outside mathematician has reviewed the script.
@@ -49,43 +56,48 @@ texts, fairness), and screened by Jev, an AI model from TypeSafe. No outside mat
 
 ## grh2 · The same music
 
-1. Both claimed proofs work with the explicit formula, which ties the primes to the zeros. Here it is in the form
-   Alpöge's note uses: weigh every prime power n up to X by the natural log of p, times one less than X over n, and add
-   them up.
+1. Both claimed proofs work with the explicit formula, which turns the count of primes into a sum over the zeros. Here
+   it is in the form Alpöge's note uses, a smoothed, reweighted form of the tour's staircase of primes: weigh every
+   prime power n up to X by the natural log of p, times one less than X over n, and add them up.
 2. The total is X log X, minus X times the sum of one and Euler's gamma, plus log two pi, plus a wobble, and a sliver
-   that soon dies away.
+   that soon dies away. The wobble is how far this weighted count strays from its average.
 3. Divided by root X, the wobble is built from the zeros: every zero above the axis adds an arrow, two over its size
    squared long if the zero is on the line, turning by its height times log X.
 4. Chain them, and the height of the tip traces the wobble divided by root X. With ten thousand zeros it matches the sum
    over the primes, all the way to a hundred million, so closely the two curves can't be told apart.
 5. On the line, every arrow keeps its length, so the chain never leaves a disc whose radius is all the lengths together:
-   zero point zero four six two. Move the first zero to three quarters, and the chain breaks out just after X passes two
-   hundred.
-6. Both proofs claim that never happens, by different roads: Alpöge's works on the primes' side, with a chain of root X
-   lifts; Masullo's keeps the primes' side and claims a zeros' side that sees only the line.
+   zero point zero four six two. That disc is a square-root error bar on this weighted count of primes. Move the first
+   zero to three quarters, and the chain breaks out just after X passes two hundred.
+6. That zero would sit in the gap the tour left open, between one half and the wall claimed at seven eighths. Around a
+   hundred million, it alone would swing the count of primes by up to seven thousand seven hundred either way: more than
+   the whole square-root bar.
+7. Both claimed proofs say the gap is empty, by different roads: Alpöge's works on the primes' side, with a chain of
+   root X lifts; Masullo's keeps the primes' side and claims a zeros' side that sees only the line.
 
 ## grh3 · Alpöge's road, 1: a finite field
 
-1. Alpöge's road starts where the hypothesis is already a theorem. Take the curve y squared equals x cubed plus one, and
-   count its points mod a prime p, plus one point at infinity.
+1. Alpöge's road starts in a world where the gap is already closed: a finite field. Take the curve y squared equals x
+   cubed plus one, and count its points mod a prime p, plus one point at infinity. Like a count of primes, it has an
+   average, p plus one, and a wobble.
 2. Put each prime on E8's clock of thirty hours. For this curve only the hour mod three matters: on the hours eleven,
    seventeen, twenty-three and twenty-nine, two past a multiple of three, the curve has exactly p plus one points.
 3. On the hours one, seven, thirteen and nineteen it wobbles: p plus one, minus a. And a comes from the hexagonal
-   lattice: the curve picks out a lattice point at distance root p from the centre, and a is twice its shadow on the
-   horizontal axis.
+   lattice: the curve picks out a lattice point at distance root p from the centre, the radius where p sits on the Sacks
+   spiral, and a is twice its shadow on the horizontal axis.
 4. For seven, the point sits above minus two: a is minus four, and the curve has twelve points.
-5. Its shadow on the axis can never fall outside the circle. So the wobble is at most two root p: the Riemann Hypothesis
-   for this curve. Helmut Hasse proved it for every elliptic curve, in the nineteen thirties.
+5. Its shadow on the axis can never fall outside the circle. So the wobble is at most two root p: a square-root error
+   bar, the Riemann Hypothesis for this curve. Helmut Hasse proved it for every elliptic curve in the nineteen thirties.
 6. Wind the critical line onto the circle of radius root p, one turn for every two pi over log p of height: the curve's
    zeta zeros all land on the point and its mirror image. On the line, repeating forever.
-7. Over the whole numbers there is no p to wind by: the line never closes, and the zeros never fall into a repeating
-   pattern. Alpöge's road has to cross that gap. Masullo's, we'll see, needs it: he says his method cannot work where
-   the line closes.
+7. Over the whole numbers there is no p to wind by: the line never closes, and the zeros fall into no repeating pattern.
+8. And over the whole numbers, the gap is still open. Alpöge's road has to cross it. Masullo's, we'll see, needs the
+   line never to close: he says his method cannot work where it does.
 
 ## grh4 · Alpöge's road, 2: stacks of root q rings
 
-1. How do you prove such a bound by counting? In 1969 Sergei Stepanov found a way with polynomials, and Enrico Bombieri
-   turned it into a short proof for every curve: build a function that vanishes at every point we count but one.
+1. How do you prove a square-root error bar by counting? In 1969 Sergei Stepanov found a way with polynomials, and
+   Enrico Bombieri turned it into a short proof for every curve: build a function that vanishes at every point we count
+   but one.
 2. Not just once. In a field of q elements, with q a square like forty-nine, Bombieri's function is a root q-th power,
    so wherever it vanishes it vanishes at least root q times over: a stack of root q rings on every point.
 3. On the whole curve, infinity included, a function has exactly as many zeros as poles, each counted as often as it
@@ -99,6 +111,8 @@ texts, fairness), and screened by Jev, an AI model from TypeSafe. No outside mat
 6. The height comes free with the field: root q is a power of p, so a sum of root q-th powers is itself a root q-th
    power. Over the whole numbers nothing like it is known: a repeated root is where the graph lies flat, its derivative
    zero, and there's no good way to differentiate a whole number.
+7. So over a finite field, counting closes the gap: the stacks hand over the square root for free. Over the whole
+   numbers, nothing known hands the primes their square root, and that is the gap Alpöge's note claims to close.
 
 ## grh5 · Alpöge and Claude: a chain of root X lifts
 
@@ -115,9 +129,10 @@ texts, fairness), and screened by Jev, an AI model from TypeSafe. No outside mat
 6. On Sacks's spiral the numbers up to X take exactly root X turns, since each turn ends on a square: a picture of the
    count, not of the lifts.
 7. Around the chain, the note's rough timeline, which it says Claude compiled, lists much more: the norms of the lifts,
-   a seesaw of periods, an Iwasawa tower. By the note's own count the lifts alone would stop at two thirds, short of one
-   half. He warns that his summary of the parts where Claude is the expert may make no sense, and that the Lean should
-   make everything clear. If all the rest holds, it gets its square root.
+   a seesaw of periods, an Iwasawa tower. He warns that his summary of the parts where Claude is the expert may make no
+   sense, and that the Lean should make everything clear.
+8. By the note's own count, the lifts alone would stop at two thirds, which we read as a wall at two thirds, inside the
+   gap. If all the rest holds, the wall reaches the line, and the primes get their square root.
 
 ## grh6 · Masullo's road, 1: primes as loops
 
@@ -125,17 +140,22 @@ texts, fairness), and screened by Jev, an AI model from TypeSafe. No outside mat
    as loops. Under one flow that stretches every number, each prime p is a closed orbit of length log p: a picture, he
    says, that organizes his calculation but isn't logically needed.
 2. On a loop, functions are built from waves that fit a whole number of times around. For the loop of p, their
-   frequencies are spaced two pi over log p: a comb. The same comb holds the poles of p's factor in the Euler product.
+   frequencies are spaced two pi over log p: a comb. The same comb holds the poles of p's factor in the Euler product:
+   zeta written as one factor per prime, the tour's sieve as a formula.
 3. Every prime has its comb, and two combs meet only at zero, because no whole-number relation ties the logs of two
-   primes, like log two and log three. Two and three come close near height one hundred nine, where two to the
-   nineteenth almost equals three to the twelfth: the Pythagorean comma. Close, never equal.
+   primes: that is unique factorization, so no power of two is ever a power of three. Two and three come close near
+   height one hundred nine, where two to the nineteenth almost equals three to the twelfth: the Pythagorean comma.
+   Close, never equal.
 4. Masullo names this independence of the logarithms as a reason his method says yes for number fields. In a function
    field all the combs share one period, so they meet again and again, and vertical strips close up into annuli.
 5. Now take a test signal that only sees sizes from one to T. Poisson summation turns the comb of p into the lengths log
    p, two log p, and so on, so the signal registers only the powers of p below T, and every larger prime contributes
    exactly zero.
 6. Masullo's tool, orbital Schauder bases, new by his account, writes each prime's share of a trace in its own loop's
-   waves, and, he argues, all but finitely many shares vanish.
+   waves, and, he argues, all but finitely many shares vanish. Open the window to thirty, and what is left are the
+   primes the tour's sieve found up to thirty, and their powers.
+7. So on the primes' side, each test signal sees an exact, finite list: nothing unknown there.
+8. All the uncertainty sits with the zeros, in the gap, and that is where Masullo's strip comes in.
 
 ## grh7 · Masullo's road, 2: zeros seen through a strip
 
@@ -147,11 +167,17 @@ texts, fairness), and screened by Jev, an AI model from TypeSafe. No outside mat
 4. Now suppose a zero sat at three quarters. In a wide strip it is counted; in a narrow one it drops out, and the two
    sides could no longer balance. Everything rests on that claim: if the formula holds for every width, no zero can sit
    off the line.
-5. And the one half? He says it is forced by the measure: twisting by the square root of the size turns the
-   multiplicative measure into the additive one, along the diagonal.
-6. Weil's positivity criterion isn't used, his introduction says. Weil showed the hypothesis is equivalent to a sign on
-   test functions of a special, positive kind, and Masullo's trace formula excludes them. His closing chapters still
-   name the criterion for the final step, with the reference left blank.
+5. On the tour's map, a strip of half-width three eighths spans the whole gap and its mirror image, from one eighth to
+   seven eighths. Narrow it, and if the formula holds at every width, the gap is swept clean, all the way to the line,
+   and the primes get their square root.
+6. This project has watched zeros leave a line. In discovery four, the zeta functions of single families share Riemann's
+   symmetry but have no Euler product, and by height fifty one of their zeros strays to one point zero zero seven.
+   Symmetry alone is not enough; as far as anyone has checked, the functions that keep their zeros on the line are built
+   from the primes, and Masullo's road runs through them, one prime at a time.
+7. And the one half? He says it is forced by the measure: twisting by the square root of the size turns the
+   multiplicative measure into the additive one. Weil's positivity criterion, a sign equivalent to the hypothesis, isn't
+   used, his introduction says; a subsection of his last chapter, one he marks for correction, still names it for the
+   final step, with the reference left blank.
 
 ## grh8 · Where they part, and where they meet
 
@@ -169,5 +195,12 @@ texts, fairness), and screened by Jev, an AI model from TypeSafe. No outside mat
    that its main theorem states the hypothesis, and no written proof has been released yet. The other is pages a person
    can read, not yet checked outside either; the deduction is only sketched, and the theorem that draws the conclusion
    is still blank.
-6. If either holds, the primes get guaranteed square-root error bars, on every hour of E8's clock. Until then they stay
-   predictions, as the Riemann Hypothesis itself has been for a hundred and sixty-seven years.
+6. If either holds, the gap the tour left open is empty, from seven eighths all the way down to one half. With only the
+   claimed wall at seven eighths, the primes could stray like x to the seven eighths; on the line, the bar is about root
+   x.
+7. Then the primes get guaranteed square-root error bars on every hour of E8's clock, where this project raced them,
+   here to a hundred million. Until then they stay predictions, as the Riemann Hypothesis itself has been for a hundred
+   and sixty-seven years.
+8. The tour ended with one half still open, to humans and machines alike. Six weeks after the claimed wall at seven
+   eighths, a mathematician, and a mathematician working with an AI, each claim to have closed it. The picture is yours:
+   explore it.

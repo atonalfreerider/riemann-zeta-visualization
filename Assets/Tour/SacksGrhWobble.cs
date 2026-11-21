@@ -22,7 +22,8 @@ using UnityEngine;
 ///   gw.k           0 … 10 000: zeros in the chain (the arrows below ⌊K⌋ whole, the next one scaled by the fraction) and in
 ///                  the chart's prediction (default 0)
 ///   gw.chain       0 … 1: the chain's arrows (default 1)
-///   gw.labels      0 … 1: "γ₁ = 14.13", "γ₂ = 21.02", "γ₃ = 25.01" beside the first three arrows' heads (each placed
+///   gw.mag         (1): the chain drawn this many times larger about its foot (the first three arrows, close up)
+///   gw.labels      0 … 1: "zero ½ + 14.13i", "zero ½ + 21.02i", "zero ½ + 25.01i" beside the first three arrows' heads (each placed
 ///                  clear of the chain, with a thin leader when it has to sit out)
 ///   gw.disc        0 … 1: the disc of radius Band round the base, and its label
 ///   gw.trail       0 … 1: the tip's path over the last 1.5 of log X (the first 400 zeros), fading behind it
@@ -387,7 +388,7 @@ public partial class SacksSpiral
     {
         Vector3 O = s.O;
         GrhChart c = s.C1;
-        for (int j = 0; j < 3; j++) s.Tags[j] = GwTag(s.Chain, $"γ<sub>{j + 1}</sub> = {GwF(j < zs.Length ? zs[j] : 0, "0.00")}", O, 14f, GrhGold);
+        for (int j = 0; j < 3; j++) s.Tags[j] = GwTag(s.Chain, $"zero  ½ + {GwF(j < zs.Length ? zs[j] : 0, "0.00")}i", O, 16f, GrhGold);
         s.Tags[3] = GwTag(s.Chain, "zero at ¾", O, 16f, GrhRed);
         // the disc's radius, under its lower right (its right end clear of the chart's left edge at x = 18)
         s.DiscTag = GwTag(s.Disc, $"radius 2 + γ<sub>E</sub> − log 4π = {GwF(GrhData.Band, "0.0000")}", O, 20f, Color.white, TextAlignmentOptions.Right);
@@ -540,6 +541,7 @@ public partial class SacksSpiral
     {
         // every parameter, every frame: a key first read by its own tween would jump instead of easing
         float K = Tw("gw.k", 0f), chain = Tw("gw.chain", 1f), labels = Tw("gw.labels", 0f), disc = Tw("gw.disc", 0f);
+        float mag = Mathf.Max(.1f, Tw("gw.mag", 1f));
         float trail = Tw("gw.trail", 0f), ghost = Mathf.Clamp01(Tw("gw.ghost", 0f)), shadow = Tw("gw.shadow", 0f), hud = Tw("gw.hud", 0f);
         float logx = Tw("gw.logx", GwLn2), chart = Tw("gw.chart", 0f), band = Tw("gw.band", 0f), exact = Tw("gw.exact", 0f);
         float upto = Tw("gw.upto", GwLogMax), pred = Tw("gw.pred", 0f), ghostCurve = Tw("gw.ghostcurve", 0f);
@@ -555,11 +557,11 @@ public partial class SacksSpiral
 
         // P1: the chain, its trail, its tags and its shadow on the chart
         float kc = Mathf.Clamp(K, 0f, s.NZ);
-        ulong cs = GwMix(GwMix(GwMix(ws, GwQ(kc, 1e-3)), GwQ(logx, 1e-5)), GwQ(ghost, 1e-4));
+        ulong cs = GwMix(GwMix(GwMix(GwMix(ws, GwQ(kc, 1e-3)), GwQ(logx, 1e-5)), GwQ(ghost, 1e-4)), GwQ(mag, 1e-3));
         if (cs != s.ChainSig)
         {
             s.ChainSig = cs;
-            GwChain(s, kc, logx, ghost);
+            GwChain(s, kc, logx, ghost, mag);
         }
 
         bool trailOn = s.Trail.Show(trail);
@@ -685,10 +687,11 @@ public partial class SacksSpiral
     // ---- P1: the zeros' chain ------------------------------------------------------------------------------------------------
 
     /// <summary>The chain's vertices for K zeros at log X, arrow 1 morphed toward the ghost by <paramref name="ghost"/>.</summary>
-    void GwChain(GwScene s, float K, float logx, float ghost)
+    void GwChain(GwScene s, float K, float logx, float ghost, float mag = 1f)
     {
         int whole = Mathf.Min((int)K, s.NZ);
-        double frac = K - whole, lx = logx, kk = s.Scale, ax = 0, ay = 0;
+        // gw.mag enlarges the chain about its foot (the first arrows, close up); keep it at 1 while the disc or the shadow shows
+        double frac = K - whole, lx = logx, kk = s.Scale * mag, ax = 0, ay = 0;
         int count = whole + (frac > 1e-6 && whole < s.NZ ? 1 : 0);
         Vector3 b = s.O;
         s.Verts[0] = b;
