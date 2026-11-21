@@ -239,14 +239,16 @@ def _mark_numbers(seg):
         neg = words[i].lower() == "minus" and i + 1 < len(words) and not parts[i][2] \
             and not (i > 0 and len(words[i - 1]) == 1 and words[i - 1].isalpha() and not parts[i - 1][2])
         j = i + 1 if neg else i
-        if j < len(words) and words[j].lower() == "point" and j + 1 < len(words) and words[j + 1].lower() in UNITS:
+        # "point" then digits, with nothing between them: "every point. One ring" is a full stop, not a decimal
+        if j < len(words) and words[j].lower() == "point" and not parts[j][2] and j + 1 < len(words) and words[j + 1].lower() in UNITS:
             k, digits = j + 1, ""
             while k < len(words) and words[k].lower() in UNITS and not parts[k - 1][2]:
                 digits += str(UNITS[words[k].lower()])
                 k += 1
-            found.append((i, k, ("−" if neg else "") + "0." + digits, "dec", 0))
-            i = k
-            continue
+            if digits:
+                found.append((i, k, ("−" if neg else "") + "0." + digits, "dec", 0))
+                i = k
+                continue
         # "zero" alone is the noun ("the first zero"); as a number it only starts a decimal ("zero point three")
         zero_noun = words[j].lower() == "zero" and not (j + 1 < len(words) and words[j + 1].lower() == "point" and not parts[j][2])
         r = None if zero_noun else _parse_guarded(words, parts, j)

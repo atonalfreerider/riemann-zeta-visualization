@@ -528,12 +528,13 @@ public partial class TourDirector
                 sacks.ExpDivisorCubes(c + new Vector3(SacksSpiral.E8DropOffset + 600f + F(3, 0f), 0f, F(4, 0f)), I(2, 6), F(5, 2.2f), F(6, 3f), F(7, .5f), F(8, 75f));
                 break;
             case "e8solve": sacks.ExpE8SolveBoard(I(2, 35)); break;
-            // exp:e8hl:N1,N2[:spoke] — light numbers on the wheel's spiral · exp:e8unhl
+            // exp:e8hl:N1,N2[:spoke|:spokein] — light numbers on the wheel's spiral (spoke: with the arm of their hour, named at
+            // its end; spokein: the name inside the rim, beside the arm, clear of the rim's own hour numbers) · exp:e8unhl
             case "e8hl":
             {
                 List<long> ns = new();
                 foreach (string one in A(2).Split(',')) if (long.TryParse(one.Trim(), out long v)) ns.Add(v);
-                sacks.ExpE8Light(ns.ToArray(), Has("spoke"));
+                sacks.ExpE8Light(ns.ToArray(), Has("spoke") || Has("spokein"), Has("spokein"));
                 break;
             }
             case "e8unhl": sacks.ExpE8Unlight(); break;
