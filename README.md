@@ -65,13 +65,22 @@ early. When these videos were made, neither had been checked by anyone outside i
 videos (side menu ▸ **Experiments**, ids `grh1` … `grh8`) set the two roads side by side and keep each proof's claims apart
 from established mathematics:
 
-* **the formula both work with**: the note's weighted prime sum on the Sacks spiral, and a chain of one turning arrow per
-  zero that predicts it from the primes to 10⁸ and breaks out of its band ±0.0462√X if one zero leaves the line;
-* **Alpöge's road, with Claude**: y² = x³ + 1 over F<sub>p</sub> on E8's clock, Frobenius on the hexagonal lattice and the
-  critical line wound onto the circle of radius √p; Bombieri–Stepanov's stacks of √q rings against a single pole; the
-  note's chain of √X theta lifts, as the note states it;
-* **Masullo's road**: the primes as loops of length log p, their combs of frequencies 2πk/log p that meet only at 0, a
-  test window on sizes up to T that only the primes below T can reach, and zeros seen through a strip that narrows onto the line;
+* **the formula both work with**, built term by term: the Sacks spiral wound out to X; a needle log p tall on every prime
+  power (E8's clock shows why: each number a column of log p pieces); the note's weight X/n − 1; the needles flying into one
+  column, the sum, beside the smooth part from zeta's pole; what is left, ÷ √X, as one gold point and then the gold curve,
+  from the primes alone; zeta's own chain of arrows closing at its first zero; the explicit formula's chain of one arrow per
+  zero; the tour's staircase fed one wave at a time; and the cyan curve, from zeros alone, closing in on the gold one,
+  with the disc of radius 0.0462 that every zero on the line would keep it in;
+* **Alpöge's road, with Claude**: E8's clock built from its roots, primes and composites on its arms; y² = x³ + 1 over
+  F<sub>p</sub>, Frobenius on the hexagonal lattice and the critical line wound onto the circle of radius √p;
+  Bombieri–Stepanov's stacks of √q rings built step by step (roots never outnumber the degree; a finite field as a 7-hour
+  clock where c⁷ = c; Pascal's row 7 vanishing on it, so a sum of 7th powers is a 7th power; one ring per point, then 7)
+  against a single pole; the note's chain of √X theta lifts, pictured link by link as our sketch of its words (E8's shells
+  as a theta function, U(1) and U(2) as groups of rotations, each lift adding one block and, as the note claims, mimicking
+  one order of multiplicity);
+* **Masullo's road**: the primes as loops of length log p (E8's log p pieces, bent round), their combs of frequencies
+  2πk/log p that meet only at 0, a test window on sizes up to T that only the primes below T can reach, and, a trace
+  formula being the explicit formula's balance of gold and cyan, zeros seen through a strip that narrows onto the line;
 * **where they part and meet**: a maximal curve's double zero over F<sub>121</sub>, the card of what the two share, and E8's
   eight hours under the generalized hypothesis;
 * **the thread**: every episode comes back to the tour's open gap between ½ and the claimed wall at ⅞, where a zero would let

@@ -83,7 +83,7 @@ public partial class SacksSpiral
     /// Light numbers on the wheel's spiral (the rest muted with exp:mute:E8 spiral): a bright dot at each, its hour's spoke
     /// drawn bright from the centre out, and its name (group "E8 lit"; exp:e8unhl clears it).
     /// </summary>
-    public void ExpE8Light(long[] ns, bool spoke)
+    public void ExpE8Light(long[] ns, bool spoke, bool tagInside = false)
     {
         Transform g = (ExpRoot().Find("E8 lit") ?? ExpGroup("E8 lit").transform);
         foreach (long n in ns)
@@ -102,8 +102,16 @@ public partial class SacksSpiral
                     new[] { E8Hour(h, 0f) + Vector3.back * .5f, E8Hour(h, e8SpiralTo * 1.05f) + Vector3.back * .5f });
                 OnTop(l, 19);
                 StartCoroutine(SettleRoutine(l, armCol, 1f));
-                TextBox tag = ExpLabelWide(g, $"hour {h}", E8Hour(h, e8SpiralTo * 1.05f + Mathf.Max(3f, e8WheelLabel * .09f)) + Vector3.back * .6f,
-                    Mathf.Max(14f, e8WheelLabel * .3f), armCol);
+                // the name past the arm's end, or (tagInside) inside the rim, beside the arm, where the walk's hour numbers can't be
+                Vector3 tagAt = E8Hour(h, e8SpiralTo * 1.05f + Mathf.Max(3f, e8WheelLabel * .09f));
+                if (tagInside)
+                {
+                    // clockwise of the arm (toward hour h + 1): an arm lit on the hour before (6 beside 7) is on the other side
+                    Vector3 d = (E8Hour(h, 1f) - E8Hour(h, 0f)).normalized, side = new(d.y, -d.x, 0f);
+                    tagAt = E8Hour(h, e8SpiralTo * .72f) + side * Mathf.Max(2.2f, e8WheelLabel * .07f);
+                }
+
+                TextBox tag = ExpLabelWide(g, $"hour {h}", tagAt + Vector3.back * .6f, Mathf.Max(14f, e8WheelLabel * .3f), armCol);
                 Outline(tag.TextField);
                 Flare(E8Hour(h, e8SpiralTo * .6f) + Vector3.back * .6f, e8WheelDot * 6f, 1.2f, 2);
             }

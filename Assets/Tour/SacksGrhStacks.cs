@@ -15,33 +15,54 @@ using UnityEngine;
 ///                           r-th power, r = √q, so it vanishes r times over at every point); the point at infinity P∞ at
 ///                           the centre with its pole (a cyan column, schematic, not to scale); under them the count as
 ///                           two bars (the zeros n·√q against the pole's order rA + qB) and the bound it gives
-///   P2, round O + (70, 0)   a function near one of its zeros, x^m·(1 − x²/2): m = 1 crosses, 2 touches, 7 lies flat
-///   P3, round O + (140, 0)  the note's chain of theta lifts U(X₀) → U(X₁) → … → U(X_m) rising from the prime sum, and beside
-///                           its base the multiplicity the lifts win, one ring per lift (the note's claim, not established)
+///   P2, round O + (70, 0)   a polynomial and its roots, x^m·(1 − x²) = x^m − x^(m+2): m = 1 crosses three times, 2 touches
+///                           at 0, 7 lies flat there; a stack of rings on every root, one per repeat, so the rings add up to
+///                           the degree m + 2 (roots never outnumber the degree)
+///   P3, round O + (140, 0)  the note's chain of theta lifts U(X₀) → U(X₁) → … → U(X_m) rising from the prime sum: each link
+///                           a box of beads, one bead per dimension of the space X_j (a small arrow: the group turns them all
+///                           together), each lift a θ arrow up to a box with a new violet block of beads (π → π + μ_j[t]); beside
+///                           its base the multiplicity the lifts win, one ring per lift (the note's claim, not established).
+///                           Under it, round O + (140, −40), U(1) and U(2): one arrow turning; two turning and trading length
 ///   P4, round O + (215, 0)  the dictionary between the finite field and the whole numbers, row by row
+///   P5, round O + (70, −50) the field of 7 elements as a 7-hour clock: 3, 3², …, 3⁷ hop round it back to 3 (c⁷ = c), and under
+///                           it Pascal's row 7, whose middle numbers are all multiples of 7 and vanish on the clock:
+///                           (a + b)⁷ = a⁷ + b⁷
 /// Parameters (exp:tw; every one is read every frame):
 ///   gs.q       49 (default) or 169 (values below 100 mean 49): the field; the necklace and its numbers are rebuilt when it
 ///              changes
 ///   gs.points  0 … 1: the n finite points appear one by one, clockwise from the top (P∞ and its label fade in at the start)
-///   gs.rings   0 … √q: every point's stack grows ring by ring (the last ring fades in with the fraction); the label
-///              "√q = r rings" fades in as the first ring completes
+///   gs.rings   0 … √q: every point's stack grows ring by ring (the last ring fades in with the fraction); the label above the
+///              top point says "a zero at every point: one ring each" from the first ring, and "a 7th power: 7 rings, …"
+///              (r for 7) from 1.6 on
+///   gs.necktag 0 … 1: what the points are, under the necklace (it gives way as gs.bars comes in)
 ///   gs.pole    0 … 1: the pole at infinity: a column out of the page wound with 24 rings grows; its order fades in at the top
 ///   gs.bars    0 … 1: the two bars and their labels
 ///   gs.fill    0 … 1: the gold bar fills toward n·√q/pole of the cyan one; its label counts the stacks in, k × √q = k√q
 ///   gs.result  0 … 1: the inequality, the bound it gives against the true count, and Bombieri's general bound
-///   gs.demo    0 … 1: P2;  gs.m 1 … 7 (default 1): the zero's multiplicity (between whole m the two curves are blended)
-///   gs.chain   0 … 1: P3;  gs.links 0 … 12: the links drawn (the newest fades in; "U(X_m)" names the last from 6 on)
-///   gs.twist   degrees (default 0): the chain turned about its own vertical axis; at 0 the even links lie in the page
-///              and the odd ones meet a camera at azimuth −90 edge on (≈ 35 shows both in an oblique shot)
+///   gs.demo    0 … 1: P2;  gs.m 1 … 7 (default 1): the middle root's multiplicity (between whole m the curves are blended)
+///   gs.droots  0 … 1: P2's rings on its roots (one on −1, one on 1, m on 0)
+///   gs.chain   0 … 1: P3;  gs.links 0 … 12: the links built: link j (0 … 3 drawn in full) is built as gs.links runs from j to
+///              j + 1: its θ arrow up from link j − 1, the old beads rising into it, the new block, then its box and name;
+///              from 4 on, "⋮" and the last link U(X_m)
+///   gs.twist   kept for old scripts (unused)
 ///   gs.won     0 … 1: the stack of multiplicity won beside the chain's base, one ring per lift (per link after the first)
 ///   gs.claim   0 … 1: the note's claim above the chain
+///   gs.u       0 … 2: under the chain, U(1) (0 … 1: a circle and one arrow) and U(2) (1 … 2: a second arrow; the two trade
+///              length, |z₁|² + |z₂|² fixed);  gs.uturn: the turn (radians, any real)
 ///   gs.dict    0 … 5: P4: the header (from .5) and rows 1 … 4 (row r from r + .5), each fading in over half a unit
+///   gs.clock   0 … 1: P5, the 7-hour clock;  gs.hop 1 … 7 (default 1): the hand on 3^k mod 7, hopping k = 1 … 7 (the hops
+///              drawn as chords), "3^k = … → hour h" under the clock, "c⁷ = c for every hour" at 7
+///   gs.hoptag  (1): the hop's readout and "c⁷ = c" (0 hides them, keeping the clock)
+///   gs.pascal  0 … 2: under the clock, Pascal's row 7 (0 … 1), its middle numbers turning to 0 (1 … 1.6) and
+///              "(a + b)⁷ = a⁷ + b⁷" (1.5 … 2)
 /// Verb: exp:grh:stacksflare:PART[:RADIUS[:SECONDS]], a white flare at a callout part. Callouts: exp:callgrh:stacks/PART
 /// (GrhStacksPoint; an action cannot carry ':' inside its target, so write point/3 for point:3). Groups, one per piece that
 /// exp:mute, exp:focus and exp:pulse may take by name: "GRH Stacks necklace", "GRH Stacks inf", "GRH Stacks rings",
 /// "GRH Stacks pole", "GRH Stacks bar zeros", "GRH Stacks bar pole", "GRH Stacks result", "GRH Stacks demo",
-/// "GRH Stacks chain", "GRH Stacks won", "GRH Stacks claim", "GRH Stacks dict" (and the empty "GRH Stacks" that keeps the
-/// frame loop alive).
+/// "GRH Stacks chain", "GRH Stacks won", "GRH Stacks claim", "GRH Stacks dict", "GRH Stacks u", "GRH Stacks clock",
+/// "GRH Stacks pascal" (and the empty "GRH Stacks" that keeps the frame loop alive). Callout parts added with the
+/// construction panels: rootl, rootr, rootstack (P2's roots −1, 1 and the stack on 0), block=J (link J's new block),
+/// u1, u2, u (U(1), U(2)), clock, hour=H, hand (the hand's tip now), pascal, pascal=I.
 /// </summary>
 public partial class SacksSpiral
 {
@@ -50,14 +71,26 @@ public partial class SacksSpiral
     const float GsNeckY = 2f, GsNeckR = 18f, GsInfR = 1.3f, GsPoleH = 14f, GsPoleRingR = 1f;
     const int GsPoleRings = 24;
     const float GsBarX = -22f, GsBarLen = 44f, GsBarZerosY = -25f, GsBarPoleY = -30f, GsBarHalf = 1f;
-    // P2: x^m·(1 − x²/2) for |x| ≤ 1.2, 15 units per unit across, each m scaled to ±9 units
-    const float GsDemoX = 70f, GsDemoRange = 1.2f, GsDemoScale = 15f, GsDemoHalfY = 9f;
+    // P2: x^m·(1 − x²) for |x| ≤ 1.12, 15 units per unit across, each m scaled to ±9 units; its rings (out of the page)
+    const float GsDemoX = 70f, GsDemoRange = 1.12f, GsDemoScale = 15f, GsDemoHalfY = 9f, GsDemoHs = .9f, GsDemoRr = 1.3f;
     const int GsDemoSamples = 241;
-    // P3: the base B = O + (GsChainX, GsBaseY); link j centred GsLinkFirst + j·GsLinkPitch above it, 3.2 across and 1.9 up
-    // (pitch 2.9 < 2 × 1.9, so each link passes through the next; 2 × 2.9 > 2 × 1.9, so links j and j + 2 never touch)
-    const float GsChainX = 140f, GsBaseY = -16f, GsLinkRx = 3.2f, GsLinkRy = 1.9f, GsLinkPitch = 2.9f, GsLinkFirst = 1.6f;
-    const float GsWonDx = -7f, GsWonR = .75f, GsWonHs = .55f;
+    // P3: link j (j = 0 … 3) is a bar of j + 1 blocks, GsBlockW wide and GsBoxH tall, left-aligned at x = GsChainX +
+    // GsBarLeft and centred GsLinkFirst + j·GsLinkPitch above the base y; the last link, U(X_m), GsLinkTopGap above link 3,
+    // is π, μ₁, μ₂, a gap and μ_m (GsTopW wide). The base (the prime sum) sits under the π column. No sizes are given in
+    // the note, so the blocks are drawn alike: a picture of "π → π + μ_j[t]", not of dimensions
+    const float GsChainX = 140f, GsBaseY = -16f, GsLinkRy = 1.1f, GsLinkPitch = 4f, GsLinkFirst = 3f;
+    const float GsBoxH = 2.2f, GsBlockW = 3f, GsBarLeft = -7f, GsLinkTopGap = 8.5f, GsTopGapW = 1.8f;
+    const float GsTopW = 4f * GsBlockW + GsTopGapW;
+    const int GsDrawnLinks = 4;
+    const float GsWonDx = -13f, GsWonR = .75f, GsWonHs = .55f;
     const int GsMaxLinks = 12;
+    // P3's foot: U(1) and U(2), two circles either side of x = GsChainX
+    const float GsUY = -40f, GsUDx = 4.2f, GsUR = 2.8f;
+    // P5: the 7-hour clock (hour h at 90° − h·360°/7, clockwise from the top) and Pascal's row under it
+    const float GsClockX = 70f, GsClockY = -50f, GsClockR = 8f, GsPascalGap = 3.7f;
+    static readonly int[] GsHops = { 1, 3, 2, 6, 4, 5, 1, 3 };                       // 3^k mod 7, k = 0 … 7
+    static readonly string[] GsHopVal = { "1", "3", "9", "27", "81", "243", "729", "2 187" };
+    static readonly int[] GsPascal7 = { 1, 7, 21, 35, 35, 21, 7, 1 };
     // P4: two columns GsDictColW wide either side of x = GsDictX, the table no taller than GsDictMaxH
     const float GsDictX = 215f, GsDictColW = 25f, GsDictMaxH = 34f, GsDictPad = .9f;
     const long GsSeed = 1469598103934665603L;
@@ -67,7 +100,11 @@ public partial class SacksSpiral
     static readonly Vector3[] GsOctaDirs = { Vector3.right, Vector3.left, Vector3.up, Vector3.down, Vector3.forward, Vector3.back };
     static readonly int[] GsOctaFaces = { 0, 2, 4, 2, 1, 4, 1, 3, 4, 3, 0, 4, 2, 0, 5, 1, 2, 5, 3, 1, 5, 0, 3, 5 };
     // the pictures' middles, for the zoom that sets the line widths
-    static readonly Vector3[] GsFocus = { new(0f, -6f, 0f), new(GsDemoX, 0f, 0f), new(GsChainX - 6f, 2f, 0f), new(GsDictX, 0f, 0f) };
+    static readonly Vector3[] GsFocus =
+    {
+        new(0f, -6f, 0f), new(GsDemoX, 0f, 0f), new(GsChainX - 3f, -3f, 0f), new(GsDictX, 0f, 0f), new(GsClockX, GsClockY - 4f, 0f),
+        new(GsChainX, GsUY, 0f),
+    };
 
     /// <summary>A pooled label: its alpha and active state are written only when they change, so a mute or focus holds.</summary>
     class GsLabel
@@ -80,10 +117,18 @@ public partial class SacksSpiral
     class GsScene
     {
         public Transform Root, NecklaceG, InfG, RingsG, PoleG, BarZG, BarPG, ResultG, DemoG, ChainG, WonG, ClaimG, DictG;
-        public LiveMesh Dots, Inf, RingsFull, RingsTop, Pole, BarZ, BarP, DemoAxis, DemoCurve, Chain, Won, Rules;
-        public GsLabel InfTag, RingsTag, PoleTag, BarZTag, BarPTag, Result, Caption, BaseTag, LastLink, WonTag, Claim;
-        public readonly GsLabel[] MTags = new GsLabel[3], LinkTags = new GsLabel[4];
+        public Transform ClockG, PascalG, UG;
+        public LiveMesh Dots, Inf, RingsFull, RingsTop, Pole, BarZ, BarP, DemoAxis, DemoCurve, DemoRings, Chain, Won, Rules;
+        public LiveMesh Clock, UMesh;
+        public GsLabel InfTag, RingsTag, PoleTag, BarZTag, BarPTag, Result, Caption, BaseTag, LastLink, WonTag, Claim, NeckTag;
+        public GsLabel ClockTitle, HopTag, Fermat, PascalTag, PascalZeroTag, Identity, U1Tag, U2Tag;
+        public readonly GsLabel[] MTags = new GsLabel[3], LinkTags = new GsLabel[4], Hours = new GsLabel[7];
+        public readonly GsLabel[] PascalA = new GsLabel[8], PascalB = new GsLabel[8], BlockTags = new GsLabel[5], ThetaTags = new GsLabel[4];
+        public readonly GsLabel[] PiTags = new GsLabel[GsDrawnLinks];   // π again in links 1 … 3 and the last one
         public readonly GsLabel[,] Cells = new GsLabel[5, 2];
+        public int RingStage = -1, HopShown = -1;
+        public long SigDemoRings = long.MinValue, SigClock = long.MinValue, SigU = long.MinValue;
+        public float FadeDemoRings = -1f;
 
         // the field: q, √q = R, the N finite points, the pole's order at P∞ and the bound on the count it gives
         public int Q, R, N, A, B, PoleOrder, Bound, Zeros = -1;
@@ -123,6 +168,7 @@ public partial class SacksSpiral
         GsBuildDemo(s, o);
         GsBuildChain(s, o);
         GsBuildDict(s, o);
+        GsBuildClock(s, o);
         StartCoroutine(GsWorldLoop(s));
     }
 
@@ -140,7 +186,8 @@ public partial class SacksSpiral
         s.RingsG = ExpGroup("GRH Stacks rings").transform;
         s.RingsFull = new LiveMesh(s.RingsG, "stacks", Factory.SoftGlowIntensity, -9);
         s.RingsTop = new LiveMesh(s.RingsG, "stacks growing", Factory.SoftGlowIntensity, -9);
-        s.RingsTag = GsTag(s.RingsG, "", c, 14f, GrhGold); // its text and place go with the field (GsField)
+        s.RingsTag = GsTag(s.RingsG, "", c, 14f, GrhGold); // its text and place go with the field (GsField) and the rings
+        s.NeckTag = GsTag(s.NecklaceG, "", c + new Vector3(0f, -GsNeckR - 1.6f - 2f * GsHalf(14f), -.1f), 14f, GsNote);
 
         // the pole: a column out of the page from P∞; its order above the column's top (inside the necklace in every view)
         s.PoleG = ExpGroup("GRH Stacks pole").transform;
@@ -165,7 +212,7 @@ public partial class SacksSpiral
 
         // the result: two lines centred under the bars
         s.ResultG = ExpGroup("GRH Stacks result").transform;
-        s.Result = GsTag(s.ResultG, "", o + new Vector3(0f, GsBarPoleY - GsBarHalf - .5f - 2f * GsHalf(14f), -.1f), 14f, GsWhite);
+        s.Result = GsTag(s.ResultG, "", o + new Vector3(0f, GsBarPoleY - GsBarHalf - .5f - 2f * GsHalf(17f), -.1f), 17f, GsWhite);
     }
 
     void GsBuildDemo(GsScene s, Vector3 o)
@@ -174,9 +221,17 @@ public partial class SacksSpiral
         s.DemoG = ExpGroup("GRH Stacks demo").transform;
         s.DemoAxis = new LiveMesh(s.DemoG, "axis", Factory.NoGlow, -6);
         s.DemoCurve = new LiveMesh(s.DemoG, "curve", Factory.GlowIntensity, -5);
-        s.Caption = GsTag(s.DemoG, "a function near one of its zeros", d + new Vector3(0f, GsDemoHalfY + .9f + GsHalf(15f), -.1f), 15f, GsNote);
+        s.DemoRings = new LiveMesh(s.DemoG, "roots", Factory.SoftGlowIntensity, -5);
+        s.Caption = GsTag(s.DemoG, "a polynomial's roots, counted with repeats,\nnever outnumber its degree",
+            d + new Vector3(0f, GsDemoHalfY + .9f + 2f * GsHalf(15f), -.1f), 15f, GsNote);
         GsFit(s.Caption, 15f, 40f);
-        string[] tags = { "m = 1: it crosses", "m = 2: it touches", "m = 7: it lies flat — a root 7 times over" };
+        // one ring per root, a stack of m on 0: the rings add up to the degree m + 2
+        string[] tags =
+        {
+            "x − x<sup>3</sup>:  degree 3, it crosses 3 times:  3 rings",
+            "x<sup>2</sup> − x<sup>4</sup>:  degree 4, it touches at 0, a double root:  4 rings",
+            "x<sup>7</sup> − x<sup>9</sup>:  degree 9, flat at 0, a root 7 times over:  9 rings",
+        };
         float step = 2f * GsHalf(14f) + .3f, y = -(GsDemoHalfY + .9f + GsHalf(14f));
         for (int k = 0; k < 3; k++)
         {
@@ -192,7 +247,7 @@ public partial class SacksSpiral
             for (int i = 0; i < GsDemoSamples; i++)
             {
                 double x = -GsDemoRange + 2.0 * GsDemoRange * i / (GsDemoSamples - 1);
-                double v = Math.Pow(x, m) * (1.0 - x * x / 2.0);
+                double v = Math.Pow(x, m) * (1.0 - x * x);
                 ys[i] = (float)v;
                 most = Math.Max(most, Math.Abs(v));
             }
@@ -206,30 +261,104 @@ public partial class SacksSpiral
     void GsBuildChain(GsScene s, Vector3 o)
     {
         Vector3 b = o + new Vector3(GsChainX, GsBaseY, 0f), w = b + new Vector3(GsWonDx, 0f, 0f);
-        float lx = GsChainX + GsLinkRx + 1.2f;
         s.ChainG = ExpGroup("GRH Stacks chain").transform;
         s.Chain = new LiveMesh(s.ChainG, "links", Factory.GlowIntensity, -6);
-        for (int j = 0; j < 4; j++)
-            s.LinkTags[j] = GsTag(s.ChainG, $"U(X<sub>{j}</sub>)", new Vector3(o.x + lx, GsLinkCentre(b, j).y, b.z - .1f), 14f, GsWhite,
-                TextAlignmentOptions.Left);
-        s.LastLink = GsTag(s.ChainG, "U(X<sub>m</sub>)", new Vector3(o.x + lx, GsLinkCentre(b, 5f).y, b.z - .1f), 14f, GsWhite,
+        // each link's name right of its bar (the bars grow to the right, so the names step out with them)
+        for (int j = 0; j < GsDrawnLinks; j++)
+            s.LinkTags[j] = GsTag(s.ChainG, $"U(X<sub>{j}</sub>)", GsLinkLeft(o, j) + new Vector3((j + 1) * GsBlockW + 1f, 0f, -.1f), 14f,
+                GsWhite, TextAlignmentOptions.Left);
+        s.LastLink = GsTag(s.ChainG, "U(X<sub>m</sub>)", GsLinkLeft(o, GsDrawnLinks) + new Vector3(GsTopW + 1f, 0f, -.1f), 14f, GsWhite,
             TextAlignmentOptions.Left);
-        // under the base, clear of the first link's bottom (B.y − .3) and of the won stack beside it
-        s.BaseTag = GsTag(s.ChainG, "the prime sum up to X", b + new Vector3(0f, -1.6f - GsHalf(14f), -.1f), 14f, GrhGold);
-        GsFit(s.BaseTag, 14f, 22f);
+        // the blocks' names inside them: π in the first link, each new block's μ_j[t] in the link that adds it
+        for (int j = 0; j <= GsDrawnLinks; j++)
+        {
+            string text = j == 0 ? "π" : j < GsDrawnLinks ? $"µ<sub>{j}</sub>[t]" : "µ<sub>m</sub>[t]";
+            Vector3 at = j < GsDrawnLinks
+                ? GsLinkLeft(o, j) + new Vector3((j + .5f) * GsBlockW, 0f, -.1f)
+                : GsLinkLeft(o, GsDrawnLinks) + new Vector3(GsTopW - .5f * GsBlockW, 0f, -.1f);
+            s.BlockTags[j] = GsTag(s.ChainG, text, at, 12f, GsWhite);
+            GsFit(s.BlockTags[j], 12f, GsBlockW - .5f);
+        }
+
+        // π carried up: the gold block of every later link says π too (π ⊞ μ₁[t] ⊞ …)
+        for (int j = 1; j <= GsDrawnLinks; j++)
+            s.PiTags[j - 1] = GsTag(s.ChainG, "π", GsLinkLeft(o, j) + new Vector3(.5f * GsBlockW, 0f, -.1f), 12f, GsWhite);
+
+        // θ beside each lift's arrow (the arrows rise on the π column)
+        for (int j = 1; j <= GsDrawnLinks; j++)
+        {
+            Vector3 lo = GsLinkLeft(o, j - 1), hi = GsLinkLeft(o, j);
+            s.ThetaTags[j - 1] = GsTag(s.ChainG, "θ", new Vector3(lo.x - .7f, .5f * (lo.y + hi.y) + (j == GsDrawnLinks ? 1.4f : 0f), lo.z - .1f), 15f,
+                GsLinkCol, TextAlignmentOptions.Right);
+        }
+
+        // under the base, starting under the bars' left edge (the won stack's label sits to its left)
+        s.BaseTag = GsTag(s.ChainG, "for the prime sum up to X", GsLinkLeft(o, 0) + new Vector3(0f, -GsLinkFirst - 1.3f - GsHalf(14f), -.1f),
+            14f, GrhGold, TextAlignmentOptions.Left);
+        GsFit(s.BaseTag, 14f, 16f);
 
         s.WonG = ExpGroup("GRH Stacks won").transform;
         s.Won = new LiveMesh(s.WonG, "multiplicity", Factory.SoftGlowIntensity, -6);
-        s.WonTag = GsTag(s.WonG, "multiplicity won: m", w + new Vector3(-GsWonR - .7f, .7f, -.1f), 14f, GrhGold, TextAlignmentOptions.Right);
-        GsFit(s.WonTag, 14f, 18f);
+        s.WonTag = GsTag(s.WonG, "multiplicity won\n<size=80%>(claimed)</size>", w + new Vector3(0f, -1.3f - 2f * GsHalf(14f), -.1f), 14f, GrhGold);
+        GsFit(s.WonTag, 14f, 11f);
 
-        // the claim above the top of the twelfth link (2 units clear: in an oblique view the odd links reach up the screen),
-        // centred on the picture (the won label on the left, the names on the right)
+        // the claim above the last link, centred on the picture
         s.ClaimG = ExpGroup("GRH Stacks claim").transform;
-        float top = GsLinkCentre(b, GsMaxLinks - 1).y + GsLinkRy;
-        s.Claim = GsTag(s.ClaimG, "m ≈ √X lifts, each one more order of vanishing\n(" + Tint(GrhViolet, "the note's claim") + ")",
-            new Vector3(o.x + GsChainX - 7f, top + 2f + 2f * GsHalf(14f), b.z - .1f), 14f, GsWhite);
+        float top = GsLinkLeft(o, GsDrawnLinks).y + .5f * GsBoxH;
+        s.Claim = GsTag(s.ClaimG, "m ≈ √X lifts,\neach mimicking one order of multiplicity\n(" + Tint(GrhViolet, "the note's claim") + ")",
+            new Vector3(o.x + GsChainX, top + 1.4f + 3.2f * GsHalf(14f), b.z - .1f), 14f, GsWhite);
         GsFit(s.Claim, 14f, 40f);
+
+        // under the chain: U(1), one arrow turning; U(2), two turned together, trading length
+        s.UG = ExpGroup("GRH Stacks u").transform;
+        s.UMesh = new LiveMesh(s.UG, "arrows", Factory.GlowIntensity, -6);
+        Vector3 u = o + new Vector3(GsChainX, GsUY, 0f);
+        s.U1Tag = GsTag(s.UG, "U(1):  turning one arrow", u + new Vector3(-GsUDx, -GsUR - 1.2f - GsHalf(14f), -.1f), 14f, GsWhite);
+        GsFit(s.U1Tag, 14f, 18f);
+        s.U2Tag = GsTag(s.UG, "U(2):  two arrows turned together,\n|z<sub>1</sub>|<sup>2</sup> + |z<sub>2</sub>|<sup>2</sup> kept the same",
+            u + new Vector3(0f, -GsUR - 1.2f - 2f * GsHalf(14f), -.1f), 14f, GsWhite);
+        GsFit(s.U2Tag, 14f, 22f);
+    }
+
+    /// <summary>The 7-hour clock (P5) and Pascal's row 7 under it.</summary>
+    void GsBuildClock(GsScene s, Vector3 o)
+    {
+        Vector3 c = o + new Vector3(GsClockX, GsClockY, 0f);
+        s.ClockG = ExpGroup("GRH Stacks clock").transform;
+        s.Clock = new LiveMesh(s.ClockG, "clock", Factory.GlowIntensity, -6);
+        s.ClockTitle = GsTag(s.ClockG, "F<sub>7</sub>:  the field of 7 elements, a 7-hour clock", c + new Vector3(0f, GsClockR + 2.4f + GsHalf(15f), -.1f),
+            15f, GsNote);
+        GsFit(s.ClockTitle, 15f, 30f);
+        for (int h = 0; h < 7; h++)
+            s.Hours[h] = GsTag(s.ClockG, h.ToString(CultureInfo.InvariantCulture), c + GsHourDir(h) * (GsClockR + 1.5f) + Vector3.back * .1f, 18f, GsWhite);
+        s.HopTag = GsTag(s.ClockG, "", c + new Vector3(0f, -GsClockR - 2.3f - GsHalf(15f), -.1f), 15f, GrhGold);
+        s.Fermat = GsTag(s.ClockG, "c<sup>7</sup> = c  for every hour c", c + new Vector3(0f, -GsClockR - 2.3f - 3f * GsHalf(15f) - .5f, -.1f), 15f,
+            GsWhite);
+        GsFit(s.Fermat, 15f, 26f);
+
+        // Pascal's row 7, one label per number so the middle ones can turn to 0 in place
+        s.PascalG = ExpGroup("GRH Stacks pascal").transform;
+        float y = GsClockY - GsClockR - 9.6f;
+        for (int i = 0; i < 8; i++)
+        {
+            Vector3 at = o + new Vector3(GsClockX + (i - 3.5f) * GsPascalGap, y, -.1f);
+            s.PascalA[i] = GsTag(s.PascalG, GsPascal7[i].ToString(CultureInfo.InvariantCulture), at, 16f, GsWhite);
+            s.PascalB[i] = GsTag(s.PascalG, i == 0 || i == 7 ? "1" : "0", at, 16f, i == 0 || i == 7 ? GsWhite : GrhRed);
+        }
+
+        s.PascalTag = GsTag(s.PascalG, "Pascal's row 7:  every middle number is a multiple of 7", o + new Vector3(GsClockX, y + 1.2f + GsHalf(14f), -.1f),
+            14f, GsNote);
+        GsFit(s.PascalTag, 14f, 24f);
+        s.Identity = GsTag(s.PascalG, "on the clock they vanish:  (a + b)<sup>7</sup> = a<sup>7</sup> + b<sup>7</sup>",
+            o + new Vector3(GsClockX, y - 1.3f - GsHalf(15f), -.1f), 15f, GrhGold);
+        GsFit(s.Identity, 15f, 24f);
+    }
+
+    /// <summary>Hour h of the 7-hour clock: at 90° − h·360°/7 from +x, clockwise from the top.</summary>
+    static Vector3 GsHourDir(float h)
+    {
+        float a = (90f - h * 360f / 7f) * Mathf.Deg2Rad;
+        return new Vector3(Mathf.Cos(a), Mathf.Sin(a), 0f);
     }
 
     void GsBuildDict(GsScene s, Vector3 o)
@@ -313,16 +442,22 @@ public partial class SacksSpiral
         // every parameter, every frame (a key never read would jump on its first tween instead of easing)
         float qv = Tw("gs.q", 49f), points = Tw("gs.points", 0f), rings = Tw("gs.rings", 0f), pole = Tw("gs.pole", 0f);
         float bars = Tw("gs.bars", 0f), fill = Tw("gs.fill", 0f), result = Tw("gs.result", 0f);
-        float demo = Tw("gs.demo", 0f), m = Tw("gs.m", 1f);
-        float chain = Tw("gs.chain", 0f), links = Tw("gs.links", 0f), twist = Tw("gs.twist", 0f), won = Tw("gs.won", 0f);
-        float claim = Tw("gs.claim", 0f), dict = Tw("gs.dict", 0f);
+        float demo = Tw("gs.demo", 0f), m = Tw("gs.m", 1f), droots = Tw("gs.droots", 0f), neckTag = Tw("gs.necktag", 0f);
+        float chain = Tw("gs.chain", 0f), links = Tw("gs.links", 0f), won = Tw("gs.won", 0f);
+        float claim = Tw("gs.claim", 0f), dict = Tw("gs.dict", 0f), u = Tw("gs.u", 0f), uturn = Tw("gs.uturn", 0f);
+        float clock = Tw("gs.clock", 0f), hop = Tw("gs.hop", 1f), pascal = Tw("gs.pascal", 0f), hopTag = Tw("gs.hoptag", 1f);
+        Tw("gs.twist", 0f); // kept for old scripts
 
         Vector3 o = GrhStackOrigin;
         GsZoom(s, o);
         int q = qv < 100f ? 49 : 169;
         if (q != s.Q) GsField(s, q, o);
         // each piece only while its group stands (exp:clearchild may take one away)
-        if (s.NecklaceG != null) GsNecklace(s, points);
+        if (s.NecklaceG != null)
+        {
+            GsNecklace(s, points);
+            GsShow(s.NeckTag, Mathf.Clamp01(neckTag) * (1f - Mathf.Clamp01(bars)));
+        }
         if (s.InfG != null) GsInfinity(s, o, points);
         if (s.RingsG != null) GsRings(s, points, rings);
         if (s.PoleG != null) GsPole(s, o, pole);
@@ -334,8 +469,10 @@ public partial class SacksSpiral
         }
 
         if (s.ResultG != null) GsShow(s.Result, Mathf.Clamp01(result));
-        if (s.DemoG != null) GsDemo(s, o, demo, m);
-        if (s.ChainG != null) GsChain(s, o, chain, links, twist);
+        if (s.DemoG != null) GsDemo(s, o, demo, m, droots);
+        if (s.ChainG != null) GsChain(s, o, chain, links);
+        if (s.UG != null) GsU(s, o, u, uturn);
+        if (s.ClockG != null && s.PascalG != null) GsClock(s, o, clock, hop, pascal, hopTag);
         if (s.WonG != null) GsWon(s, o, won, links);
         if (s.ClaimG != null) GsShow(s.Claim, Mathf.Clamp01(claim));
         if (s.DictG != null) GsDict(s, dict);
@@ -409,7 +546,7 @@ public partial class SacksSpiral
         string rs = r.ToString(CultureInfo.InvariantCulture), pole = GrhNum(s.PoleOrder);
         if (s.RingsTag?.Box != null)
         {
-            s.RingsTag.Box.TextField.text = $"√q = {rs} rings:  a zero {rs} times over";
+            s.RingStage = -1; // GsRings writes the text for the stage the rings are at
             GsFit(s.RingsTag, 14f, 36f);
             // above the top point's stack: clear of its rings in a flat view and in an oblique one
             s.RingsTag.Box.transform.position = s.Pts[0] + Vector3.back * (r * s.Hs) + new Vector3(0f, s.Rr + .7f + 1.2f * GsHalf(14f), 0f);
@@ -417,8 +554,15 @@ public partial class SacksSpiral
 
         if (s.PoleTag?.Box != null)
         {
-            s.PoleTag.Box.TextField.text = $"pole at ∞:  order ≤ {pole}";
+            s.PoleTag.Box.TextField.text = $"pole at ∞:  order ≤ {pole}\n<size=75%>(drawn short)</size>";
             GsFit(s.PoleTag, 15f, 22f);
+        }
+
+        if (s.NeckTag?.Box != null)
+        {
+            s.NeckTag.Box.TextField.text = $"the {GrhNum(s.N)} points of y² = x³ + 1 over F<sub>{q}</sub>, drawn round a circle;\n" +
+                                          "P<sub>∞</sub> in the middle: the point at infinity";
+            GsFit(s.NeckTag, 14f, 38f);
         }
 
         if (s.BarPTag?.Box != null)
@@ -432,7 +576,7 @@ public partial class SacksSpiral
             // the font has no ⇒: the implication is written with →
             s.Result.Box.TextField.text = $"{s.N} × {rs} ≤ {pole}   →   N ≤ {GrhNum(s.Bound)}   (true count: {GrhNum(s.N + 1)})\n" +
                                           "for any genus g:  N ≤ q + 1 + (2g + 1)√q   (Bombieri, 1973);  this curve:  q + 3√q";
-            GsFit(s.Result, 14f, 44f);
+            GsFit(s.Result, 17f, 46f);
         }
 
         s.Zeros = -1;
@@ -516,6 +660,17 @@ public partial class SacksSpiral
         }
 
         // "√q = r rings" as the first ring completes on the top point
+        // one ring: the function vanishes at every point; from 1.6 on, the power that stacks them
+        int stage = h < 1.6f ? 0 : 1;
+        if (stage != s.RingStage && s.RingsTag?.Box != null)
+        {
+            s.RingStage = stage;
+            string rs = s.R.ToString(CultureInfo.InvariantCulture);
+            s.RingsTag.Box.TextField.text = stage == 0 ? "a zero at every point:  one ring each"
+                : $"a {rs}th power:  {rs} rings, a zero {rs} times over";
+            GsFit(s.RingsTag, 14f, 36f);
+        }
+
         GsShow(s.RingsTag, Mathf.Clamp01((h - .75f) * 2f) * Mathf.Clamp01(shown));
     }
 
@@ -579,16 +734,17 @@ public partial class SacksSpiral
 
     // ---- P2: a zero of multiplicity m ------------------------------------------------------------------------------------
 
-    void GsDemo(GsScene s, Vector3 o, float demo, float m)
+    void GsDemo(GsScene s, Vector3 o, float demo, float m, float droots)
     {
-        float a = Mathf.Clamp01(demo), mm = Mathf.Clamp(m, 1f, 8f);
+        float a = Mathf.Clamp01(demo), mm = Mathf.Clamp(m, 1f, 8f), ra = Mathf.Clamp01(droots);
         GsFade(s.DemoAxis, ref s.FadeAxis, a);
         GsFade(s.DemoCurve, ref s.FadeCurve, a);
+        GsFade(s.DemoRings, ref s.FadeDemoRings, a * ra);
+        Vector3 d = o + new Vector3(GsDemoX, 0f, 0f);
         long sig = GsMix(GsMix(GsSeed, GsKey(mm, 10000f)), GsKey(s.W));
         if (sig != s.SigDemo)
         {
             s.SigDemo = sig;
-            Vector3 d = o + new Vector3(GsDemoX, 0f, 0f);
             float half = GsDemoRange * GsDemoScale + 1.5f;
             s.DemoAxis.Begin();
             s.DemoAxis.Seg(d + new Vector3(-half, 0f, 0f), d + new Vector3(half, 0f, 0f), new Color(GrhAxis.r, GrhAxis.g, GrhAxis.b, .9f), s.W * .9f);
@@ -607,8 +763,23 @@ public partial class SacksSpiral
                 prev = p;
             }
 
-            GsDot(s.DemoCurve, d + Vector3.back * .1f, .6f, GrhGold);
+            // its roots: −1, 0, 1
+            for (int r = -1; r <= 1; r++) GsDot(s.DemoCurve, d + new Vector3(r * GsDemoScale, 0f, -.1f), .55f, GrhGold);
             s.DemoCurve.End();
+
+            // the rings, out of the page: one on −1 and on 1, m on 0 (the next one fading in with the fraction)
+            float w = Mathf.Min(s.W * .8f, GsDemoRr * .16f);
+            Vector3 u = Vector3.right * GsDemoRr, v = Vector3.up * GsDemoRr;
+            s.DemoRings.Begin();
+            for (int r = -1; r <= 1; r += 2) GsOval(s.DemoRings, d + new Vector3(r * GsDemoScale, 0f, 0f) + Vector3.back * GsDemoHs, u, v, GsCircle16, GrhGold, w);
+            for (int j = 1; j <= Mathf.CeilToInt(mm); j++)
+            {
+                float ja = Mathf.Clamp01(mm - (j - 1));
+                if (ja <= .002f) break;
+                GsOval(s.DemoRings, d + Vector3.back * (j * GsDemoHs), u, v, GsCircle16, new Color(GrhGold.r, GrhGold.g, GrhGold.b, ja), w);
+            }
+
+            s.DemoRings.End();
         }
 
         // each label as m reaches it; the latest bright, the earlier ones dimmed
@@ -621,53 +792,144 @@ public partial class SacksSpiral
 
     // ---- P3: the note's chain of theta lifts -----------------------------------------------------------------------------
 
-    static Vector3 GsLinkCentre(Vector3 b, float j) => b + new Vector3(0f, GsLinkFirst + j * GsLinkPitch, 0f);
+    /// <summary>The middle of link j's left edge (j = 0 … 3; GsDrawnLinks for the last link, U(X_m)).</summary>
+    static Vector3 GsLinkLeft(Vector3 o, int j)
+    {
+        float y = GsBaseY + GsLinkFirst + Mathf.Min(j, GsDrawnLinks - 1) * GsLinkPitch + (j >= GsDrawnLinks ? GsLinkTopGap : 0f);
+        return o + new Vector3(GsChainX + GsBarLeft, y, 0f);
+    }
 
-    void GsChain(GsScene s, Vector3 o, float chain, float links, float twist)
+    /// <summary>The prime sum the chain rises from: under the π column.</summary>
+    static Vector3 GsBasePoint(Vector3 o) => o + new Vector3(GsChainX + GsBarLeft + .5f * GsBlockW, GsBaseY, 0f);
+
+    /// <summary>
+    /// The chain as built so far. Link j is built while gs.links runs from j to j + 1 (f = links − j): its θ arrow grows up
+    /// from link j − 1 (f 0 … .3), the old blocks rise into it (.15 … .55), the new block μ_j[t] widens in (.5 … .8), and its
+    /// outline and name come last (.75 … 1). Link 0 just fades in. From 4 on, "⋮" and then the last link U(X_m).
+    /// </summary>
+    void GsChain(GsScene s, Vector3 o, float chain, float links)
     {
         float a = Mathf.Clamp01(chain), n = Mathf.Clamp(links, 0f, GsMaxLinks);
-        Vector3 b = o + new Vector3(GsChainX, GsBaseY, 0f);
         GsFade(s.Chain, ref s.FadeChain, a);
-        long sig = GsMix(GsMix(GsMix(GsSeed, GsKey(n, 10000f)), GsKey(twist, 100f)), GsKey(s.W));
+        long sig = GsMix(GsMix(GsSeed, GsKey(n, 10000f)), GsKey(s.W));
         if (sig != s.SigChain)
         {
             s.SigChain = sig;
             s.Chain.Begin();
-            float psi = twist * Mathf.Deg2Rad;
-            Vector3 v = Vector3.up * GsLinkRy;
-            int count = Mathf.CeilToInt(n);
-            for (int j = 0; j < count; j++)
+            // the base: the prime sum the chain is for (the note ties only the chain's length to it), a gold dot
+            GsDot(s.Chain, GsBasePoint(o) + Vector3.back * .05f, .5f, GrhGold);
+            for (int j = 0; j < GsDrawnLinks; j++)
             {
-                float la = Mathf.Clamp01(n - j);
-                if (la <= .002f) continue;
-                // the even links across the page, the odd ones turned a quarter turn about the vertical (through the page)
-                float phi = psi + (j % 2 == 1 ? Mathf.PI * .5f : 0f);
-                Vector3 u = new Vector3(Mathf.Cos(phi), 0f, -Mathf.Sin(phi)) * GsLinkRx;
-                GsOval(s.Chain, GsLinkCentre(b, j), u, v, GsCircle32, new Color(GsLinkCol.r, GsLinkCol.g, GsLinkCol.b, la), s.W * 1.3f);
+                float f = Mathf.Clamp01(n - j);
+                if (f <= .002f) break;
+                Vector3 left = GsLinkLeft(o, j);
+                if (j == 0)
+                {
+                    float e = Mathf.Clamp01(f / .6f);
+                    GsBlock(s.Chain, left, 0, GrhGold, e, 1f, s.W);
+                    GsOutline(s.Chain, left, GsBlockW, GsLinkCol, Mathf.Clamp01((f - .4f) / .6f), s.W);
+                    continue;
+                }
+
+                Vector3 below = GsLinkLeft(o, j - 1);
+                // the lift: θ's arrow up the π column
+                float ga = Mathf.Clamp01(f / .3f);
+                Vector3 a0 = below + new Vector3(.5f * GsBlockW, .5f * GsBoxH + .15f, 0f), a1 = left + new Vector3(.5f * GsBlockW, -.5f * GsBoxH - .15f, 0f);
+                GsArrow(s.Chain, a0, Vector3.Lerp(a0, a1, ga), GsLinkCol, Mathf.Clamp01(ga * 3f), s.W);
+                // the old blocks rise from the link below
+                float rise = Mathf.Clamp01((f - .15f) / .4f), re = rise * rise * (3f - 2f * rise);
+                Vector3 at = Vector3.Lerp(below, left, re);
+                for (int k = 0; k < j; k++) GsBlock(s.Chain, at, k, k == 0 ? GrhGold : GsBlockCol(k), Mathf.Clamp01(rise * 2f), 1f, s.W);
+                // the new block widens in on the right
+                float nb = Mathf.Clamp01((f - .5f) / .3f);
+                if (nb > .002f) GsBlock(s.Chain, left, j, GsBlockCol(j), nb, nb, s.W);
+                GsOutline(s.Chain, left, (j + 1) * GsBlockW, GsLinkCol, Mathf.Clamp01((f - .75f) / .25f), s.W);
             }
 
-            // the base: the prime sum, a gold dot inside the first link
-            GsDot(s.Chain, b + Vector3.back * .05f, .5f, GrhGold);
-            // ⋮ after the first four names (the font has no ⋮: three dots), sliding up as the chain grows
-            float dots = Mathf.Clamp01(n - 4f);
+            // ⋮, then the last link: π, μ₁, μ₂, a gap with three dots, μ_m
+            float dots = Mathf.Clamp01((n - GsDrawnLinks) * 2f), topA = Mathf.Clamp01(n - GsDrawnLinks - .5f);
+            Vector3 l3 = GsLinkLeft(o, GsDrawnLinks - 1), lt = GsLinkLeft(o, GsDrawnLinks);
             if (dots > .002f)
             {
-                float y = GsLinkCentre(b, 4f + Mathf.Max(0f, n - 6f) * .5f).y, x = o.x + GsChainX + GsLinkRx + 1.75f;
-                for (int i = -1; i <= 1; i++) GsDot(s.Chain, new Vector3(x, y + i * .62f, b.z - .1f), .15f, new Color(GsWhite.r, GsWhite.g, GsWhite.b, dots));
+                float x = l3.x + .5f * GsBlockW;
+                for (int i = -1; i <= 1; i++)
+                    GsDot(s.Chain, new Vector3(x, .5f * (l3.y + lt.y) + i * .9f, l3.z - .1f), .2f, new Color(GsWhite.r, GsWhite.g, GsWhite.b, dots));
+            }
+
+            if (topA > .002f)
+            {
+                for (int k = 0; k < 3; k++) GsBlock(s.Chain, lt, k, k == 0 ? GrhGold : GsBlockCol(k), topA, 1f, s.W);
+                Vector3 last = lt + new Vector3(3f * GsBlockW + GsTopGapW, 0f, 0f);
+                GsBlock(s.Chain, last, 0, GsBlockCol(5), topA, 1f, s.W);
+                for (int i = -1; i <= 1; i++)
+                    GsDot(s.Chain, lt + new Vector3(3f * GsBlockW + .5f * GsTopGapW + i * .5f, 0f, -.1f), .12f,
+                        new Color(GsWhite.r, GsWhite.g, GsWhite.b, topA));
+                GsOutline(s.Chain, lt, GsTopW, GsLinkCol, topA, s.W);
             }
 
             s.Chain.End();
-            // the last link's name rides on the newest link
-            if (s.LastLink?.Box != null)
-            {
-                Vector3 p = s.LastLink.Box.transform.position;
-                s.LastLink.Box.transform.position = new Vector3(p.x, GsLinkCentre(b, Mathf.Max(5f, n - 1f)).y, p.z);
-            }
         }
 
-        for (int j = 0; j < 4; j++) GsShow(s.LinkTags[j], a * Mathf.Clamp01(n - j));
-        GsShow(s.LastLink, a * Mathf.Clamp01((n - 5.75f) * 4f));
+        for (int j = 0; j < GsDrawnLinks; j++) GsShow(s.LinkTags[j], a * Mathf.Clamp01((n - j - .75f) / .25f));
+        GsShow(s.BlockTags[0], a * Mathf.Clamp01((n - .4f) / .6f));
+        for (int j = 1; j < GsDrawnLinks; j++) GsShow(s.BlockTags[j], a * Mathf.Clamp01((n - j - .6f) / .25f));
+        float topTag = Mathf.Clamp01(n - GsDrawnLinks - .5f);
+        GsShow(s.BlockTags[GsDrawnLinks], a * topTag);
+        for (int j = 1; j < GsDrawnLinks; j++) GsShow(s.ThetaTags[j - 1], a * Mathf.Clamp01((n - j) / .3f));
+        // π in each later link once its old blocks have risen into it (link j: gs.links past j + .55)
+        for (int j = 1; j < GsDrawnLinks; j++) GsShow(s.PiTags[j - 1], a * Mathf.Clamp01((n - j - .45f) / .15f));
+        GsShow(s.PiTags[GsDrawnLinks - 1], a * Mathf.Clamp01(n - GsDrawnLinks - .5f));
+        GsShow(s.ThetaTags[GsDrawnLinks - 1], a * Mathf.Clamp01((n - GsDrawnLinks) * 2f));
+        GsShow(s.LastLink, a * topTag);
         GsShow(s.BaseTag, a);
+    }
+
+    /// <summary>The colour of block k of a link (π is gold): violets, a little lighter and darker in turn.</summary>
+    static Color GsBlockCol(int k) => k % 2 == 1 ? GrhViolet : Color.Lerp(GrhViolet, Color.white, .3f);
+
+    /// <summary>Block k of the bar whose left edge's middle is <paramref name="left"/>: a soft fill and a thin rim, alpha a,
+    /// widened from its left edge by <paramref name="grow"/>.</summary>
+    static void GsBlock(LiveMesh m, Vector3 left, int k, Color col, float a, float grow, float w)
+    {
+        if (a <= .002f || grow <= .002f) return;
+        float x0 = k * GsBlockW + .12f, x1 = x0 + (GsBlockW - .24f) * grow, h = .5f * GsBoxH - .12f;
+        Vector3 p0 = left + new Vector3(x0, -h, -.02f), p1 = left + new Vector3(x1, -h, -.02f), p2 = left + new Vector3(x1, h, -.02f),
+            p3 = left + new Vector3(x0, h, -.02f);
+        m.Quad(p0, p1, p2, p3, new Color(col.r, col.g, col.b, .3f * a));
+        Color rim = new(col.r, col.g, col.b, .95f * a);
+        m.Seg(p0, p1, rim, w * .9f);
+        m.Seg(p1, p2, rim, w * .9f);
+        m.Seg(p2, p3, rim, w * .9f);
+        m.Seg(p3, p0, rim, w * .9f);
+    }
+
+    /// <summary>A link's outline round its blocks, <paramref name="width"/> wide.</summary>
+    static void GsOutline(LiveMesh m, Vector3 left, float width, Color col, float a, float w)
+    {
+        if (a <= .002f) return;
+        float h = .5f * GsBoxH + .12f;
+        Color c = new(col.r, col.g, col.b, a);
+        Vector3 p0 = left + new Vector3(-.12f, -h, -.03f), p1 = left + new Vector3(width + .12f, -h, -.03f), p2 = left + new Vector3(width + .12f, h, -.03f),
+            p3 = left + new Vector3(-.12f, h, -.03f);
+        m.Seg(p0, p1, c, w * 1.3f);
+        m.Seg(p1, p2, c, w * 1.3f);
+        m.Seg(p2, p3, c, w * 1.3f);
+        m.Seg(p3, p0, c, w * 1.3f);
+    }
+
+    /// <summary>An arrow from a to b with a small head.</summary>
+    static void GsArrow(LiveMesh m, Vector3 a, Vector3 b, Color col, float alpha, float w)
+    {
+        Vector3 d = b - a;
+        float len = d.magnitude;
+        if (alpha <= .002f || len < .05f) return;
+        Color c = new(col.r, col.g, col.b, alpha);
+        d /= len;
+        Vector3 side = Vector3.Cross(d, Vector3.forward).normalized;
+        float head = Mathf.Min(.55f, len * .45f);
+        m.Seg(a, b, c, w * 1.4f);
+        m.Seg(b, b - d * head + side * head * .6f, c, w * 1.4f);
+        m.Seg(b, b - d * head - side * head * .6f, c, w * 1.4f);
     }
 
     void GsWon(GsScene s, Vector3 o, float won, float links)
@@ -682,20 +944,130 @@ public partial class SacksSpiral
             Vector3 c = o + new Vector3(GsChainX + GsWonDx, GsBaseY, 0f);
             s.Won.Begin();
             GsDot(s.Won, c, .45f, GsWhite);
-            // one ring per lift: ring j comes with link j (U(X_j−1) → U(X_j)), so m lifts make m rings
+            // one ring per lift: ring j comes as link j's new block lands (gs.links = j + .8 … j + 1), so m lifts make m
+            // rings; while it comes, a thin leader runs to it from the new block
             int count = Mathf.CeilToInt(n);
             for (int j = 1; j < count; j++)
             {
-                float ra = Mathf.Clamp01(n - j);
+                float f = n - j, ra = Mathf.Clamp01((f - .8f) / .2f);
                 if (ra <= .002f) break;
-                GsOval(s.Won, c + Vector3.back * (j * GsWonHs), Vector3.right * GsWonR, Vector3.up * GsWonR, GsCircle16,
-                    new Color(GrhGold.r, GrhGold.g, GrhGold.b, ra), w);
+                Vector3 ringC = c + Vector3.back * (j * GsWonHs);
+                GsOval(s.Won, ringC, Vector3.right * GsWonR, Vector3.up * GsWonR, GsCircle16, new Color(GrhGold.r, GrhGold.g, GrhGold.b, ra), w);
+                float lead = Mathf.Clamp01((f - .75f) / .15f) * Mathf.Clamp01((1.6f - f) / .4f);
+                if (lead > .002f && j < GsDrawnLinks)
+                {
+                    Vector3 from = GsLinkLeft(o, j) + new Vector3(j * GsBlockW + .2f, -.5f * GsBoxH, -.05f);
+                    s.Won.Seg(from, ringC + Vector3.right * GsWonR, new Color(GsLinkCol.r, GsLinkCol.g, GsLinkCol.b, .7f * lead), w * 1.2f);
+                }
             }
 
             s.Won.End();
         }
 
         GsShow(s.WonTag, a);
+    }
+
+    // ---- P3's foot: U(1) and U(2) -----------------------------------------------------------------------------------------
+
+    /// <summary>U(1): one arrow on a circle, turned by gs.uturn; U(2) (gs.u 1 … 2): a second circle and arrow, the two
+    /// lengths cos φ and sin φ trading as they turn (|z₁|² + |z₂|² = 1 throughout).</summary>
+    void GsU(GsScene s, Vector3 o, float u, float turn)
+    {
+        float a1 = Mathf.Clamp01(u), a2 = Mathf.Clamp01(u - 1f);
+        long sig = GsMix(GsMix(GsMix(GsSeed, GsKey(u)), GsKey(turn, 1000f)), GsKey(s.W));
+        if (sig != s.SigU)
+        {
+            s.SigU = sig;
+            s.UMesh.Begin();
+            Vector3 c = o + new Vector3(GsChainX, GsUY, 0f), c1 = c + new Vector3(-GsUDx, 0f, 0f), c2 = c + new Vector3(GsUDx, 0f, 0f);
+            // with U(2) on, the lengths trade: φ swings about 45°
+            float phi = Mathf.Lerp(0f, Mathf.PI * .25f * (1f + .5f * Mathf.Sin(turn * .8f)), a2);
+            float r1 = Mathf.Cos(phi), r2 = Mathf.Sin(phi);
+            if (a1 > .002f)
+            {
+                GsOval(s.UMesh, c1, Vector3.right * GsUR, Vector3.up * GsUR, GsCircle32, new Color(GrhAxis.r, GrhAxis.g, GrhAxis.b, .8f * a1), s.W);
+                GsArrow(s.UMesh, c1, c1 + new Vector3(Mathf.Cos(turn), Mathf.Sin(turn), 0f) * (GsUR * r1), GrhGold, a1, s.W * 1.2f);
+                GsDot(s.UMesh, c1, .18f, new Color(GsWhite.r, GsWhite.g, GsWhite.b, a1));
+            }
+
+            if (a2 > .002f)
+            {
+                GsOval(s.UMesh, c2, Vector3.right * GsUR, Vector3.up * GsUR, GsCircle32, new Color(GrhAxis.r, GrhAxis.g, GrhAxis.b, .8f * a2), s.W);
+                float t2 = 1.7f * turn + 1f;
+                GsArrow(s.UMesh, c2, c2 + new Vector3(Mathf.Cos(t2), Mathf.Sin(t2), 0f) * (GsUR * r2), GrhViolet, a2, s.W * 1.2f);
+                GsDot(s.UMesh, c2, .18f, new Color(GsWhite.r, GsWhite.g, GsWhite.b, a2));
+            }
+
+            s.UMesh.End();
+        }
+
+        GsShow(s.U1Tag, a1 * Mathf.Clamp01(1f - a2 * 2f));
+        GsShow(s.U2Tag, Mathf.Clamp01(a2 * 2f - 1f));
+    }
+
+    // ---- P5: the 7-hour clock and Pascal's row 7 ---------------------------------------------------------------------------
+
+    void GsClock(GsScene s, Vector3 o, float clock, float hop, float pascal, float hopTag)
+    {
+        float a = Mathf.Clamp01(clock), hp = Mathf.Clamp(hop, 1f, 7f);
+        long sig = GsMix(GsMix(GsMix(GsSeed, GsKey(a)), GsKey(hp, 1000f)), GsKey(s.W));
+        if (sig != s.SigClock)
+        {
+            s.SigClock = sig;
+            Vector3 c = o + new Vector3(GsClockX, GsClockY, 0f);
+            s.Clock.Begin();
+            if (a > .002f)
+            {
+                GsOval(s.Clock, c, Vector3.right * GsClockR, Vector3.up * GsClockR, GsCircle32, new Color(GrhAxis.r, GrhAxis.g, GrhAxis.b, .9f * a), s.W);
+                for (int h = 0; h < 7; h++) GsDot(s.Clock, c + GsHourDir(h) * GsClockR, .45f, new Color(GsWhite.r, GsWhite.g, GsWhite.b, a));
+                // the hops so far, as chords: 3 → 2 → 6 → 4 → 5 → 1 → 3
+                int k = Mathf.FloorToInt(hp);
+                float f = hp - k;
+                for (int i = 1; i < k; i++)
+                    s.Clock.Seg(c + GsHourDir(GsHops[i]) * GsClockR, c + GsHourDir(GsHops[i + 1]) * GsClockR, new Color(GrhGold.r, GrhGold.g, GrhGold.b, .45f * a), s.W);
+                Vector3 from = c + GsHourDir(GsHops[k]) * GsClockR, to = k < 7 ? c + GsHourDir(GsHops[k + 1]) * GsClockR : from;
+                if (k < 7 && f > .002f) s.Clock.Seg(from, Vector3.Lerp(from, to, f), new Color(GrhGold.r, GrhGold.g, GrhGold.b, .45f * a), s.W);
+                // the hand: from the centre to where the hop has got to (it runs along the chord)
+                Vector3 tip = Vector3.Lerp(from, to, f);
+                Vector3 dir = (tip - c).normalized;
+                GsArrow(s.Clock, c, c + dir * ((tip - c).magnitude - .7f), GrhGold, a, s.W * 1.3f);
+                GsDot(s.Clock, tip, .62f, new Color(GrhGold.r, GrhGold.g, GrhGold.b, a));
+                GsDot(s.Clock, c, .25f, new Color(GsWhite.r, GsWhite.g, GsWhite.b, a));
+            }
+
+            s.Clock.End();
+        }
+
+        // "3^k = … → hour h" for the hop the hand is on (it changes half-way through a hop); "c⁷ = c" once back at 3
+        int shown = Mathf.Clamp(Mathf.FloorToInt(hp + .5f), 1, 7);
+        if (shown != s.HopShown && s.HopTag?.Box != null)
+        {
+            s.HopShown = shown;
+            string v = GsHopVal[shown], tail = shown == 7 ? ":  back to 3" : "";
+            s.HopTag.Box.TextField.text = shown == 1 ? "3<sup>1</sup> = 3  →  hour 3"
+                : $"3<sup>{shown}</sup> = {v}  →  hour {GsHops[shown]}{tail}";
+            GsFit(s.HopTag, 15f, 26f);
+        }
+
+        float p = Mathf.Max(0f, pascal);
+        GsShow(s.ClockTitle, a);
+        for (int h = 0; h < 7; h++) GsShow(s.Hours[h], a);
+        // the hop's readout and c⁷ = c give way to Pascal's row, which takes their place under the clock
+        float row = Mathf.Clamp01(p * 2f);
+        float keep = Mathf.Clamp01(hopTag) * (1f - row);
+        GsShow(s.HopTag, a * Mathf.Clamp01((hop - .6f) * 3f) * keep);
+        GsShow(s.Fermat, a * Mathf.Clamp01((hp - 6.6f) / .4f) * keep);
+        // Pascal's row, then its middle numbers turning to 0, then the identity
+        float rowA = Mathf.Clamp01(p * 2f), turn = Mathf.Clamp01((p - 1f) / .6f);
+        for (int i = 0; i < 8; i++)
+        {
+            bool edge = i == 0 || i == 7;
+            GsShow(s.PascalA[i], rowA * (edge ? 1f : 1f - turn));
+            GsShow(s.PascalB[i], edge ? 0f : rowA * turn);
+        }
+
+        GsShow(s.PascalTag, rowA);
+        GsShow(s.Identity, Mathf.Clamp01((p - 1.5f) / .5f));
     }
 
     // ---- P4: the dictionary --------------------------------------------------------------------------------------------
@@ -757,7 +1129,21 @@ public partial class SacksSpiral
         Vector3 c = o + new Vector3(0f, GsNeckY, 0f), b = o + new Vector3(GsChainX, GsBaseY, 0f);
         float n = Mathf.Clamp(Tw("gs.links", 0f), 0f, GsMaxLinks);
         Vector3 Stack(int j) => s.Pts[Mathf.Clamp(j, 0, s.N - 1)] + Vector3.back * (Mathf.Clamp(Tw("gs.rings", 0f), 0f, s.R) * s.Hs) + lift;
-        Vector3 LinkTop(int j) => GsLinkCentre(b, Mathf.Clamp(j, 0, GsMaxLinks - 1)) + Vector3.up * GsLinkRy + lift;
+        Vector3 LinkTop(int j)
+        {
+            j = Mathf.Clamp(j, 0, GsDrawnLinks);
+            float width = j < GsDrawnLinks ? (j + 1) * GsBlockW : GsTopW;
+            return GsLinkLeft(o, j) + new Vector3(.5f * width, .5f * GsBoxH + .15f, 0f) + lift;
+        }
+
+        Vector3 Block(int j)
+        {
+            j = Mathf.Clamp(j, 0, GsDrawnLinks);
+            return j < GsDrawnLinks ? GsLinkLeft(o, j) + new Vector3((j + .5f) * GsBlockW, 0f, 0f) + lift
+                : GsLinkLeft(o, GsDrawnLinks) + new Vector3(GsTopW - .5f * GsBlockW, 0f, 0f) + lift;
+        }
+
+        Vector3 clockC = o + new Vector3(GsClockX, GsClockY, 0f);
         Vector3 Cell(int r, int col)
         {
             r = Mathf.Clamp(r < 0 ? 0 : r, 0, 4);
@@ -780,15 +1166,33 @@ public partial class SacksSpiral
             case "demo": return o + new Vector3(GsDemoX, 0f, 0f) + lift;
             case "demo/root":
             case "root": return o + new Vector3(GsDemoX, 0f, 0f) + lift;
+            case "rootl": return o + new Vector3(GsDemoX - GsDemoScale, 0f, 0f) + Vector3.back * GsDemoHs + lift;
+            case "rootr": return o + new Vector3(GsDemoX + GsDemoScale, 0f, 0f) + Vector3.back * GsDemoHs + lift;
+            case "rootstack": return o + new Vector3(GsDemoX, 0f, 0f) + Vector3.back * (Mathf.Clamp(Tw("gs.m", 1f), 1f, 8f) * GsDemoHs) + lift;
             case "chain/link":
             case "link": return LinkTop(idx < 0 ? 0 : idx);
+            case "chain/block":
+            case "block": return Block(idx < 0 ? 1 : idx);
             case "chain/base":
-            case "base": return b + lift;
-            case "chain/top": return LinkTop(Mathf.Max(0, Mathf.CeilToInt(n) - 1));
+            case "base": return GsBasePoint(o) + lift;
+            case "chain/top": return LinkTop(n > GsDrawnLinks + .5f ? GsDrawnLinks : Mathf.Max(0, Mathf.CeilToInt(n) - 1));
             case "chain/won":
             case "won": return b + new Vector3(GsWonDx, 0f, 0f) + Vector3.back * (Mathf.Clamp(Mathf.Ceil(n) - 1f, 0f, GsMaxLinks - 1) * GsWonHs) + lift;
             case "chain":
-                return GsLinkCentre(b, (GsMaxLinks - 1) * .5f) + lift;
+                return GsLinkLeft(o, 2) + new Vector3(1.5f * GsBlockW, 0f, 0f) + lift;
+            case "u1": return o + new Vector3(GsChainX - GsUDx, GsUY, 0f) + lift;
+            case "u2": return o + new Vector3(GsChainX + GsUDx, GsUY, 0f) + lift;
+            case "u": return o + new Vector3(GsChainX, GsUY, 0f) + lift;
+            case "clock": return clockC + lift;
+            case "hour": return clockC + GsHourDir(Mathf.Clamp(idx, 0, 6)) * GsClockR + lift;
+            case "hand":
+            {
+                float hp = Mathf.Clamp(Tw("gs.hop", 1f), 1f, 7f);
+                int hk = Mathf.FloorToInt(hp);
+                Vector3 h0 = GsHourDir(GsHops[hk]) * GsClockR, h1 = hk < 7 ? GsHourDir(GsHops[hk + 1]) * GsClockR : h0;
+                return clockC + Vector3.Lerp(h0, h1, hp - hk) + lift;
+            }
+            case "pascal": return o + new Vector3(GsClockX + (idx < 0 ? 0f : (Mathf.Clamp(idx, 0, 7) - 3.5f) * GsPascalGap), GsClockY - GsClockR - 9.6f, 0f) + lift;
             case "chain/claim":
             case "claim": return s.Claim?.Box != null ? s.Claim.Box.transform.position + lift : o;
             case "dict": return idx < 0 ? o + new Vector3(GsDictX, 0f, 0f) + lift : Cell(idx, 1);

@@ -70,7 +70,7 @@ public partial class SacksSpiral
         // low in the band, between the line and the wall (the claims' labels take the top)
         gg.Gap = ExpLabelWide(gg.Root, "the gap:\nwhere the\nhypothesis\nstill lives", o + new Vector3(GgX(.535f), GgY(31), -.2f), 15f, GrhRed,
             TextAlignmentOptions.Left);
-        gg.Ghost = ExpLabelWide(gg.Root, "", o, 14f, GrhRed, TextAlignmentOptions.Left);
+        gg.Ghost = ExpLabelWide(gg.Root, "", o, 13f, GrhRed);
         gg.ExpTitle = ExpLabelWide(gg.Root, "if the last zero sat at Re s = θ, π(x) − li(x) could grow\nlike x<sup><size=150%>θ</size></sup> (up to slower factors):  at x = 10<sup><size=150%>8</size></sup>",
             o + new Vector3(0f, GgY0 - 5.4f, -.2f), 14f, Color.white);
         gg.Lift = ExpLabelWide(gg.Root, "", o, 15f, GrhViolet, TextAlignmentOptions.Left);
@@ -82,8 +82,12 @@ public partial class SacksSpiral
             gg.Ticks[i] = ExpLabelWide(gg.Root, tickText[i], o + new Vector3(GgX(tickAt[i]), GgY0 - 2f, -.2f), 16f, GrhAxis);
         gg.Bars = new TextBox[GgThetas.Length];
         for (int i = 0; i < GgThetas.Length; i++)
-            gg.Bars[i] = ExpLabelWide(gg.Root, GgBarText[i], o + new Vector3(GgX(GgThetas[i]), GgY0 - 9f - GgBarLen(GgThetas[i]) - 1.6f, -.2f),
-                15f, Color.white);
+        {
+            // each value under its bar; ⅔'s bar stands only 3.3 units from ¾'s, so its label drops a row, under the level of ¾'s
+            bool low = i == 1;
+            float y = low ? GgY0 - 9f - GgBarLen(.75f) - 1.6f - 2.5f : GgY0 - 9f - GgBarLen(GgThetas[i]) - 1.6f;
+            gg.Bars[i] = ExpLabelWide(gg.Root, GgBarText[i], o + new Vector3(GgX(GgThetas[i]), y, -.2f), 15f, Color.white);
+        }
         StartCoroutine(GrhGapLoop(gg));
     }
 
@@ -226,8 +230,9 @@ public partial class SacksSpiral
         s.Wall.TextField.alpha = wall;
         s.Gap.TextField.alpha = gap;
         s.ExpTitle.TextField.alpha = exp;
-        s.Ghost.TextField.text = $"a zero here, at Re s = {GgFrac(beta)}:\nπ(x) − li(x) could grow\nlike x<sup><size=150%>{GgFrac(beta)}</size></sup>";
-        s.Ghost.transform.position = P(beta, GgY(gt), -.2f) + new Vector3(1.1f, 2.8f, 0f);
+        // under the ghost, centred in the band between ½ and the wall (it ran past the wall and the panel's edge in 9:16)
+        s.Ghost.TextField.text = $"a zero here, at {GgFrac(beta)}:\nπ(x) − li(x) up to x<sup><size=150%>{GgFrac(beta)}</size></sup>";
+        s.Ghost.transform.position = new Vector3(P(.6875f, 0f, -.2f).x, P(beta, GgY(gt), -.2f).y - 3.4f, P(beta, 0f, -.2f).z);
         s.Ghost.TextField.alpha = ghost;
         // right of its wall, above the zeros; the ⅔ stop is named only where a line dwells on it (gg.liftmid)
         string liftText = lift > .7f ? "Alpöge's note" : lift > .55f ? (liftMid > .5f ? "the lifts alone:  ⅔" : "Alpöge's note") : "Alpöge's note:  ½";
