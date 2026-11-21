@@ -4096,6 +4096,222 @@ review as contradicted.
 RA–RD's pictures are drawn by `ExperimentsRenderTest` with key `-` (`SacksTauDigits.cs`; the base-30 digits and the
 readout costs come from [`Tools/tau_digits_data.py`](../../Tools/tau_digits_data.py)).
 
+## SA–SF. Man versus machine: two claimed proofs of the Generalized Riemann Hypothesis
+
+Exploration, November 2026. On 20 November 2026, within hours of each other (by the PDFs' own timestamps; neither prints a
+date), two claimed proofs of the Generalized Riemann Hypothesis surfaced.
+
+* **Alpöge, with Claude.** Levent Alpöge's four-page note "Remark" says he believes that he and Claude have proved the
+  Riemann Hypothesis and that the method resolves the Generalized Riemann Hypothesis. It credits Claude with much of the
+  work, gives the proof only as Lean code (fourteen archive parts on his site), and says he presents it before having
+  mastered the mathematics around it.
+* **Masullo.** Alessandro Maria Masullo's "The Music of the Primes" runs to 940 pages, begun nearly twelve years ago as
+  Brian Conrad's student at Stanford. It claims GRH for the Hecke L-functions of every number field by a trace formula.
+  It was released early: the introduction is unfinished, a bridging section (§12.3) is empty, and the chapter that
+  deduces GRH (Chapter 13) holds placeholders.
+
+As of that day, as far as we know, neither had been checked by anyone outside its author's circle. These sections draw
+the established mathematics each road grows from, each proof's key step as its author states it, where the two part and
+meet, and what the primes would gain if either holds. Nothing here checks either proof. The pictures are the worlds of
+the eight videos `grh1` … `grh8` (narration: [grh-script.md](grh-script.md)). The numbers are printed by
+[`Tools/grh_data.py`](../../Tools/grh_data.py), which also writes `Assets/Tour/GrhData.cs`. These sections, like the
+videos, were made with Claude.
+
+### SA. The formula both proofs work with: the note's weighted prime sum, and the zeros' chain that predicts it
+
+Step 5 of the note's timeline works with the sum Σ<sub>n ≤ X</sub> Λ(n) (X/n − 1) and its main terms X log X − (1 + γ)X.
+Call the difference S(X). The weight (X/n − 1)₊ is the Mellin pair of 1/(s(s − 1)), so moving the contour past the poles
+gives, exactly,
+
+S(X) = log 2π + Σ<sub>ρ</sub> X<sup>ρ</sup> / (ρ(1 − ρ)) − Σ<sub>k ≥ 1</sub> X<sup>−2k</sup> / (2k(2k + 1)).
+
+At X = 1 both sides are 1 + γ: the zeros give 2 + γ − log 4π and the trivial zeros 1 − log 2. On the critical line
+1 − ρ = ρ̄, so ρ(1 − ρ) = |ρ|² = ¼ + γ² is positive. The zeros' part divided by √X is then a sum of cosines,
+R(X) = Σ<sub>γ > 0</sub> 2 cos(γ log X)/(¼ + γ²): a chain of arrows, one per zero, of lengths 2/|ρ|² (0.0100, 0.0045,
+0.0032, …), turned by γ · log X. Their lengths add up to Σ<sub>ρ</sub> 1/|ρ|² = 2 + γ − log 4π = 0.046191…. So if every
+zero is on the line, the chain never leaves a disc of that radius, and |S(X) − log 2π| ≤ 0.0462 √X (+ 0.046) for every
+X ≥ 2. Conversely, a bound O(X<sup>θ</sup>) for this sum rules out zeros with real part above θ.
+
+![SA1](SA1-the-notes-weights-on-the-sacks-spiral.jpg)
+
+| X | S(X) from the primes | from 10 000 zeros | R(X) |
+|---|---|---|---|
+| 10 | 1.860798 | 1.860798 | +0.0073 |
+| 10³ | 1.530913 | 1.530918 | −0.0097 |
+| 10⁶ | 11.040436 | 11.040336 | +0.0092 |
+| 10⁸ | −109.729976 | −109.720777 | −0.0112 |
+
+Computed from the primes below 10⁸ (a sieve, 3 014 samples), |R| never exceeds 0.0245, about half the bound, and 10 000
+zeros reproduce R to 2.4·10⁻⁵ everywhere. Now a ghost: move the first zero to ¾ + 14.13i (its mirror to ¼ + 14.13i). Its
+arrow 2X<sup>¼</sup>/|ρ(1 − ρ)| (|ρ(1 − ρ)| = 200.10) is longer than the whole disc once X > 456. The chain first leaves the
+disc at X ≈ 201, and the wobble leaves the band at X ≈ 205. For the same ghost, ρ(1 − ρ) = 199.98 − 7.07i is no longer
+real: the half turn about ½ (s ↦ 1 − s) and the mirror (s ↦ s̄) take ρ to two different points.
+
+![SA4](SA4-the-zeros-chain-in-its-disc.jpg)
+
+![SA5](SA5-a-zero-at-three-quarters-breaks-out.jpg)
+
+What would follow if the hypothesis is proved:
+
+* **Schoenfeld's band.** |π(x) − li(x)| < √x log x/8π for x ≥ 2657 (Schoenfeld 1976). From the primes to 10⁸ the ratio
+  stays between −0.964 and −0.055, closest to the bound near 2657. At x = 10⁹, li(x) = 50 849 234.96 and the bound is
+  ±26 075, so 50 823 161 ≤ π(10⁹) ≤ 50 875 309; the count is 50 847 534. (Up to about 10²⁶ the same band is already
+  proved without the hypothesis, from the zeros checked so far (Johnston 2021); what RH adds is every x.)
+* **Primes in short intervals.** There is a prime in every interval (x − (22/25)√x log x, x] for x ≥ 4 (Carneiro,
+  Milinovich and Soundararajan 2019).
+* **E8's eight hours.** On E8's clock (hours mod 30), the generalized hypothesis gives each of the eight hours
+  li(x)/8 + O(√x log x) primes. To 10⁸, (π(x; 30, a) − li(x)/8)/(√x/log x) averages −0.65 on hours 1 and 19 (where every
+  square of a prime lands) and about −0.05 on the other six: Chebyshev's bias, which the zeros predict.
+
+![SA8](SA8-schoenfelds-band.jpg)
+
+![SA9](SA9-E8s-eight-hours.jpg)
+
+### SB. Alpöge's model: y² = x³ + 1 over F<sub>p</sub>
+
+The note calls its argument a descendant of Stepanov's method, which proves the Riemann Hypothesis for curves over
+finite fields. The curve E: y² = x³ + 1 has complex multiplication by Z[ω], ω = e<sup>2πi/3</sup>.
+
+* **Hours 11, 17, 23 and 29.** For p ≡ 2 (mod 3), E has exactly p + 1 points (a<sub>p</sub> = 0, every p < 1000).
+* **Hours 1, 7, 13 and 19.** For p ≡ 1 (mod 3), its Frobenius is an Eisenstein integer α = u + vω of norm
+  u² − uv + v² = p, and #E(F<sub>p</sub>) = p + 1 − 2 Re α. For p = 7, α = −2 + √3 i and #E = 12; for p = 13,
+  α = 1 + 2√3 i and #E = 12; for p = 19, α = 4 + √3 i and #E = 12.
+
+Since α lies on the circle |z| = √p, |a<sub>p</sub>| ≤ 2√p (Hasse, 1930s). Over all p < 1000 the largest
+|a<sub>p</sub>|/2√p is 0.998. Under s ↦ p<sup>s</sup> the critical line Re s = ½ winds onto that circle, once every
+2π/log p of height, and the zeros of the curve's zeta function are exactly the heights where it passes α or ᾱ. Over
+F<sub>p<sup>k</sup></sub>, #E = p<sup>k</sup> + 1 − 2 Re α<sup>k</sup> (F<sub>49</sub>: 48 points; F<sub>343</sub>: 324;
+F<sub>169</sub>: 192): the powers of α/√p turn on the unit circle, and a point off it would spiral.
+
+On the other hours, over F<sub>p²</sub>, the two Frobenius points ±i√p both square to −p: a double zero, and
+#E(F<sub>p²</sub>) = p² + 1 + 2p = (p + 1)², the most Hasse's bound allows (F<sub>25</sub>: 36 points; F<sub>121</sub>:
+144). Such maximal curves come up in Masullo's §14.2, on why his method has no analogue over function fields. ζ's own
+critical line never closes into a circle: its zeros 14.13, 21.02, 25.01, … fall into no repeating pattern.
+
+![SB2](SB2-frobenius-on-the-hexagonal-lattice.jpg)
+
+![SB4](SB4-the-critical-line-wound-onto-the-circle.jpg)
+
+![SB7](SB7-a-maximal-curve-over-F121.jpg)
+
+### SC. Stacks of √q rings, and the note's chain of √X lifts
+
+Bombieri's version of Stepanov's method (1973) works on a curve of genus g over F<sub>q</sub> with q = r². Take A = r − 1
+and the least B with (A − g + 1)(B − g + 1) > rA + B − g + 1. Then there are f<sub>i</sub> ∈ L(A·P∞) and
+g<sub>i</sub> ∈ L(B·P∞) with Σ f<sub>i</sub><sup>r</sup> g<sub>i</sub> = 0 but F = Σ f<sub>i</sub><sup>r</sup> g<sub>i</sub><sup>q</sup> ≠ 0.
+
+* **F vanishes at every rational point.** On a rational point P ≠ P∞, g<sub>i</sub>(P)<sup>q</sup> = g<sub>i</sub>(P), so
+  F(P) = 0.
+* **To order at least √q.** F = (Σ f<sub>i</sub> g<sub>i</sub><sup>r</sup>)<sup>r</sup> is an r-th power, so it vanishes
+  there to order at least r = √q.
+* **Against a single pole.** F's only pole, at P∞, has order at most rA + qB. On a closed curve zeros = poles, so
+  (N − 1) r ≤ rA + qB, and N ≤ q + (2g + 1)√q + 1.
+
+For y² = x³ + 1 (g = 1):
+
+* q = 49: 47 points × 7 rings = 329 ≤ 483, so N ≤ 70; the true count is 48.
+* q = 169: 191 × 13 = 2 483 ≤ 2 691, so N ≤ 208; the true count is 192.
+
+The height comes free because √q is a power of p, so (a + b)<sup>√q</sup> = a<sup>√q</sup> + b<sup>√q</sup>. Over the
+integers nothing like it is known.
+
+The note's move, as it states it: over the integers "multiplicity is hard to find". So it chains theta lifts
+U(X<sub>0</sub>) → U(X<sub>1</sub>) → ⋯ → U(X<sub>m</sub>) between totally definite unitary groups. Each lift wins one
+order of multiplicity, and for the von Mangoldt sum of length X it takes m about √X (Claude's suggestion, in the note's
+words). The note's timeline lists more around the chain (the norms of the lifts, a seesaw of periods, an Iwasawa tower)
+and says the lifts alone "would stop at 2/3 a priori". The Sacks spiral's numbers up to X make √X turns. The pictures put
+one ring per turn as a picture of that count, not of the lifts.
+
+![SC2](SC2-the-rings-against-the-pole.jpg)
+
+![SC5](SC5-the-notes-chain-of-theta-lifts.jpg)
+
+### SD. Masullo's road: primes as loops, and their combs
+
+Masullo's trace formula lives on the idele class space of a number field, with the flow that scales it. In his picture
+(p. 20) each finite place v is a periodic orbit whose coarse space is a loop of length log N(v), as Deninger expected;
+he traces the idea to a trace calculation "hybrid between Connes' dream and Deninger's" (p. 38).
+For Q, the prime p is a loop of length log p. He adds that the picture only organizes the trace calculation:
+"Logically, it is not needed" (p. 33).
+
+* **Each loop has a comb.** On a loop of length ℓ the natural functions are the waves e<sup>2πimu/ℓ</sup>, with
+  frequencies 2πm/ℓ: a comb, here spaced 2π/log p (9.06 for 2, 5.72 for 3, 3.90 for 5). The same comb holds the poles of
+  the Euler factor 1/(1 − p<sup>−s</sup>), at s = 2πim/log p.
+* **Two combs meet only at 0.** Two combs share a tooth only if m log q = n log p, that is p<sup>n</sup> = q<sup>m</sup>,
+  so for distinct primes only at 0: the logarithms of the primes are linearly independent over Q. They come close where
+  powers nearly agree. 2<sup>19</sup> = 524 288 against 3<sup>12</sup> = 531 441 is the Pythagorean comma, a ratio of
+  1.0136: tooth 12 of 2's comb (108.78) and tooth 19 of 3's (108.66) almost meet at height ≈ 109.
+* **In a function field the combs line up.** Over F<sub>q</sub> every place of degree d has norm q<sup>d</sup>, so every
+  loop length is a multiple of log q, and every comb repeats with the period 2π/log q. Vertical strips become annuli "of
+  finite area". Masullo gives this as why his method says "yes" for number fields and "no" for function fields: the
+  Archimedean places, and ultimately the Q-linear independence of the logarithms of the primes (§1.7.1, p. 33).
+
+A test function that only sees sizes from 1 to T contributes, on the loop of p, its values at the powers p<sup>k</sup>
+(Poisson summation on the loop). That is zero for every p ≥ T. With his orbital Schauder bases, new by his account (Theorem 7.3.1.6,
+pp. 340–350), Masullo writes each prime's share of the trace in its own loop's waves and argues that all but finitely
+many shares vanish.
+
+![SD1](SD1-primes-as-loops.jpg)
+
+![SD3](SD3-the-combs-meet-only-at-zero.jpg)
+
+![SD5](SD5-only-the-primes-below-T-register.jpg)
+
+### SE. Masullo's strip: zeros seen only near the line
+
+Masullo's Hardy–Sobolev spaces are built on the strip C(−a, a) = {|σ| < a} around the critical line, with edge conditions
+of continuity and differentiability. Evaluation at a point is continuous only inside the strip. So in his trace formula
+(§1.4.8, p. 31; Theorem 13.3.1.1, p. 522) the zeros' side runs only over the zeros ρ with ρ − ½ in C[−a, a]. The others,
+in his word, are "victims" of the topology (p. 36). The primes' side (the loops, plus a few fixed terms) does not depend on a, and he states
+the formula for every a > 0. Suppose a zero sat at ¾ + iγ. It would be counted for a > ¼ and dropped for a < ¼, while the primes' side
+stayed the same, so the two sides could not balance for both.
+
+That is the shape of his argument. Two caveats:
+
+* **The last step is a placeholder.** The step that draws GRH from the trace formula (Theorem 13.3.1.2) is still a
+  placeholder.
+* **Positivity, two ways.** The introduction says Weil's Positivity Criterion "is not used" (p. 35). The outline of the
+  last step (pp. 528, 533) cites "the Positivity Criterion of Weil, in its form of Theorem ??".
+
+The ½ itself, he says, is forced by the measure. On the diagonal, twisting by |x|<sup>½</sup>|y|<sup>½</sup> turns the
+multiplicative measure into the additive one, |x| d<sup>×</sup>x = dx (§1.2.3).
+
+![SE1](SE1-zeros-seen-through-a-strip.jpg)
+
+![SE3](SE3-a-ghost-zero-tips-the-balance.jpg)
+
+### SF. The two roads side by side
+
+| | Alpöge, with Claude | Masullo |
+|---|---|---|
+| form | a 4-page note and Lean code in 14 parts | a 940-page manuscript |
+| time | about six weeks, by the note's timeline | nearly twelve years |
+| claim | RH, and GRH (an Extended RH "with more time") | GRH for every Hecke L-function of every number field |
+| starts from | finite fields: Stepanov's method | a trace formula, after Connes and Deninger |
+| key step | multiplicity from a chain of √X theta lifts | zeros seen only through a strip, for every width |
+| the ½ | √X lifts, like the height of a stack (the note: the lifts alone reach 2/3) | the measure: \|x\|<sup>½</sup> |
+| positivity | "Guinand–Weil had the sign" | "not used" (p. 35), but see pp. 528, 533 |
+| function fields | the model | "no" (§1.7.1, §14.2) |
+| status | the Lean files not yet built or checked outside | Chapter 13's placeholders; §12.3 empty |
+
+Where they meet: Weil's explicit formula, primes against zeros; theta functions (theta lifts, adelic θ-functions,
+Poisson summation); Hecke characters; and the Riemann Hypothesis over finite fields (Weil, Deligne), a
+model for one and an analogy for the other. The cards set this out row by row, in two colours that take no side.
+
+![SF2](SF2-two-roads.jpg)
+
+**Checks.**
+
+* **The script.** Every narrated line was checked against the note and the manuscript (page by page) and against
+  computation, by separate Claude sessions acting as verifier, skeptic and framing reviewer. No outside mathematician
+  has reviewed it.
+* **TypeSafe.** Jev screened the pictures (`Tools/jev_check.py`). It checked the numeric claims against `Tools/grh_data.py`
+  (`Tools/jev_claims.py`), and graded each line's stance, established fact, claim or condition (`Tools/jev_framing.py`).
+* **The voice.** The narration was transcribed back with ElevenLabs Scribe to catch mispronunciations
+  (`Tools/check_pronunciation.py`).
+
+SA–SC's pictures are drawn by `ExperimentsRenderTest` with key `_`, and SD–SF's with key `.` (`SacksGrh*.cs`).
+
 ## What the sections give, as algorithms
 
 Everything that came out of the sections as an *algorithm* is classical. The saddle draws each one as geometry:

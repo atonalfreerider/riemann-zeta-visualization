@@ -56,6 +56,30 @@ scripting vocabulary, and [docs/narration-script.md](docs/narration-script.md) f
 | ![09-qrh](docs/gifs/09-qrh.gif) | ![09-qrh](docs/screenshots/09-qrh.png) | **9. 2026: A Wall at Seven Eighths.** OpenAI's AI-generated, Lean-checked claim that no collision strays past 7/8 (or below 1/8), its status, and the open gap where the hypothesis still lives. |
 | ![10-outro](docs/gifs/10-outro.gif) | ![10-outro](docs/screenshots/10-outro.png) | **10. Written Into the Universe.** Straight back to the Sacks spiral on its saddle; the zeta trail rises from the centre, each collision sends its wave along the spiral, and the waves settle onto the saddle as one master wave that spikes at every prime (a picture, not a result). It ends on the graph view, ready to explore. |
 
+## Man versus machine: two claimed proofs of the Generalized Riemann Hypothesis
+
+On 20 November 2026, within hours of each other, two claimed proofs of the Generalized Riemann Hypothesis surfaced:
+Levent Alpöge's four-page note, which credits Claude with much of the work and gives the proof only as Lean code, and
+Alessandro Maria Masullo's 940-page manuscript "The Music of the Primes", nearly twelve years in the making and released
+early. When these videos were made, neither had been checked by anyone outside its author's circle. Eight narrated vertical
+videos (side menu ▸ **Experiments**, ids `grh1` … `grh8`) set the two roads side by side and keep each proof's claims apart
+from established mathematics:
+
+* **the formula both work with**: the note's weighted prime sum on the Sacks spiral, and a chain of one turning arrow per
+  zero that predicts it from the primes to 10⁸ and breaks out of its band ±0.0462√X if one zero leaves the line;
+* **Alpöge's road, with Claude**: y² = x³ + 1 over F<sub>p</sub> on E8's clock, Frobenius on the hexagonal lattice and the
+  critical line wound onto the circle of radius √p; Bombieri–Stepanov's stacks of √q rings against a single pole; the
+  note's chain of √X theta lifts, as the note states it;
+* **Masullo's road**: the primes as loops of length log p, their combs of frequencies 2πk/log p that meet only at 0, a
+  test window on sizes up to T that only the primes below T can reach, and zeros seen through a strip that narrows onto the line;
+* **where they part and meet**: a maximal curve's double zero over F<sub>121</sub>, the card of what the two share, and E8's
+  eight hours under the generalized hypothesis.
+
+The first episode says aloud that "man versus machine" is the series' label, not the authors' (both are mathematicians,
+one working with an AI), and that the videos were made with Claude; every episode carries the claims' status in small
+print. The script, with every line checked, is [docs/experiments/grh-script.md](docs/experiments/grh-script.md); the
+episodes are listed in [docs/TOUR.md](docs/TOUR.md).
+
 ## Games: numbers to take apart
 
 Four games in the model lab, on the desktop, on a touch screen and in VR (side menu **M** ▸ **GAMES**, or the VR dock's

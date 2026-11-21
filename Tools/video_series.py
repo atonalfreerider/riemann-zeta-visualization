@@ -162,6 +162,9 @@ def build():
             entry = {"id": lid, "text": text, "camera": cue, "actions": acts, "pause": pause}
             if markup != text:
                 entry["caption"] = markup
+            if ln.get("footnote"):
+                # small print above the caption (a source, a date, a status), as the tour's own lines have
+                entry["footnote"] = ln["footnote"]
             lines.append(entry)
         chapters.append({"id": ch["id"], "title": ch["title"], "subtitle": ch["subtitle"], "setup": ch.get("setup", []), "lines": lines})
     return chapters

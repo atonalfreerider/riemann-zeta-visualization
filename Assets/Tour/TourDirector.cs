@@ -482,7 +482,7 @@ public partial class TourDirector : MonoBehaviour
             ResetStage();
             // the long-form segments are composed 16:9; in a tall frame their labels grow and their callouts stay in proportion
             bool tall = RecordOnStart || Storyboard || Recorder.IsOffscreen ? Recorder.Height > Recorder.Width : Portrait;
-            bool longForm = PlayingExperiment && (chapter.id.StartsWith("xs") || chapter.id.StartsWith("xz"));
+            bool longForm = PlayingExperiment && (chapter.id.StartsWith("xs") || chapter.id.StartsWith("xz") || chapter.id.StartsWith("grh"));
             SacksSpiral.LabelBoost = longForm && tall ? 1.3f : 1f;
             SacksSpiral.CalloutScale = longForm && tall ? .75f / SacksSpiral.LabelBoost : 1f;
             SacksSpiral.Tall = longForm && tall;

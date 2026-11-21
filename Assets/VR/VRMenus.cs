@@ -148,8 +148,9 @@ public partial class VRApp
     // 28 places: every module fits (7 across, 4 down, above the line that names the one playing)
     const int LabColumns = 7, LabRows = 4;
 
-    /// <summary>The long-form horizontal segments (xs1 …, xz1 …) are videos for the desktop, not modules for the dock.</summary>
-    static bool LongForm(string id) => id.Length == 3 && id[0] == 'x' && (id[1] == 's' || id[1] == 'z') && char.IsDigit(id[2]);
+    /// <summary>The long-form segments (xs1 …, xz1 …) and the short videos on the claimed proof (grh1 …) are videos for the
+    /// desktop, not modules for the dock.</summary>
+    static bool LongForm(string id) => (id.Length == 3 && id[0] == 'x' && (id[1] == 's' || id[1] == 'z') && char.IsDigit(id[2])) || id.StartsWith("grh");
 
     void BuildLabPage(RectTransform p)
     {

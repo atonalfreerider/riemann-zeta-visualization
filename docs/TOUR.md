@@ -109,6 +109,37 @@ that names it (`@word|exp:…`, from the narration's word timings, or estimated 
 | Lamps and spokes | `xz4` | three coils; all 10 500 coils at the tops of 7 and 6; a ring climbing the axis draws the comb (7, 8, 9 lit; 6, 10, 12 dark); the comb spun slowly, its sweep left behind, into rings; the eight characters at the height of 7, turned back and chained (they line up only for hour 7); the eight fans (49 on hour 19; 11 and 41 on hour 11) |
 | 240 roots, infinitely many numbers | `xz5` | E8's 240 roots; its clock of 30 hours; the spiral of numbers greyed out with hour 7's arm (7, 37, 67, 97, 127) and hour 6's; the wheel tilting into the tower of shells n = 1 … 7, turning; the cubes of every floor (1; 1, 8; 1, 27; 1, 8, 64; 1, 125; 1, 8, 27, 216; 1, 343); arcs carrying each shell's cube to its multiples; a prime's shell the fewest, every extra cube a divisor; 240 ζ(s) ζ(s − 3) |
 
+**Man versus machine (November 2026).** Eight short vertical videos on two claimed proofs of the Generalized Riemann
+Hypothesis that surfaced on 20 November 2026, hours apart: Levent Alpöge's note, which credits Claude and gives the proof as
+Lean code, and Alessandro Maria Masullo's 940-page "The Music of the Primes". Neither had been checked outside its author's
+circle when the videos were made; every line carries that status in small print, and the first episode says aloud that "man
+versus machine" is the series' label, not the authors', and that the videos were made with Claude. They are written in [`Tools/video_series_spec.py`](../Tools/video_series_spec.py) like the
+long-form segments; their script, with every line checked, is [`experiments/grh-script.md`](experiments/grh-script.md).
+They are kept off the VR dock.
+
+| Segment | Id | What it shows |
+|---|---|---|
+| Man versus machine | `grh1` | the home view; the card of the two claims, row by row (who, what form, how long, how far, checked by whom); Schoenfeld's band: if RH, π(x) is within √x log x / 8π of li(x), at 10⁸ ±7 329 against an actual miss of 754; the card of the two roads |
+| The same music | `grh2` | the Sacks spiral to 900 with needles of weight log p · (X/n − 1) on the prime powers up to X (the note's sum) and its main terms X log X − (1 + γ)X + log 2π; the zeros' chain, one arrow 2/\|ρ\|² per zero turned by γ · log X, its tip's height the wobble ÷ √X, from 10 000 zeros against the primes to 10⁸; the disc of radius 0.0462 = 2 + γ − log 4π; the first zero moved to ¾ + 14.13i, out of the band by X ≈ 205 |
+| Alpöge's road, 1: a finite field | `grh3` | y² = x³ + 1 counted mod p on E8's clock: p + 1 points on hours 11, 17, 23, 29; on 1, 7, 13, 19 Frobenius as the Eisenstein integer of norm p on the hexagonal lattice (p = 7: α = −2 + √3 i, a = −4, 12 points); \|a\| ≤ 2√p (Hasse); the critical line wound onto the circle of radius √p, its zeros landing on α and ᾱ; ζ's own critical line, its zeros in no pattern |
+| Alpöge's road, 2: stacks of root q rings | `grh4` | Bombieri–Stepanov over F₄₉: 47 points with 7 rings each against the single pole at ∞ (order ≤ 483): N ≤ 70, truth 48; over F₁₆₉ 13 rings, N ≤ 208, truth 192; why the height comes free: √q is a power of p |
+| Alpöge and Claude: a chain of root X lifts | `grh5` | the note's claim as it states it: theta lifts U(X₀) → U(X₁) → … → U(Xₘ), each link one more order of multiplicity; √X links (Claude's suggestion, per the note); the dictionary between F_q and ℤ; the Sacks spiral's √X turns, a picture of the count; what else the note's timeline lists |
+| Masullo's road, 1: primes as loops | `grh6` | each prime a closed orbit of length log p; its waves and its comb of frequencies 2πk/log p; the combs of 2 and 3, meeting only at 0 and nearly at height ≈ 109 (2¹⁹ ≈ 3¹², the Pythagorean comma); a function field's combs, all with one period; a test window on sizes 1 … T that only the primes with a power below T reach (Poisson summation) |
+| Masullo's road, 2: zeros seen through a strip | `grh7` | the strip of half-width a about the critical line, its zeros counted and the rest unseen; the trace formula's balance, the same for every a; a ghost zero at ¾ that drops out as the strip narrows; the ½ from the measure; Weil's positivity, which his introduction says is not used and his unfinished last chapter cites |
+| Where they part, and where they meet | `grh8` | over F₁₂₁ the two Frobenius points of y² = x³ + 1 squared onto −11: a double zero, 144 = 12² points (a maximal curve); the cards of where the roads part and meet, and where they stand; E8's eight hours under the generalized hypothesis, (π(x; 30, a) − li(x)/8) ÷ (√x/log x) to 10⁸, hours 1 and 19 behind (Chebyshev's bias) |
+
+Their worlds, in the band x = 56 500 … 60 500 (y = 0 for Alpöge's road and the formula, y = 800 for Masullo's and the card):
+`exp:grh:wobble` (`gw.*`, [`SacksGrhWobble.cs`](../Assets/Tour/SacksGrhWobble.cs)), `exp:grh:curve` (`gc.*`,
+[`SacksGrhCurve.cs`](../Assets/Tour/SacksGrhCurve.cs)), `exp:grh:stacks` (`gs.*`,
+[`SacksGrhStacks.cs`](../Assets/Tour/SacksGrhStacks.cs)), `exp:grh:spiral` (`gp.*`,
+[`SacksGrhSpiral.cs`](../Assets/Tour/SacksGrhSpiral.cs)), `exp:grh:orbits` (`go.*`,
+[`SacksGrhOrbits.cs`](../Assets/Tour/SacksGrhOrbits.cs)), `exp:grh:strip` (`gt.*`,
+[`SacksGrhStrip.cs`](../Assets/Tour/SacksGrhStrip.cs)), `exp:grh:card` (`gv.*`,
+[`SacksGrhCard.cs`](../Assets/Tour/SacksGrhCard.cs)), `exp:grh:maximal` (`gm.*`,
+[`SacksGrhMaximal.cs`](../Assets/Tour/SacksGrhMaximal.cs)) and `exp:grh:zetaline` (`gz.*`), each driven by `exp:tw`, with
+callouts `exp:callgrh:WORLD/PART:…` ([`SacksGrh.cs`](../Assets/Tour/SacksGrh.cs); a part's own colons are written `=`).
+Their data is `Assets/Tour/GrhData.cs`, written by [`Tools/grh_data.py`](../Tools/grh_data.py).
+
 Their actions add callouts, `exp:callKIND:TARGET:DX,DY[,FRAC[,RRGGBB]]:TEXT`: a label with an arrow that grows to the
 target, blooms white as it lands and rings it (KIND `num`, `wave`, `fun`, `fold`, `e8`, `bar`, `wheel`, `vertex`,
 `clock`, `clockend`, `zeta`, `chain`, `nw`, `path`, `pathzeta`, `hand`, `block`, `at`; DX,DY is the label's direction on the screen, and 0,0 picks one away from the
