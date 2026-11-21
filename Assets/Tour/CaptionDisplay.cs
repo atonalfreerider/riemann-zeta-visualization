@@ -611,7 +611,7 @@ public class CaptionDisplay : MonoBehaviour
     public void SetFootnote(string text)
     {
         // a dark band behind the small print, so it stays readable over a busy picture (the home view's spiral)
-        footnote.text = string.IsNullOrEmpty(text) ? "" : "<mark=#000000B8>" + text + "</mark>";
+        footnote.text = string.IsNullOrEmpty(text) ? "" : "<mark=#000000E6>" + text + "</mark>";
     }
 
     public void SetLine(LineTiming timing)

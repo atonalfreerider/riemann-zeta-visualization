@@ -4300,6 +4300,31 @@ model for one and an analogy for the other. The cards set this out row by row, i
 
 ![SF2](SF2-two-roads.jpg)
 
+### SG. The gap: what is still open, and what each claim would close
+
+The tour's chapter 9 ("A Wall at Seven Eighths") draws the critical strip with a claimed wall at ⅞: an AI-generated proof
+(October 2026) that no zero has real part beyond ⅞ or below ⅛, machine-checked and not yet peer reviewed. It leaves the
+band from ½ to ⅞ open: "the gap from one half to seven eighths is where the hypothesis still lives". The world
+`exp:grh:gap` (`gg.*`, [`SacksGrhGap.cs`](../../Assets/Tour/SacksGrhGap.cs)) redraws that map for the series:
+
+* **What is known.** Every zero found so far lies on the line (every zero up to height 3·10¹² has been checked), and the
+  claimed wall stands at ⅞ with its mirror at ⅛.
+* **What is open.** The gap between them has no zero found in it, and it is not yet proved empty.
+* **What a zero there would cost the primes.** If the last zero sat at real part θ, π(x) − li(x) could grow like x^θ, up to
+  slower factors. At x = 10⁸ that is about 10⁴ for θ = ½, against 10⁷ for θ = ⅞. The first zero alone, moved to
+  ¾ + 14.13i, would swing π(x) by up to about ±7 700 near 10⁸, more than Schoenfeld's whole bar of ±7 329.
+* **What each claim would close.**
+  * The note's lifts are drawn as a wall moving from ⅞ to ⅔ (its "one would stop at 2/3 a priori", read as a wall), and
+    with the rest of its argument to ½.
+  * Masullo's strip of half-width a covers the gap and its mirror at a = ⅜, and is narrowed toward 0.
+  * Whatever a claim clears turns grey: closed, if the claim holds.
+
+![SG2](SG2-what-a-zero-in-the-gap-would-cost-the-primes.jpg)
+
+![SG3](SG3-the-lifts-alone-two-thirds.jpg)
+
+![SG4](SG4-masullos-strip-narrowing.jpg)
+
 **Checks.**
 
 * **The script.** Every narrated line was checked against the note and the manuscript (page by page) and against
@@ -4310,7 +4335,7 @@ model for one and an analogy for the other. The cards set this out row by row, i
 * **The voice.** The narration was transcribed back with ElevenLabs Scribe to catch mispronunciations
   (`Tools/check_pronunciation.py`).
 
-SA–SC's pictures are drawn by `ExperimentsRenderTest` with key `_`, and SD–SF's with key `.` (`SacksGrh*.cs`).
+SA–SC's pictures are drawn by `ExperimentsRenderTest` with key `_`, SD–SF's with key `.`, and SG's with key `,` (`SacksGrh*.cs`).
 
 ## What the sections give, as algorithms
 

@@ -282,7 +282,8 @@ public partial class SacksSpiral
         bool rightIn = GtInside(GtGhostSigma, a), leftIn = GtInside(-GtGhostSigma, a);
         float missing = ghost * ((rightIn ? 0f : 1f) + (leftIn ? 0f : 1f));
         // gt.hold keeps the beam level while the camera is elsewhere, so the tip can happen on camera once it is let go
-        float tiltTo = GtDegPerDisc * missing * (1f - Mathf.Clamp01(hold)), inTo = rightIn && leftIn ? 1f : 0f;
+        // ...and keeps the ghost's two discs in the right pan, so they drop out on camera when it is let go
+        float tiltTo = GtDegPerDisc * missing * (1f - Mathf.Clamp01(hold)), inTo = (rightIn && leftIn) || hold > .5f ? 1f : 0f;
         if (!s.Primed)
         {
             s.Primed = true;

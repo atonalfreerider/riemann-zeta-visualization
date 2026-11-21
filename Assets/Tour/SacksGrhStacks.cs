@@ -431,7 +431,7 @@ public partial class SacksSpiral
         {
             // the font has no ⇒: the implication is written with →
             s.Result.Box.TextField.text = $"{s.N} × {rs} ≤ {pole}   →   N ≤ {GrhNum(s.Bound)}   (true count: {GrhNum(s.N + 1)})\n" +
-                                          "for any genus g:  N ≤ q + 1 + (2g + 1)√q   (Bombieri, 1973)";
+                                          "for any genus g:  N ≤ q + 1 + (2g + 1)√q   (Bombieri, 1973);  this curve:  q + 3√q";
             GsFit(s.Result, 14f, 44f);
         }
 

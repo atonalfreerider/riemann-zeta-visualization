@@ -62,7 +62,8 @@ public partial class SacksSpiral
     // P1: the loops in a row centred on O; the base tick's half-length, the bead, the flash's span of u, the waves' amplitude
     static readonly int[] GoLoopP = { 2, 3, 5, 7, 11, 13 };
     const float GoLoopUnits = 18f, GoLoopGap = 3f, GoTickHalf = .42f, GoBeadR = .4f, GoFlashSpan = .4f, GoWaveAmp = .55f;
-    const int GoWaveLoop = 1, GoLoopSteps = 96, GoWaveSteps = 144;
+    // the waves go round the loop of 5, the largest of the top row (the loop of 3 was too small to count them on a phone)
+    const int GoWaveLoop = 2, GoLoopSteps = 96, GoWaveSteps = 144;
     // P2: the axis, the four columns, the notes right of them, F₂(t)'s panel (its title kept left of GoFfRight)
     static readonly int[] GoCombP = { 2, 3, 5, 7 };
     static readonly float[] GoCombX = { -14f, -6f, 2f, 10f }, GoFfX = { 22f, 26f, 30f };

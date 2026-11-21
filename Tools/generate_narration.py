@@ -98,6 +98,7 @@ PRONOUNCE = [
     (re.compile(r"\bFermat"), "Fair-mah"),         # Pierre de Fermat: "fair-MAH", the t silent
     (re.compile(r"\bWeil\b"), "Vay"),               # André Weil: "vay", as mathematicians say it, never "wile"
     (re.compile(r"\bannuli\b"), "an-yoo-lie"),       # plural of annulus: "AN-yoo-lie", never "a newly"
+    (re.compile(r"\bq-th\b"), "kewth"),             # "root q-th power": "kewth", never "queue-eth"
     (re.compile(r"\bMasullo"), "Masoolo"),           # Alessandro Masullo: Italian "ma-SOOL-lo", never the Spanish "ma-SOO-yo"
     (re.compile(r"\bi t\b"), "eye tee"),           # ζ(½ + it): the letters, never the word "it"
     # the verb "to wind" (a path winds up, a coil is wound): "wined", never the wind that blows; respelled on "wine" and

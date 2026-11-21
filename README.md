@@ -73,7 +73,10 @@ from established mathematics:
 * **Masullo's road**: the primes as loops of length log p, their combs of frequencies 2πk/log p that meet only at 0, a
   test window on sizes up to T that only the primes below T can reach, and zeros seen through a strip that narrows onto the line;
 * **where they part and meet**: a maximal curve's double zero over F<sub>121</sub>, the card of what the two share, and E8's
-  eight hours under the generalized hypothesis.
+  eight hours under the generalized hypothesis;
+* **the thread**: every episode comes back to the tour's open gap between ½ and the claimed wall at ⅞, where a zero would let
+  π(x) − li(x) grow like x^β, and shows how its road would close it, with callbacks to the tour's staircase, sieve and
+  Sacks spiral, discovery four's zeros off a line, and the race on E8's hours.
 
 The first episode says aloud that "man versus machine" is the series' label, not the authors' (both are mathematicians,
 one working with an AI), and that the videos were made with Claude; every episode carries the claims' status in small
