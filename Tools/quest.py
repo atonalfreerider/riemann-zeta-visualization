@@ -28,15 +28,19 @@ PACKAGE = "com.metavirtuoso.zetaviewer"
 
 
 def adb_path():
-    """An adb.exe Python can start: on PATH, in ANDROID_HOME, or in the SDK that ships with a Unity editor."""
-    found = shutil.which("adb.exe") or shutil.which("adb")
-    if found and found.lower().endswith(".exe"):
+    """An adb binary Python can start: on PATH, in ANDROID_HOME, or in the SDK that ships with a Unity editor."""
+    adb_name = "adb.exe" if os.name == "nt" else "adb"
+    found = shutil.which(adb_name) or shutil.which("adb")
+    if found and (os.name != "nt" or found.lower().endswith(".exe")):
         return found
     candidates = []
     for root in (os.environ.get("ANDROID_HOME"), os.environ.get("ANDROID_SDK_ROOT")):
         if root:
-            candidates.append(os.path.join(root, "platform-tools", "adb.exe"))
-    candidates += sorted(glob.glob("C:/Program Files/Unity/Hub/Editor/*/Editor/Data/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb.exe"), reverse=True)
+            candidates.append(os.path.join(root, "platform-tools", adb_name))
+    if os.name == "nt":
+        candidates += sorted(glob.glob("C:/Program Files/Unity/Hub/Editor/*/Editor/Data/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb.exe"), reverse=True)
+    else:
+        candidates += sorted(glob.glob(os.path.expanduser("~/Unity/Hub/Editor/*/Editor/Data/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb")), reverse=True)
     for c in candidates:
         if os.path.exists(c):
             return c

@@ -77,3 +77,13 @@ Tools/.stt_cache.json
 
 # git worktrees made by Claude Code workflows
 /.claude/worktrees/
+# Python virtual environments & bytecode
+.venv/
+venv/
+__pycache__/
+*.pyc
+Builds/
+Build/
+Library/
+Temp/
+Logs/
