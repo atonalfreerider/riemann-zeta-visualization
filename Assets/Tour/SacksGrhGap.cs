@@ -99,16 +99,16 @@ public partial class SacksSpiral
             float gap = Mathf.Clamp01(Tw("gg.gap", 0f)), edge = Mathf.Clamp(Tw("gg.edge", .875f), .5f, 1f), ghost = Mathf.Clamp01(Tw("gg.ghost", 0f));
             float beta = Mathf.Clamp(Tw("gg.beta", .75f), .5f, 1f), exp = Mathf.Clamp01(Tw("gg.exp", 0f)), gt = Tw("gg.gt", 34.5f);
             float lift = Mathf.Clamp(Tw("gg.lift", 1f), .5f, 1f), liftv = Mathf.Clamp01(Tw("gg.liftv", 0f));
-            float closedAll = Mathf.Clamp01(Tw("gg.closed", 0f)), liftMid = Tw("gg.liftmid", 0f);
+            float closedAll = Mathf.Clamp01(Tw("gg.closed", 0f)), liftMid = Tw("gg.liftmid", 0f), verified = Tw("gg.verified", 0f);
             float a = Tw("gg.a", -1f), av = Mathf.Clamp01(Tw("gg.av", 0f));
             Camera cam = Camera.main;
             float dist = cam != null ? Vector3.Distance(cam.transform.position, GrhGapOrigin) : 100f;
             float w = Mathf.Clamp(dist * .0019f, .04f, 1.2f);
-            string sig = $"{panel:F3}|{zeros:F3}|{wall:F3}|{gap:F3}|{edge:F4}|{ghost:F3}|{beta:F3}|{exp:F3}|{lift:F4}|{liftv:F3}|{a:F4}|{av:F3}|{w:F3}|{gt:F2}|{closedAll:F3}|{liftMid:F1}";
+            string sig = $"{panel:F3}|{zeros:F3}|{wall:F3}|{gap:F3}|{edge:F4}|{ghost:F3}|{beta:F3}|{exp:F3}|{lift:F4}|{liftv:F3}|{a:F4}|{av:F3}|{w:F3}|{gt:F2}|{closedAll:F3}|{liftMid:F1}|{verified:F1}";
             if (sig != s.Sig)
             {
                 s.Sig = sig;
-                GgDraw(s, panel, zeros, wall, gap, edge, ghost, beta, exp, lift, liftv, a, av, w, gt, closedAll, liftMid);
+                GgDraw(s, panel, zeros, wall, gap, edge, ghost, beta, exp, lift, liftv, a, av, w, gt, closedAll, liftMid, verified);
             }
 
             yield return null;
@@ -120,7 +120,7 @@ public partial class SacksSpiral
         (liftv > .01f && sigma > lift + 1e-4f) || (av > .01f && a >= 0f && sigma - .5f > a + 1e-4f);
 
     void GgDraw(GgScene s, float panel, float zeros, float wall, float gap, float edge, float ghost, float beta, float exp, float lift,
-        float liftv, float a, float av, float w, float gt = 34.5f, float closedAll = 0f, float liftMid = 0f)
+        float liftv, float a, float av, float w, float gt = 34.5f, float closedAll = 0f, float liftMid = 0f, float verified = 0f)
     {
         Vector3 o = GrhGapOrigin;
         Vector3 P(float sigma, float y, float z = 0f) => o + new Vector3(GgX(sigma), y, z);
@@ -235,9 +235,12 @@ public partial class SacksSpiral
         s.Ghost.transform.position = new Vector3(P(.6875f, 0f, -.2f).x, P(beta, GgY(gt), -.2f).y - 3.4f, P(beta, 0f, -.2f).z);
         s.Ghost.TextField.alpha = ghost;
         // right of its wall, above the zeros; the ⅔ stop is named only where a line dwells on it (gg.liftmid)
-        string liftText = lift > .7f ? "Alpöge's note" : lift > .55f ? (liftMid > .5f ? "the lifts alone:  ⅔" : "Alpöge's note") : "Alpöge's note:  ½";
+        string liftText = verified > .5f
+            ? (lift > .55f ? "bound" : "proof:  ½")
+            : (lift > .7f ? "Alpöge's note" : lift > .55f ? (liftMid > .5f ? "the lifts alone:  ⅔" : "Alpöge's note") : "Alpöge's note:  ½");
         s.Lift.TextField.text = liftText;
-        s.Lift.transform.position = P(lift, GgY(51.2), -.2f) + new Vector3(.5f, 0f, 0f);
+        float liftOff = (verified > .5f && lift > .72f) ? -4.8f : .5f;
+        s.Lift.transform.position = P(lift, GgY(51.2), -.2f) + new Vector3(liftOff, 0f, 0f);
         s.Lift.TextField.alpha = liftv * (lift < .999f ? 1f : 0f);
         // the strip's label is a legend in the panel's top-left corner (following the edge, it crossed the line)
         s.Strip.TextField.alpha = av * (a >= 0f ? 1f : 0f);

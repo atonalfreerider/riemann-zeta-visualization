@@ -1736,7 +1736,8 @@ GRH_S = ["exp:grh:stacks", tw("gs.q", 49, 0), tw("gs.points", 0, 0), tw("gs.ring
          tw("gs.uturn", 0, 0), tw("gs.clock", 0, 0), tw("gs.hop", 1, 0), tw("gs.pascal", 0, 0)]
 GRH_P = ["exp:grh:spiral", tw("gp.x", 900, 0), tw("gp.dots", 0, 0), tw("gp.curve", 0, 0), tw("gp.turns", 0, 0), tw("gp.needles", 0, 0),
          tw("gp.h", 1, 0), tw("gp.hud", 0, 0), tw("gp.rh", 0, 0), tw("gp.lift", 0, 0), tw("gp.ring", 1.1, 0), tw("gp.ramp", 1, 0),
-         tw("gp.xmark", 0, 0), tw("gp.stack", 0, 0), tw("gp.main", 0, 0), tw("gp.cx", 12.5, 0), tw("gp.dim", .22, 0), tw("gp.count", 1, 0)]
+         tw("gp.xmark", 0, 0), tw("gp.stack", 0, 0), tw("gp.main", 0, 0), tw("gp.cx", 12.5, 0), tw("gp.dim", .22, 0), tw("gp.count", 1, 0),
+         tw("gp.twist", 0, 0), tw("gp.d", 7, 0), tw("gp.hour1", 0, 0)]
 GRH_O = ["exp:grh:orbits", tw("go.loops", 0, 0), tw("go.flow", 0, 0), tw("go.modes", 0, 0), tw("go.comb", 0, 0), tw("go.comma", 0, 0),
          tw("go.ff", 0, 0), tw("go.window", 0, 0), tw("go.T", 12, 0)]
 GRH_T = ["exp:grh:strip", tw("gt.strip", 0, 0), tw("gt.zeros", 0, 0), tw("gt.ghost", 0, 0), tw("gt.a", .5, 0), tw("gt.band", 0, 0),
@@ -1807,7 +1808,7 @@ GRH1 = dict(
 # the long-form worlds the recaps borrow (inits only: exp:stage has run): the path of partial sums (xz1), E8's factor
 # funnel (xs3), E8's wheel and its shells (xz5)
 PW_INIT = ["exp:vortexprep", "exp:pwinit", tw("pw.t", 1, 0), tw("pw.n", 0, 0), tw("pw.tail", 0, 0), tw("pw.marks", 0, 0),
-           tw("pw.readout", 0, 0)]
+           tw("pw.readout", 0, 0), tw("pw.sigma", .5, 0), tw("pw.miss", 0, 0)]
 FW_INIT = FUNNEL_SETUP[2:]
 E8_CLOCK = ["exp:e8wheel:66:150:15:40", "exp:hide:E8 spiral", "exp:hide:E8 impostors", "exp:hide:E8 rings"]
 E8_SHELLS = E8_CLOCK + [f"exp:e8tower:{alt(120, 92)}:attach:16", "exp:hide:E8 tower A", "exp:hide:E8 tower B", "exp:hide:E8 tower C"]
@@ -2475,4 +2476,333 @@ GRH8 = dict(
              pause=1.8),
     ])
 
-SERIES = [XS1, XS2, XS3, XS4, XS5, XZ1, XZ2, XZ3, XZ4, XZ5, XORBIT, MARBLES, TUT_PRIME, TUT_BLOCKS, TUT_E8, TUT_VORTEX, GRH1, GRH2, GRH3, GRH4, GRH5, GRH6, GRH7, GRH8]
+# ---------------------------------------------------------------------------------------------------------------
+# Consolidated Proof of RH & Dirichlet GRH (rhp1 … rhp6): built from first principles, vertical 9:16 shorts
+# Source: /home/john/Desktop/riemann-hypothesis (GRH_Proof_EN.md, reconstructed from lsernau/grh-lean)
+# ---------------------------------------------------------------------------------------------------------------
+
+PR0 = (55500, 800)
+PR_P0 = (-26, 26, -27, 30)          # P0: Quadratic-twist separation + Landau one-sided ceiling
+PR_P1 = (94, 146, -27, 29)          # P1: Behrend sphere + sparse cyclotomic places Phi_b
+PR_P2 = (214, 266, -27, 29)         # P2: Theorem B greedy coverage + Theorem 3.4 product formula
+PR_P2_BOT = (214, 266, -27, -3)     # P2 lower half: Product Formula centered large in 9:16
+PR_P3 = (334, 386, -27, 30)         # P3: Seesaw chains + comparison filter U_theta + Great Cancellation
+PR_P4 = (452, 508, -28, 28)         # P4: Independent Lean 4 verification ledger
+
+RHP_STATUS = "consolidated proof (GRH_Proof_EN · lsernau/grh-lean) · Lean 4 kernel verified (3 standard axioms) · human review ongoing"
+GRH_PR = ["exp:grh:proof", tw("pr.sep", 0, 0), tw("pr.twist", 0, 0), tw("pr.rogue", 0, 0), tw("pr.landau", 0, 0),
+          tw("pr.ceil", 0, 0), tw("pr.roguewave", 0, 0), tw("pr.sphere", 0, 0), tw("pr.pts", 0, 0), tw("pr.chord", 0, 0),
+          tw("pr.places", 0, 0), tw("pr.rot", 0, 0), tw("pr.cover", 0, 0), tw("pr.steps", 0, 0), tw("pr.prod", 0, 0),
+          tw("pr.seesaw", 0, 0), tw("pr.filter", 0, 0), tw("pr.cancel", 0, 0), tw("pr.verify", 0, 0)]
+
+# ---- rhp1: First principles — primes on Sacks spiral, assembling ζ(s), drifting σ off ½ misses the zero ----
+RHP1 = dict(
+    id="rhp1", title="How Zeta Misses Zero", subtitle="building the zeta curve from first principles — and why ½ is the key",
+    setup=GRH_STAGE + GRH_P + PW_INIT + GRH_W + GRH_G + E8_CLOCK + [tw("gp.x", 1, 0), tw("gp.dim", .08, 0), tw("gp.count", 0, 0)],
+    lines=[
+        dict(text="A consolidated Lean-verified proof of the Riemann Hypothesis is now public. Before we open its engine, let's build the "
+                  "question from scratch, starting with the primes on the Sacks spiral: every number n sits at distance root n from the "
+                  "centre, one full turn per square, with every prime lit in gold.",
+             camera=G(GP0, P_100), footnote=RHP_STATUS,
+             actions=["exp:snap", at("2.8", tw("gp.curve", 1, 1)), at("2.8", tw("gp.dots", 1, 1)), at("2.8", tw("gp.xmark", 1, 1)),
+                      at("spiral", tw("gp.x", 100, "{spiral~gold}", "linear")), at("turn", tw("gp.turns", 1, 1.2)),
+                      at("gold", "exp:pulse:GRH spiral dots:1.4"),
+                      say("the primes, on the Sacks spiral", "n at distance √n, angle 2π√n;  primes gold, prime powers orange")]),
+        dict(text="How do you measure how evenly those gold dots are spread? You build the Riemann zeta function out of arrows, one for every "
+                  "counting number. Arrow one has length one. Arrow two has length one over the square root of two, turned by the "
+                  "height t times log two. Arrow three is one over root three, turned to t times log three.",
+             camera=PC(at="11,-6.5,0", fit="44,26", rise=RISE, tall=dict(at="11,-6,0", fit="26.7,47.4")),
+             actions=["exp:snap", tw("pw.readout", 1, .6), tw("pw.marks", 1, .6), tw("pw.t", 1, 0),
+                      at("one#2", tw("pw.n", 1, 1.0)), at("two#1", tw("pw.n", 2, 1.6)), at("three#1", tw("pw.n", 3, 1.6)),
+                      say("assembling ζ(s) = Σ n<sup><size=140%>−s</size></sup>", "arrow n:  length n<sup><size=140%>−σ</size></sup>,  turned by t · log n")]),
+        dict(text="Keep adding arrows, four, five, six, seven, eight, and turn the dial t up. The chain winds tighter, and one orange tail "
+                  "stands in for the infinitely many arrows left over. At t equal to fourteen point one three, with the exponent sigma "
+                  "locked at one half, the tip lands dead on zero.",
+             camera=PC(at="11.5,-17.5,0>5,0,0", fit="114.7,64.5>26,46", span=6, hold="{turn}", rise=RISE,
+                       tall=dict(at="11.5,-18,0>4,0,0", fit="41.6,74>24,42.5")),
+             actions=[tw("pw.marks", 0, .6), at("four", tw("pw.n", 8, "{four~turn}", "linear")),
+                      at("turn", tw("pw.n", 1000, 1.5)), at("turn", tw("pw.t", 14.134725, "{turn~lands}", "geo")),
+                      at("tail", tw("pw.tail", 1, 1.2)), at("lands", tw("pw.miss", 1, .8)),
+                      say("at σ = ½, t = 14.13", "the chain balances — tip hits zero dead on")]),
+        dict(text="Now watch what happens if you drift the exponent sigma away from one half. Push sigma up to zero point seven five: every "
+                  "later arrow shrinks faster, the first few arrows overpower the rest, and the tip pulls right off zero. Pull sigma "
+                  "down to zero point three zero, and the later arrows grow too strong — it misses zero the other way.",
+             camera=PC(at="4,0,0", fit="32,56", rise=RISE, tall=dict(at="4,0,0", fit="28,50")),
+             actions=[at("push", tw("pw.sigma", .75, "{push~pulls}")),
+                      at("pull", tw("pw.sigma", .30, "{pull~misses}")),
+                      say("drifting σ away from ½", "σ > ½:  early arrows dominate   ·   σ < ½:  later arrows dominate")]),
+        dict(text="Stand the plane up on the t axis and trace the curve of zeta as t climbs. At sigma equal to one half, the gold curve "
+                  "threads straight through the pole at every zero. Drift sigma off one half, and the whole curve shifts sideways in "
+                  "red — missing the pole completely.",
+             camera=PC(at="4,0,0>0,0,16", fit="28,50>88,156", el="89.5>28", az=-90, spin=3, span=6, rise=RISE,
+                       tall=dict(at="4,0,0>0,0,16", fit="28,50>88,156")),
+             actions=[tw("pw.miss", 0, .4), tw("pw.sigma", .5, .8), at("stand", tw("pw.rise", 1, 2.0)),
+                      at("stand", tw("pw.curve", 1, 1.5)), at("trace", tw("pw.t", 32, "{trace~drift}", "linear")),
+                      at("drift", tw("pw.sigma", .75, 2.4)),
+                      say("the zeta curve in 3D", "at σ = ½:  threads the pole   ·   at σ ≠ ½:  swings clear of zero")]),
+        dict(text="Riemann's functional equation mirrors every zero across the one-half line: a zero at s forces a mirror zero at one minus s. "
+                  "So proving no zero sits to the right of one half automatically locks every zero onto the critical line.",
+             camera=G(GG0, G_ALL),
+             actions=["exp:snap", tw("pw.readout", 0, 0), tw("gg.gt", 14.1347, 0)] + GG_ON + [at("mirrors", tw("gg.ghost", 1, 1.2)),
+                      say("Proposition 1.3:  mirror symmetry", "no zeros for Re s > ½  →  every nontrivial zero sits on Re s = ½")]),
+        dict(text="And why does it matter for the primes? Move one zero off the line and its wave blows up the prime count across the Sacks "
+                  "spiral and across all eight gold hours of E8's clock. In the next part, we see the first big trick of the proof: "
+                  "the one-sided trap.",
+             camera=TOP(WHEEL5),
+             actions=["exp:snap", "exp:show:E8 rings", "exp:show:E8 spiral", "exp:e8walk:{move~hours}",
+                      at("eight", "exp:mute:E8 spiral:1.0"), at("hours", "exp:e8hl:7:spokein"), at("hours", "exp:e8hl:37"), at("hours", "exp:e8hl:67"),
+                      say("what ½ buys the primes", "guaranteed square-root error bars on the Sacks spiral and E8's 8 gold hours")],
+             pause=1.4),
+    ])
+
+# ---- rhp2: §2 Analytic Reduction — Quadratic Twist on Sacks Spiral & Landau's One-Sided Trap ----
+RHP2 = dict(
+    id="rhp2", title="The One-Sided Trap", subtitle="quadratic twists on the Sacks spiral and Landau's lemma (§2)",
+    setup=GRH_STAGE + GRH_P + GRH_PR + GRH_G + [tw("gp.x", 100, 0), tw("gp.h", .32, 0), tw("gp.ramp", 0, 0), tw("gp.dim", .08, 0), tw("gp.count", 0, 0)],
+    lines=[
+        dict(text="To prove every zero sits on the one-half line, you might think you have to bound the primes' wobble from both above and "
+                  "below. Section two of the consolidated proof starts with a surprise: a one-sided ceiling is enough.",
+             camera=G(GP0, P_100, el=50), footnote=RHP_STATUS,
+             actions=["exp:snap", at("2.5", tw("gp.curve", 1, 1)), at("2.5", tw("gp.dots", 1, 1)), at("2.5", tw("gp.needles", 1, 1.4)),
+                      say("§2:  the analytic reduction", "a one-sided upper bound on the primes kills every zero right of ½")]),
+        dict(text="Start with the prime powers on the Sacks spiral, each carrying a needle log p tall. Now twist them by a quadratic character "
+                  "chi K, multiplying every needle by one minus chi K of n. Half the primes split and drop to zero; the inert primes "
+                  "glow cyan and double in height.",
+             camera=G(GP0, P_100, el="50>40", span=5),
+             actions=[at("twist", tw("gp.d", 7, 0)), at("twist", tw("gp.twist", 1, "{twist~double}")),
+                      at("split", call("grh", "spiral/n=11", -.6, .8, "split:  1 − (+1) = 0", frac=.13, col=BLUE)),
+                      at("inert", call("grh", "spiral/needle=5", .6, -.8, "inert:  1 − (−1) = 2", frac=.13, col=CYAN)),
+                      say("the quadratic twist on the Sacks spiral", "λ<sub>d</sub>(n) = Λ(n)(1 − χ<sub>K</sub>(n)):  split silenced, inert doubled")]),
+        dict(text="Next, filter to one residue class mod q naught — like isolating hour one on E8's clock right here on the spiral. "
+                  "Reweight each surviving needle by one over n minus one over y, subtract its smooth trend, and you get the remainder "
+                  "R sub q naught of y.",
+             camera=G(GP0, P_100, el=45),
+             actions=["exp:uncall", at("filter", tw("gp.hour1", 1, "{filter~spiral}")),
+                      at("reweight", tw("gp.ramp", 1, "{reweight~trend}")),
+                      say("congruence filter + remainder R<sub>q</sub>(y)", "only n ≡ 1 (mod q), like E8's hour 1, weighted by (1/n − 1/y)<sub>+</sub>")]),
+        dict(text="Why twist by chi K at all? Because the Laplace transform of this remainder puts zeros of our L-functions and zeros of their "
+                  "twists with opposite signs. If a twist zero landed on the exact same spot as a rogue zero, they could cancel and hide it.",
+             camera=G(PR0, PR_P0),
+             actions=["exp:snap", tw("pr.sep", 1, 1.0), at("opposite", tw("pr.rogue", 1, 1.2)),
+                      say("Theorem 2.1:  Mellin pole structure", "residue at ρ counts  ord<sub>ρ</sub> E<sub>ψ</sub> − ord<sub>ρ</sub> E<sub>ψχK</sub>")]),
+        dict(text="Lemma two point two breaks that disguise. Using a large-sieve zero-density estimate, the proof picks a prime d so that no "
+                  "cyan twist zero sits anywhere inside the target box. Any rogue gold zero right of beta stands completely exposed.",
+             camera=G(PR0, PR_P0),
+             actions=[at("picks", tw("pr.twist", 1, "{picks~exposed}")),
+                      say("Lemma 2.2(1):  quadratic-twist separation", "large sieve picks d with zero twist zeros in [β, 1] × [−T, T]")]),
+        dict(text="Now Landau's one-sided lemma snaps the trap shut. Because the remainder minus a ceiling y to the beta minus one stays "
+                  "non-negative, its Laplace integral cannot hide a pole to the right of beta. A single rogue wave would eventually "
+                  "punch right through the lid — contradiction.",
+             camera=G(PR0, PR_P0),
+             actions=[at("snaps", tw("pr.landau", 1, 1.2)), at("ceiling", tw("pr.ceil", 1, 1.4)),
+                      at("punch", tw("pr.roguewave", 1, "{punch~contradiction}")),
+                      say("Theorem 2.3:  one-sided zero-free criterion", "R<sub>q</sub>(y) ≤ y<sup><size=140%>β − 1</size></sup>  →  L(ρ, ψ) ≠ 0 for Re ρ > β")]),
+        dict(text="So the entire Generalized Riemann Hypothesis boils down to one one-sided inequality: show R sub q naught of y never exceeds "
+                  "y to the minus one half plus epsilon. Next, we enter the geometric arena where the proof builds that ceiling.",
+             camera=G(GG0, G_ALL),
+             actions=["exp:snap", tw("gg.verified", 1, 0)] + GG_ON + [tw("gg.exp", 1, 1), at("boils", tw("gg.lift", .875, 0)),
+                      at("boils", tw("gg.liftv", 1, .6)), at("minus", tw("gg.lift", .5, "{minus~next}")),
+                      say("the target inequality", "prove R<sub>q</sub>(y) ≤ y<sup><size=140%>−½ + ε</size></sup>  →  closes the gap to ½")],
+             pause=1.4),
+    ])
+
+# ---- rhp3: §3 The Arena — Cyclotomic CM Fields (E8 clock), Behrend Sphere, Twisted-Lattice Product Formula ----
+RHP3 = dict(
+    id="rhp3", title="The Behrend Sphere & Twisted Lattices", subtitle="cyclotomic CM fields, three-term-free sets, and the product formula (§3)",
+    setup=GRH_STAGE + E8_CLOCK + GRH_PR + GRH_P + [tw("gp.x", 100, 0), tw("gp.dim", .08, 0)],
+    lines=[
+        dict(text="How do you force a one-sided square-root bound on prime numbers? Section three of the proof moves the problem into a "
+                  "vast geometric arena: cyclotomic C M fields, a high-dimensional sphere, and a twisted lattice.",
+             camera=TOP(WHEEL5), footnote=RHP_STATUS,
+             actions=["exp:snap", "exp:show:E8 rings", at("section", "exp:e8walk:{section~arena}"),
+                      say("§3:  the arithmetic arena", "roots of unity, sphere packing, and adelic heights")]),
+        dict(text="Remember E8's clock of thirty hours, where roots of unity turn a wheel and the eight gold hours are the numbers coprime to "
+                  "thirty. The proof builds a giant version of that clock: a cyclotomic C M field E equals K adjoin zeta sub q one, "
+                  "whose symmetries form a huge clock of infinite places called Phi.",
+             camera=TOP(WHEEL5),
+             actions=["exp:show:E8 spiral", at("gold", "exp:mute:E8 spiral:1.0"), at("gold", "exp:e8hl:7:spokein"),
+                      at("gold", "exp:e8hl:13:spokein"), at("gold", "exp:e8hl:19:spokein"),
+                      say("E = K(ζ<sub>q1</sub>):  a giant cyclotomic clock", "Gal(E/K) = (Z/q<sub>1</sub>Z)<sup>×</sup> acts on f = φ(q<sub>1</sub>) infinite places Φ")]),
+        dict(text="Inside that giant clock, the proof needs a special subset of places, Phi sub b, that never contains three places in a "
+                  "geometric progression under powers of a prime. To construct it, Theorem three point one borrows Felix Behrend's "
+                  "classic sphere trick from nineteen forty-six.",
+             camera=G(PR0, PR_P1),
+             actions=["exp:snap", tw("pr.sphere", 1, 1.2), tw("pr.rot", 0, 0), tw("pr.rot", 4.5, "{inside~end}", "linear"),
+                      at("sphere", tw("pr.pts", 1, "{sphere~end}")),
+                      say("Theorem 3.1:  Behrend's sphere construction", "pigeonhole a dense shell of lattice vectors with fixed squared norm")]),
+        dict(text="Pack lattice points onto a sphere in high dimension. Because a sphere is strictly curved, any straight line can pierce it "
+                  "in at most two points — the midpoint always falls strictly inside the shell. So no three points on the sphere can "
+                  "ever form an arithmetic progression.",
+             camera=G(PR0, PR_P1),
+             actions=[tw("pr.rot", 9.0, "{pack~end}", "linear"), at("straight", tw("pr.chord", 1, 1.4)),
+                      say("strict convexity blocks 3-term progressions", "if 2v = u + w on a sphere, then u = v = w")]),
+        dict(text="Reading those sphere coordinates as digits maps them into the clock of infinite places, giving the gold sparse set Phi sub b. "
+                  "Every gold place gets a tall weight b, while every other place gets a tiny weight a over x one. Later, that exact "
+                  "three-term-free spacing will save the proof from Frobenius collisions.",
+             camera=G(PR0, PR_P1),
+             actions=[tw("pr.rot", 12.5, "{reading~end}", "linear"), at("clock", tw("pr.places", 1, "{clock~tiny}")),
+                      say("sparse places Φ<sub>b</sub> and weight κ(τ)", "κ(τ) = b on Φ<sub>b</sub>,  a/x<sub>1</sub> elsewhere;  blocks 3-step Frobenius collisions")]),
+        dict(text="Finally, Theorem three point four installs the engine that turns geometry into an inequality: the twisted-lattice product "
+                  "formula. For any nonzero rational number, its ordinary size times all its p-adic sizes equals one — so its log sizes "
+                  "sum to zero.",
+             camera=G(PR0, PR_P2_BOT),
+             actions=["exp:snap", tw("pr.prod", 1, 1.5),
+                      say("Theorem 3.4:  twisted-lattice product formula", "log|q| + Σ<sub>p</sub> log|q|<sub>p</sub> = 0  →  global height inequality")]),
+        dict(text="Apply that to the Gram determinant of a basis of modular forms twisted by characters xi, and you get one master balance: "
+                  "covolume plus twice the index plus completion and volume heights is always at least zero. In the next two parts, "
+                  "Theorems A, B, and C feed that balance — and make its biggest term vanish.",
+             camera=G(PR0, PR_P2_BOT),
+             actions=[say("0 ≤ cov(y) + 2·ind(y) + n′(b<sub>short</sub> + b<sub>denom</sub>) + b<sub>vol</sub>", "next:  Theorems A, B, and C feed this balance")],
+             pause=1.4),
+    ])
+
+# ---- rhp4: §§5–6 Theorems A & B — E8 Theta Shells, Seesaw Ceiling, Stepanov Divisors, Wolsey Greedy Coverage ----
+RHP4 = dict(
+    id="rhp4", title="The Seesaw Ceiling & Greedy Cover", subtitle="Theorems A and B: lifting forms and covering the target space (§§5–6)",
+    setup=GRH_STAGE + E8_SHELLS + GRH_S + GRH_PR + [tw("gs.chain", 0, 0), tw("gs.links", 0, 0)],
+    lines=[
+        dict(text="To feed the twisted-lattice product formula, the consolidated proof rests on three massive arithmetic pillars: Theorems A, "
+                  "B, and C. Let's look at the first two — an upper ceiling built by a seesaw, and a greedy cover that fills almost "
+                  "the whole target space.",
+             camera=C(at="36300,0,0>36300,-8.8,16", fit="30,53>52,92.4", el="89.5>34", az=-90, spin=0, span=5, rise=RISE,
+                      tall=dict(at="36300,0,0>36300,-8.8,16", fit="30,53>52,92.4")), footnote=RHP_STATUS,
+             actions=["exp:snap", "exp:show:E8 rings", at("pillars", "exp:reveal:E8 tower A:{pillars~seesaw}"),
+                      say("Theorems A & B (§§5–6)", "theta lifts on unitary groups, grounded in lattice shells like E8")]),
+        dict(text="Think of E8's shells: counting lattice vectors at each distance produces a theta function, a modular form packed with "
+                  "number-theoretic data. Theorem A works with algebraic modular forms on a chain of m unitary groups, where the chain "
+                  "length m is about the square root of x.",
+             camera=G(GS0, S_LINKS_LOW, S_LINKS, el=60, span=5, hold="{chain}"),
+             actions=["exp:snap", tw("gs.chain", 1, 1.0), tw("gs.links", 2, 1.8), at("chain", tw("gs.links", 8, "{chain~end}", "linear")),
+                      say("Theorem A:  chain of m ≈ √x lifts", "X<sub>0</sub> → X<sub>1</sub> → … → X<sub>m</sub>:  totally definite unitary groups")]),
+        dict(text="The key bridge is Theorem five point three, the iterated seesaw identity. Instead of measuring a difficult lift on the "
+                  "indefinite target chain Y naught through Y m, the seesaw flips the integral onto the compact source chain X naught "
+                  "through X m, where every piece is finite and computable.",
+             camera=G(PR0, PR_P3),
+             actions=["exp:snap", tw("pr.seesaw", 1, "{key~computable}"),
+                      say("Theorem 5.3:  iterated seesaw identity", "Θ<sub>θ</sub>(Pφ) = c<sub>ss</sub> · Θ<sub>θ,Ψ</sub>(φ):  flips indefinite to definite")]),
+        dict(text="To keep the p-adic denominators tiny along that chain, Section five combines two precision tools: C M formal-group "
+                  "derivative divisibility with twelve-copy sharpness, and Stepanov's finite-field polynomial trick upgraded via "
+                  "Schur-Pieri elementary divisors.",
+             camera=G(GS0, S_STACKS, el=70),
+             actions=["exp:snap", tw("gs.q", 49, 0), tw("gs.points", 1, .8), at("stepanovs", tw("gs.rings", 7, "{stepanovs~end}")),
+                      say("Props 5.1–5.2 & Thm 5.4:  p-adic integrality", "CM formal-group jets + Stepanov–Schur–Pieri elementary divisors")]),
+        dict(text="Out drops Theorem A: short integral source forms span the whole source space, and their images in the target carry an "
+                  "upper height ceiling of M minus m times rem plus a small error L — where rem is the prime remainder we want to bound.",
+             camera=G(PR0, PR_P3),
+             actions=["exp:snap", tw("pr.seesaw", 1, 0), tw("pr.cancel", 1.0, 0), at("ceiling", tw("pr.cancel", 2.0, 1.4)),
+                      say("Theorem A:  the upper ceiling", "|Θ<sub>1</sub>(P<sub>s</sub>φ)|² ≤ exp(M − m·rem + L)  with small index")]),
+        dict(text="Now Theorem B asks a coverage question: how many group translates of those short source images do we need to fill the "
+                  "huge target space V sub Y? Using Petersson unfolding, a global Kloosterman-Poisson large sieve, and Wolsey's greedy "
+                  "algorithm, each translate cuts the uncovered space by forty percent.",
+             camera=G(PR0, PR_P2),
+             actions=["exp:snap", tw("pr.cover", 1, 1.0), at("each", tw("pr.steps", 8, "{each~end}", "linear")),
+                      say("Theorem B (§6):  spectral greedy covering", "Petersson + Kloosterman large sieve + Wolsey greedy algorithm")]),
+        dict(text="In only logarithmically many steps, those translates cover all but a tiny four over b squared sliver of the target space. "
+                  "We now have a nearly full basis with a sharp ceiling. Next: Theorem C builds the matching floor — and cancels M.",
+             camera=G(PR0, PR_P2),
+             actions=[tw("pr.prod", 1, 1.2),
+                      say("covered ≥ (1 − 4/b²) d<sub>T</sub>", "a tiny red sliver left — ready for Theorem C and the cancellation")],
+             pause=1.4),
+    ])
+
+# ---- rhp5: §§7 & 4 Theorem C & The Great Cancellation ----
+RHP5 = dict(
+    id="rhp5", title="The Great Cancellation", subtitle="Theorem C, Selmer descent, and closing the gap to ½ (§7 & §4)",
+    setup=GRH_STAGE + GRH_PR + GRH_G + GRH_P + [tw("gp.x", 100, 0), tw("gp.dim", .08, 0)],
+    lines=[
+        dict(text="Theorems A and B gave us a nearly full basis of target forms sitting under an upper ceiling: M minus m times the prime "
+                  "remainder. To trap that remainder, Theorem C must prove a matching lower floor on the exact same space.",
+             camera=G(PR0, PR_P3), footnote=RHP_STATUS,
+             actions=["exp:snap", at("2.5", tw("pr.seesaw", 1, .8)), at("floor", tw("pr.cancel", 1, 1.4)),
+                      say("Theorem C (§7):  the lower floor", "any long basis of integral forms satisfies  d<sub>T</sub>(M − 3L) ≤ c + 2δ")]),
+        dict(text="First, Theorem seven point one fills the tiny four over b squared uncovered sliver with auxiliary forms, and uses the "
+                  "Siegel-Weil exchange identity to factor the giant m-step chain determinant into a product of single-step lifts.",
+             camera=G(PR0, PR_P3),
+             actions=[at("factor", tw("pr.seesaw", 1, 1.0)),
+                      say("Theorem 7.1:  chain-determinant factorization", "Siegel–Weil splits Z<sub>ch</sub>(1)/Z<sub>ch</sub>(θ) into m single-step ratios")]),
+        dict(text="One danger lurks at every step: false lifts — phantom forms that share the same Hecke eigenvalues as real lifts and could "
+                  "wreck the inner products. Theorem seven point two builds a comparison operator U sub theta that is automatically "
+                  "orthogonal to every false lift, filtering them clean out.",
+             camera=G(PR0, PR_P3),
+             actions=[at("comparison", tw("pr.filter", 1, "{comparison~out}")),
+                      say("Theorem 7.2:  comparison operator U<sub>θ</sub>", "automatically orthogonal to all red false lifts on the true image")]),
+        dict(text="Next, Theorems seven point four and seven point five clear the projection denominators using Ribet and Taylor-Wiles "
+                  "congruences, anticyclotomic Selmer descent, and Kisin modules. Here is where Behrend's three-term-free sphere pays "
+                  "off: it breaks long Frobenius collisions and caps the local crystalline defect.",
+             camera=G(PR0, PR_P1),
+             actions=["exp:snap", tw("pr.sphere", 1, .8), tw("pr.pts", 1, .8), tw("pr.chord", 1, 1.0), tw("pr.places", 1, 1.0),
+                      tw("pr.rot", 0, 0), tw("pr.rot", 6.0, "{next~end}", "linear"),
+                      say("Thms 7.4–7.5:  Ribet/TW + Selmer + Kisin", "Behrend sparsity stops 3-step Frobenius collisions in Kisin modules")]),
+        dict(text="That completes Theorem C: the floor is d sub T times M minus three L. Now plug Theorem C's floor and Theorems A and B's "
+                  "ceiling into the product formula side by side. Watch the giant main height term d sub T times M.",
+             camera=G(PR0, PR_P3),
+             actions=["exp:snap", tw("pr.seesaw", 1, 0), tw("pr.filter", 0, 0), tw("pr.cancel", 1, 0),
+                      at("ceiling", tw("pr.cancel", 2, "{ceiling~side}")),
+                      say("Theorem 4.2:  floor meets ceiling", "d<sub>T</sub>(M − 3L)  ≤  d<sub>T</sub>(M + L) − n·m·rem + 2d<sub>T</sub>I<sub>0</sub>")]),
+        dict(text="It cancels identically on both sides! The colossal height vanishes completely, leaving the master inequality: m times rem "
+                  "is at most f times a times log b to the fifth. Because the chain length m is square root of x, dividing by m hands "
+                  "us the square-root bound: R sub q naught of y is at most y to the minus one half plus epsilon.",
+             camera=G(PR0, PR_P3),
+             actions=[at("cancels", tw("pr.cancel", 3, "{cancels~completely}")),
+                      at("leaving", tw("pr.cancel", 4, "{leaving~bound}")),
+                      say("THE GREAT CANCELLATION", "d<sub>T</sub>M cancels identically  →  m·rem ≤ f a log<sup>5</sup> b  →  R<sub>q</sub>(y) ≤ y<sup>−½+ε</sup>")]),
+        dict(text="Feed that one-sided square-root ceiling back into Landau's trap from part two, and the entire gap between one half and "
+                  "one sweeps shut — proving both the Riemann Hypothesis and Dirichlet's Generalized Riemann Hypothesis.",
+             camera=G(GG0, G_ALL),
+             actions=["exp:snap", tw("gg.verified", 1, 0)] + GG_ON + [tw("gg.exp", 1, 1), tw("gg.lift", .875, 0), tw("gg.liftv", 1, .6),
+                      at("sweeps", tw("gg.lift", .5, "{sweeps~proving}")),
+                      say("Theorems 1.1 & 1.2 closed", "every nontrivial zero of ζ(s) and every Dirichlet L(s, χ) has Re s = ½")],
+             pause=1.4),
+    ])
+
+# ---- rhp6: Verification Status, Honest Disclosure & Payoff on Sacks Spiral + E8's 8 Gold Hours ----
+RHP6 = dict(
+    id="rhp6", title="Verified by Machine, Read by Humans", subtitle="independent Lean 4 kernel replays and what GRH locks in for the primes",
+    setup=GRH_STAGE + GRH_PR + GRH_W + GRH_P + E8_CLOCK + [tw("gp.x", 900, 0), tw("gp.dim", .08, 0), tw("gp.count", 0, 0)],
+    lines=[
+        dict(text="Whenever someone claims a proof of the Riemann Hypothesis, the first question is always the same: has anyone checked it? "
+                  "Here is the exact ledger of what is verified today, and what is still open to human review.",
+             camera=G(PR0, PR_P4), footnote=RHP_STATUS,
+             actions=["exp:snap", at("2.4", tw("pr.verify", 1, 1.2)),
+                      say("what is actually verified?", "two independent Lean 4 kernel replays, zero custom axioms")]),
+        dict(text="Levent Alpöge and Claude's original November twentieth Lean export spanned over a hundred seventy-five thousand files and "
+                  "one point four seven million declarations. Replay A ran the independent con-leche kernel comparator across thirty-two "
+                  "cores in fourteen minutes and fifteen seconds: exit zero, verified.",
+             camera=G(PR0, PR_P4),
+             actions=[at("replay", tw("pr.verify", 2, "{replay~verified}")),
+                      say("Replay A:  con-leche --compare", "1,468,418 declarations checked in 14m 15s · 44.6 GiB RAM · exit 0")]),
+        dict(text="Then came the human-readable refactoring, grh-lean: compressed down to eight hundred three files and three hundred "
+                  "thousand lines. Replay B built every single module from source in twenty-seven minutes and replayed it through "
+                  "leanchecker Main: exit zero again.",
+             camera=G(PR0, PR_P4),
+             actions=[at("eight", tw("pr.verify", 3, 1.2)), at("replay", tw("pr.verify", 4, "{replay~again}")),
+                      say("Replay B:  full from-source build", "803 .lean modules · lake build 27m 31s · leanchecker Main exit 0")]),
+        dict(text="An axiom audit confirms all five main theorems depend strictly on Lean's three standard axioms — propext, Classical "
+                  "choice, and Quot sound — with zero sorries and zero custom axioms. Still, an honest note: the natural-language "
+                  "exposition is AI-generated, and full human mathematical refereeing is ongoing.",
+             camera=G(PR0, PR_P4),
+             actions=[at("axiom", tw("pr.verify", 5, 1.2)), at("honest", tw("pr.verify", 6, "{honest~end}")),
+                      say("3 standard axioms · transparent status", "Lean kernel verified;  human peer review of the exposition is ongoing")]),
+        dict(text="If the formal statement and proof hold up to scrutiny, what do they lock in for the primes? Back on the Sacks spiral, "
+                  "the primes can never drift farther than square-root size from Gauss's smooth curve — at a hundred million, inside "
+                  "plus or minus seven thousand three hundred, where the true miss is just seven hundred fifty-four.",
+             camera=G(GW0, W_SCHOEN),
+             actions=["exp:snap", tw("gw.schoen", 1, 1.0), tw("gw.schoenx", 7.9, 0),
+                      at("what", tw("gw.schoenx", 18.42, "{what~hundred}")),
+                      say("what RH locks in for the primes", "π(x) within √x log x / 8π of li(x):  at 10<sup>8</sup>, miss −754 vs bar ±7 329")]),
+        dict(text="And because the proof establishes the full Generalized Riemann Hypothesis for every Dirichlet L-function, that same "
+                  "square-root guarantee holds separately on every one of E8's eight gold hours — where every prime past five lives "
+                  "and races to infinity.",
+             camera=G(GW0, W_HOURS),
+             actions=["exp:snap", tw("gw.hours", 1, 1.0), tw("gw.hoursx", 6.9, 0),
+                      at("proof", tw("gw.hoursx", 18.42, "{proof~infinity}")),
+                      say("what GRH locks in on E8's clock", "square-root error bars on all 8 gold hours mod 30:  1, 7, 11, 13, 17, 19, 23, 29")]),
+        dict(text="From a single chain of arrows that misses zero off one half, through the Sacks spiral, E8's clock, Behrend's sphere, and "
+                  "the great cancellation — one hundred sixty-seven years after Riemann's paper, the critical line stands at center "
+                  "stage. Explore the whole machine yourself.",
+             camera="home_orbit", footnote=RHP_STATUS,
+             actions=["exp:home:240:line", say("Re s = ½", "from first principles to the consolidated proof — explore the machine"), "exp:snap"],
+             pause=1.8),
+    ])
+
+SERIES = [XS1, XS2, XS3, XS4, XS5, XZ1, XZ2, XZ3, XZ4, XZ5, XORBIT, MARBLES, TUT_PRIME, TUT_BLOCKS, TUT_E8, TUT_VORTEX, GRH1, GRH2, GRH3, GRH4, GRH5, GRH6, GRH7, GRH8, RHP1, RHP2, RHP3, RHP4, RHP5, RHP6]

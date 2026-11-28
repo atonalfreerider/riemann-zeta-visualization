@@ -89,10 +89,11 @@ public partial class SacksSpiral
         // what each mesh was last built for (quantized parameters)
         public (int x, int w) PathSig = (-1, -1);
         public (int k, int lift, int ring, int w) TurnSig = (-1, -1, -1, -1);
-        public (int x, int grow, int h, int w, int ramp) NeedleSig = (-1, -1, -1, -1, -1);
+        public (int x, int grow, int h, int w, int ramp, int tw, int d, int h1) NeedleSig = (-1, -1, -1, -1, -1, -1, -1, -1);
         public (int x, int grow, int h, int w, int ramp, int stack, int main, int cx) SumSig = (-1, -1, -1, -1, -1, -1, -1, -1);
         public (int x, int w) MarkSig = (-1, -1);
         public int DotSig = -1, CountSig = -1, SumTextX = -1, XTextX = -1;
+        public int TwistSig = -1;
         public Vector3 NotePos;
         public float NoteMargin;
         // the corner readout
@@ -298,6 +299,8 @@ public partial class SacksSpiral
         float ramp = Mathf.Clamp01(Tw("gp.ramp", 1f)), xmark = Mathf.Clamp01(Tw("gp.xmark", 0f)), stack = Mathf.Clamp01(Tw("gp.stack", 0f));
         float mainCol = Mathf.Clamp01(Tw("gp.main", 0f)), cx = Tw("gp.cx", 12.5f), dim = Mathf.Clamp01(Tw("gp.dim", .22f));
         float countA = Mathf.Clamp01(Tw("gp.count", 1f));
+        float twist = Mathf.Clamp01(Tw("gp.twist", 0f)), hour1 = Mathf.Clamp01(Tw("gp.hour1", 0f));
+        int twistD = Mathf.Max(3, Mathf.RoundToInt(Tw("gp.d", 7f)));
         dots = Mathf.Clamp01(dots);
         curve = Mathf.Clamp01(curve);
         turns = Mathf.Clamp01(turns);
@@ -371,15 +374,25 @@ public partial class SacksSpiral
             s.Note.transform.position = note;
         }
 
-        // the numbers past X dim
+        // the numbers past X dim; quadratic twist (gp.twist) and E8 hour-1 filter (gp.hour1) recolour primes live
+        int twistSig = Mathf.RoundToInt(twist * 256f) * 1024 + twistD * 16 + Mathf.RoundToInt(hour1 * 15f);
         int dimSig = lit * 1024 + Mathf.RoundToInt(dim * 1000f);
-        if (dimSig != s.DotSig)
+        if (dimSig != s.DotSig || twistSig != s.TwistSig)
         {
             s.DotSig = dimSig;
+            s.TwistSig = twistSig;
             for (int n = 1; n <= GpMax; n++)
             {
                 Color c = s.DotBase[n - 1];
-                if (n > lit) c.a = dim;
+                if (twist > .001f && s.Lam[n] > 0)
+                {
+                    int leg = GpLegendre(n, twistD);
+                    if (leg == 1) c = Color.Lerp(c, new Color(.35f, .42f, .58f, .35f), twist);
+                    else if (leg == -1) c = Color.Lerp(c, GrhCyan, .55f * twist);
+                }
+                if (hour1 > .001f && n > 1 && n % 30 != 1)
+                    c.a *= Mathf.Lerp(1f, .16f, hour1);
+                if (n > lit) c.a *= dim;
                 int v = (n - 1) * 6;
                 for (int j = 0; j < 6; j++) s.DotCols[v + j] = c;
             }
@@ -404,11 +417,11 @@ public partial class SacksSpiral
         }
 
         int rampQ = Mathf.RoundToInt(ramp * 4096f);
-        var needleSig = (xq, Mathf.RoundToInt(grow * 4096f), Mathf.RoundToInt(h * 1024f), nq, rampQ);
+        var needleSig = (xq, Mathf.RoundToInt(grow * 4096f), Mathf.RoundToInt(h * 1024f), nq, rampQ, Mathf.RoundToInt(twist * 256f), twistD, Mathf.RoundToInt(hour1 * 256f));
         if (needleSig != s.NeedleSig)
         {
             s.NeedleSig = needleSig;
-            GpBuildNeedles(s, X, grow, h, ramp, wn);
+            GpBuildNeedles(s, X, grow, h, ramp, wn, twist, twistD, hour1);
         }
 
         var sumSig = (xq, Mathf.RoundToInt(grow * 4096f), Mathf.RoundToInt(h * 1024f), nq, rampQ, Mathf.RoundToInt(stack * 4096f),
@@ -604,17 +617,44 @@ public partial class SacksSpiral
         m.End();
     }
 
+    /// <summary>Legendre symbol (n / d) for odd prime d via Euler's criterion.</summary>
+    static int GpLegendre(int n, int d)
+    {
+        int a = ((n % d) + d) % d;
+        if (a == 0) return 0;
+        long r = 1, b = a;
+        int e = (d - 1) / 2;
+        while (e > 0)
+        {
+            if ((e & 1) != 0) r = (r * b) % d;
+            b = (b * b) % d;
+            e >>= 1;
+        }
+        return r == 1 ? 1 : -1;
+    }
+
     /// <summary>A needle out of the page on every prime power n ≤ X: a soft shaft and a short bright cap.</summary>
-    static void GpBuildNeedles(GpScene s, double x, float grow, float h, float ramp, float w)
+    static void GpBuildNeedles(GpScene s, double x, float grow, float h, float ramp, float w, float twist = 0f, int twistD = 7, float hour1 = 0f)
     {
         LiveMesh m = s.Needles;
         m.Begin();
         double scale = grow * h;
         for (int i = 0; i < s.PowN.Length && s.PowN[i] <= x && scale > 0; i++)
         {
-            float height = (float)(scale * GpWeight(s, i, x, ramp));
-            if (height < 1e-3f) continue;
+            int n = s.PowN[i];
+            double mult = 1.0;
             Color c = s.PowPrime[i] ? GrhGold : GpOrange;
+            if (twist > .001f)
+            {
+                int leg = GpLegendre(n, twistD);
+                double twMult = 1.0 - leg; // 0 for split, 2 for inert, 1 for ramified
+                mult *= (1.0 - twist) + twist * twMult;
+                if (leg == -1) c = Color.Lerp(c, GrhCyan, .55f * twist);
+            }
+            if (hour1 > .001f && n % 30 != 1)
+                mult *= 1.0 - .88 * hour1;
+            float height = (float)(scale * mult * GpWeight(s, i, x, ramp));
+            if (height < 1e-3f) continue;
             float cap = Mathf.Min(height * .5f, w * 1.6f);
             Vector3 b = s.PowBase[i], t = b + Vector3.back * height, under = t - Vector3.back * cap;
             m.Seg(b, under, c, w);

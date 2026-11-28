@@ -46,6 +46,7 @@ public partial class SacksSpiral
     public Vector3 GrhOrbitsOrigin => Center + new Vector3(57250f, 800f, 0f);
     public Vector3 GrhStripOrigin => Center + new Vector3(58750f, 800f, 0f);
     public Vector3 GrhCardOrigin => Center + new Vector3(60250f, 800f, 0f);
+    public Vector3 GrhProofOrigin => Center + new Vector3(55500f, 800f, 0f);
 
     /// <summary>exp:grh:VERB[:ARGS…] (the arguments already resolved for the frame's shape).</summary>
     public void GrhCommand(string verb, string[] args)
@@ -62,6 +63,7 @@ public partial class SacksSpiral
             case "card": GrhCardInit(); return;
             case "maximal": GrhMaximalInit(); return;
             case "gap": GrhGapInit(); return;
+            case "proof": GrhProofInit(); return;
         }
 
         if (GrhWobbleCommand(verb, args) || GrhCurveCommand(verb, args) || GrhStacksCommand(verb, args) || GrhSpiralCommand(verb, args)
@@ -89,6 +91,7 @@ public partial class SacksSpiral
             "card" => GrhCardPoint(part),
             "maximal" => GrhMaximalPoint(part),
             "gap" => GrhGapPoint(part),
+            "proof" => GrhProofPoint(part),
             _ => Center,
         };
     }

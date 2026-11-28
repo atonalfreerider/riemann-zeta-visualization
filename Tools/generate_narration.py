@@ -109,6 +109,31 @@ PRONOUNCE = [
     (re.compile(r"\b([Ww])inds\b"), r"\1ines"),
     (re.compile(r"\b([Ww])ind\b"), r"\1ined"),
     (re.compile(r"\b([Ww])ound\b"), r"\1ownd"),
+    # names & terms from the consolidated RH/GRH proof (rhp1 … rhp6); 1 word -> 1 word so alignment stays synced
+    (re.compile(r"\bAlpöge"), "Al-puh-geh"),
+    (re.compile(r"\bDirichlet"), "Deer-ish-lay"),
+    (re.compile(r"\bBehrend"), "Bair-end"),
+    (re.compile(r"\bLandau"), "Lan-dow"),
+    (re.compile(r"\bStepanov"), "Steh-pah-noff"),
+    (re.compile(r"\bSiegel"), "See-gel"),
+    (re.compile(r"\bSelmer"), "Sell-mer"),
+    (re.compile(r"\bKisin"), "Kiss-in"),
+    (re.compile(r"\bRibet"), "Ree-bay"),
+    (re.compile(r"\bKloosterman"), "Cloh-ster-man"),
+    (re.compile(r"\bPoincaré"), "Pwan-car-ay"),
+    (re.compile(r"\bHecke"), "Heck-uh"),
+    (re.compile(r"\bPetersson"), "Peh-ter-son"),
+    (re.compile(r"\bPieri"), "Pee-air-ee"),
+    (re.compile(r"\bcyclotomic"), "sigh-clo-tom-ick"),
+    (re.compile(r"\banticyclotomic"), "an-tee-sigh-clo-tom-ick"),
+    (re.compile(r"\bcon-leche\b"), "con-letch-ay"),
+    (re.compile(r"\bpropext\b"), "prop-ext"),
+    (re.compile(r"\bQuot\b"), "quote"),
+    (re.compile(r"\bleanchecker\b"), "lean-checker"),
+    (re.compile(r"\bgrh-lean\b"), "G-R-H-lean"),
+    (re.compile(r"\bchi\b"), "kye"),
+    (re.compile(r"\bPhi\b"), "Fye"),
+    (re.compile(r"\bxi\b"), "zigh"),
 ]
 
 
@@ -118,17 +143,26 @@ def spoken(text):
     return text
 
 
-def synthesize(session, voice_id, text, model_id, previous_text, next_text, speed=1.0, stability=0.35, style=0.45):
-    body = {
-        "text": spoken(text),
-        "model_id": model_id,
-        # lower stability and more style give a livelier, less even read; speed < 1 slows it (0.7 to 1.2 accepted)
-        "voice_settings": {"stability": stability, "similarity_boost": 0.8, "style": style, "use_speaker_boost": True, "speed": speed},
-    }
-    if previous_text:
-        body["previous_text"] = spoken(previous_text)
-    if next_text:
-        body["next_text"] = spoken(next_text)
+def synthesize(session, voice_id, text, model_id, previous_text, next_text, speed=1.0, stability=0.35, style=0.45, similarity=0.8):
+    if model_id == "eleven_v3":
+        # eleven_v3 accepts stability in {0.0, 0.5, 1.0} (0.5 = Natural) and does not yet accept style/speed/prev/next
+        v3_stab = min((0.0, 0.5, 1.0), key=lambda x: abs(x - stability))
+        body = {
+            "text": spoken(text),
+            "model_id": model_id,
+            "voice_settings": {"stability": v3_stab, "similarity_boost": similarity},
+        }
+    else:
+        body = {
+            "text": spoken(text),
+            "model_id": model_id,
+            # lower stability and more style give a livelier, less even read; speed < 1 slows it (0.7 to 1.2 accepted)
+            "voice_settings": {"stability": stability, "similarity_boost": similarity, "style": style, "use_speaker_boost": True, "speed": speed},
+        }
+        if previous_text:
+            body["previous_text"] = spoken(previous_text)
+        if next_text:
+            body["next_text"] = spoken(next_text)
     for attempt in range(4):
         r = session.post(
             f"{API}/text-to-speech/{voice_id}/with-timestamps",
@@ -154,8 +188,9 @@ def main():
     parser.add_argument("--force", action="store_true", help="regenerate existing files")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--speed", type=float, default=0.95, help="delivery speed, 0.7 to 1.2 (default 0.95: unhurried, not dragging)")
-    parser.add_argument("--stability", type=float, default=0.35, help="lower = more expressive (default 0.35)")
+    parser.add_argument("--stability", type=float, default=0.35, help="lower = more expressive (default 0.35; eleven_v3 uses 0.0/0.5/1.0)")
     parser.add_argument("--style", type=float, default=0.45, help="style exaggeration, 0 to 1 (default 0.45)")
+    parser.add_argument("--similarity", type=float, default=0.8, help="similarity boost, 0 to 1 (default 0.8)")
     args = parser.parse_args()
 
     script_path = SCRIPT.with_name(f"{args.script}.json")
@@ -200,7 +235,7 @@ def main():
         next_text = all_texts[idx + 1] if idx + 1 < len(all_texts) else None
 
         print(f"generating {l['id']} …", end=" ", flush=True)
-        result = synthesize(session, voice_id, l["text"], args.model, previous_text, next_text, args.speed, args.stability, args.style)
+        result = synthesize(session, voice_id, l["text"], args.model, previous_text, next_text, args.speed, args.stability, args.style, args.similarity)
         mp3.write_bytes(base64.b64decode(result["audio_base64"]))
         alignment = result.get("alignment") or result.get("normalized_alignment")
         words = words_from_alignment(l["text"], alignment)

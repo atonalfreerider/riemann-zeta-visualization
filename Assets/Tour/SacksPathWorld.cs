@@ -22,6 +22,8 @@ using UnityEngine;
 ///   pw.logh     0: the plane climbs t·PwRise; 1: it climbs PwLogH·log₁₀(1 + t), so t = 1 … 5000 fits on the screen
 ///   pw.ground   0 … 1: the ground, the complex plane at t = 0 (a grid with its axes), where the t axis stands; the t
 ///               axis carries ticks at t = 10, 100, 1000 (log) or every 100 (linear)
+///   pw.sigma    (0.5): real part σ of s = σ + it; drifting σ off ½ changes every link length to n^(−σ) and pulls ζ(σ + it) off zero
+///   pw.miss     0 … 1: draws a bullseye ring at 0, a miss vector from 0 to ζ(σ + it), and a live HIT / MISS readout
 /// </summary>
 public partial class SacksSpiral
 {
@@ -31,15 +33,15 @@ public partial class SacksSpiral
     partial class PwScene
     {
         public Transform Root, Plane;
-        public LineRenderer Path, Hot, Tail, Extension, TurnArc, DirArc, DirRef, Axis, Curve;
+        public LineRenderer Path, Hot, Tail, Extension, TurnArc, DirArc, DirRef, Axis, Curve, MissLine, ZeroRing;
         public GameObject Zeta;
-        public TextBox Readout, Desc, LenTag, TurnTag, DirTag, ZetaTag;
+        public TextBox Readout, Desc, LenTag, TurnTag, DirTag, ZetaTag, MissTag;
         public readonly List<LineRenderer> Rings = new();
         public readonly List<TextBox> RingTags = new();
         public readonly List<LineRenderer> Crosses = new();
         public MeshRenderer AllEyes;
         public readonly List<(double t, Complex z)> CurvePts = new();
-        public double CurveT = double.NaN, CurveStart = double.NaN;
+        public double CurveT = double.NaN, CurveStart = double.NaN, CurveSigma = 0.5;
         public readonly List<Vector3>[] TrailPts = new List<Vector3>[8];
         public MeshRenderer[] TrailR = new MeshRenderer[8];
         public LineRenderer[] TrailL = new LineRenderer[8];
@@ -114,6 +116,10 @@ public partial class SacksSpiral
         pw.DirArc = ExpLine(pw.Root, "direction", .16f, new Color(.45f, .75f, 1f), Factory.GlowIntensity, new[] { PathOrigin, PathOrigin });
         pw.Axis = ExpLine(pw.Root, "t axis", .2f, new Color(.6f, .64f, .85f), Factory.SoftGlowIntensity, new[] { PathOrigin, PathOrigin });
         pw.Curve = ExpLine(pw.Root, "zeta curve", .3f, Factory.Palette.Zero, Factory.GlowIntensity, new[] { PathOrigin, PathOrigin });
+        pw.MissLine = ExpLine(pw.Root, "miss vector", .36f, new Color(1f, .42f, .35f), AttentionIntensity, new[] { PathOrigin, PathOrigin });
+        pw.MissLine.gameObject.SetActive(false);
+        pw.ZeroRing = ExpLine(pw.Root, "zero target", .18f, Color.white, Factory.GlowIntensity, new[] { PathOrigin, PathOrigin });
+        pw.ZeroRing.gameObject.SetActive(false);
         pw.Zeta = Factory.NewSphere("zeta", 1.1f, Factory.Palette.Zero, AttentionIntensity);
         pw.Zeta.transform.SetParent(pw.Root, false);
         pw.Readout = ExpLabelWide(pw.Root, "", PathOrigin, 14f, Color.white, TextAlignmentOptions.Left);
@@ -122,7 +128,9 @@ public partial class SacksSpiral
         pw.TurnTag = ExpLabelWide(pw.Root, "", PathOrigin, 9f, new Color(1f, .82f, .3f), TextAlignmentOptions.Center);
         pw.DirTag = ExpLabelWide(pw.Root, "", PathOrigin, 9f, new Color(.45f, .75f, 1f), TextAlignmentOptions.Center);
         pw.ZetaTag = ExpLabelWide(pw.Root, "", PathOrigin, 10f, Factory.Palette.Zero, TextAlignmentOptions.Left);
-        foreach (TextBox t in new[] { pw.Readout, pw.Desc, pw.LenTag, pw.TurnTag, pw.DirTag, pw.ZetaTag }) Outline(t.TextField);
+        pw.MissTag = ExpLabelWide(pw.Root, "", PathOrigin, 13f, new Color(1f, .42f, .35f), TextAlignmentOptions.Left);
+        pw.MissTag.gameObject.SetActive(false);
+        foreach (TextBox t in new[] { pw.Readout, pw.Desc, pw.LenTag, pw.TurnTag, pw.DirTag, pw.ZetaTag, pw.MissTag }) Outline(t.TextField);
         for (int k = 0; k < 8; k++) pw.TrailPts[k] = new List<Vector3>();
         // the ground: the complex plane at t = 0, a faint grid with its axes, under the climbing plane
         pw.Ground = new GameObject("ground").transform;
@@ -161,10 +169,10 @@ public partial class SacksSpiral
 
     void PwUpdate(PwScene s)
     {
-        double t = Tw("pw.t", 1f);
+        double t = Tw("pw.t", 1f), sigma = Tw("pw.sigma", .5f);
         float shown = Tw("pw.n", 1000f), tail = Tw("pw.tail", 1f), marks = Tw("pw.marks", 0f), rise = Tw("pw.rise", 0f);
         float curveVis = Tw("pw.curve", 0f), eyes = Tw("pw.eyes", 0f), trails = Tw("pw.trails", 0f), gold = Tw("pw.gold", 0f);
-        float readout = Tw("pw.readout", 1f), axisVis = Tw("pw.axis", rise);
+        float readout = Tw("pw.readout", 1f), axisVis = Tw("pw.axis", rise), miss = Tw("pw.miss", 0f);
         // the path's width follows the zoom, so a close-up on a few tiny arrows stays readable
         Camera cam = Camera.main;
         if (cam != null)
@@ -184,16 +192,17 @@ public partial class SacksSpiral
 
         // the readout, fixed in the top-left corner of the screen
         s.Readout.gameObject.SetActive(false);
-        Hud(0, readout > .01f ? $"t = {t:0.00}" : "", new Color(1f, 1f, 1f, readout));
+        string hudTxt = (Math.Abs(sigma - .5) > .004 || miss > .01f) ? $"σ = {sigma:0.00}   t = {t:0.00}" : $"t = {t:0.00}";
+        Hud(0, readout > .01f ? hudTxt : "", new Color(1f, 1f, 1f, readout));
 
         // the squares on the links and their fins (SacksPathFins.cs), redrawn on their own signature
         PwFins(s, t, shown);
-        string sig = $"{t:F5}|{shown:F3}|{tail:F3}|{marks:F3}|{rise:F3}|{curveVis:F3}|{eyes:F3}|{trails:F3}|{gold:F3}|{axisVis:F3}|{Tw("pw.mirrors", 0f):F3}|{Tw("pw.alleyes", 0f):F3}|{Tw("pw.logh", 0f):F3}|{Tw("pw.ground", 0f):F3}";
+        string sig = $"{t:F5}|{sigma:F4}|{miss:F3}|{shown:F3}|{tail:F3}|{marks:F3}|{rise:F3}|{curveVis:F3}|{eyes:F3}|{trails:F3}|{gold:F3}|{axisVis:F3}|{Tw("pw.mirrors", 0f):F3}|{Tw("pw.alleyes", 0f):F3}|{Tw("pw.logh", 0f):F3}|{Tw("pw.ground", 0f):F3}";
         if (sig == s.Sig) return;
         s.Sig = sig;
         float height = PathHeight(t);
         s.Plane.position = PathOrigin + Vector3.back * height;
-        // the links: n^(−½ − it), the ones off the gold hours shrinking away with pw.gold
+        // the links: n^(−σ − it), the ones off the gold hours shrinking away with pw.gold
         int nMax = Mathf.Max(16, (int)(t / Math.PI) + 12);
         if (gold > 0f) nMax = Mathf.Max(nMax, (int)(30.0 * t / (2 * Math.PI) * 1.08) + 12);
         if (pwBuffer.Length < nMax + 2) pwBuffer = new Complex[nMax + 64];
@@ -201,7 +210,7 @@ public partial class SacksSpiral
         pwBuffer[0] = Complex.Zero;
         for (int n = 1; n <= nMax; n++)
         {
-            double w = gold > 0f && !GoldHour(n) ? 1.0 - gold : 1.0, a = -t * Math.Log(n), len = w / Math.Sqrt(n);
+            double w = gold > 0f && !GoldHour(n) ? 1.0 - gold : 1.0, a = -t * Math.Log(n), len = w * Math.Pow(n, -sigma);
             re += len * Math.Cos(a);
             im += len * Math.Sin(a);
             pwBuffer[n] = new Complex(re, im);
@@ -230,8 +239,8 @@ public partial class SacksSpiral
             s.Hot.SetPositions(new[] { a0 + Vector3.back * .05f, a1 + Vector3.back * .05f });
         }
 
-        PwMarks(s, t, cur, marks * (building || shown <= nMax ? 1f : 0f), frac);
-        // the tail and ζ(½ + it)
+        PwMarks(s, t, sigma, cur, marks * (building || shown <= nMax ? 1f : 0f), frac);
+        // the tail and ζ(σ + it)
         bool full = shown >= nMax - .001f;
         Complex zeta = Complex.Zero;
         bool tailOn = full && tail > .001f && gold <= 0f;
@@ -240,11 +249,40 @@ public partial class SacksSpiral
         s.ZetaTag.gameObject.SetActive(false);
         if (tailOn)
         {
-            ZetaMath.SpiralDecomposition d = ZetaMath.Decompose(new Complex(.5, t), nMax + 1, pwBuffer2 ??= new Complex[4096]);
+            ZetaMath.SpiralDecomposition d = ZetaMath.Decompose(new Complex(sigma, t), nMax + 1, pwBuffer2 ??= new Complex[4096]);
             zeta = d.Total;
             Vector3 e0 = PwP(pwBuffer[nMax], t), e1 = PwP(zeta, t);
             s.Tail.SetPositions(new[] { e0 + Vector3.back * .04f, Vector3.Lerp(e0, e1, Mathf.SmoothStep(0f, 1f, tail)) + Vector3.back * .04f });
             s.Zeta.transform.position = e1 + Vector3.back * .1f;
+        }
+
+        // target bullseye at 0 and miss vector from 0 to ζ(σ + it) when pw.miss > 0
+        bool missOn = tailOn && miss > .01f;
+        s.ZeroRing.gameObject.SetActive(missOn);
+        s.MissLine.gameObject.SetActive(missOn);
+        s.MissTag.gameObject.SetActive(missOn);
+        if (missOn)
+        {
+            Vector3 o0 = PwP(Complex.Zero, t) + Vector3.back * .14f, z0 = PwP(zeta, t) + Vector3.back * .14f;
+            double mag = Math.Sqrt(zeta.Re * zeta.Re + zeta.Im * zeta.Im);
+            bool hit = mag < .015;
+            Color mc = hit ? GrhGold : GrhRed;
+            Vector3[] ring = new Vector3[33];
+            for (int i = 0; i <= 32; i++)
+            {
+                float a = i * 2f * Mathf.PI / 32f;
+                ring[i] = o0 + new Vector3(Mathf.Cos(a), Mathf.Sin(a), 0f) * (hit ? 1.5f : 1.0f);
+            }
+            s.ZeroRing.positionCount = 33;
+            s.ZeroRing.SetPositions(ring);
+            s.ZeroRing.startColor = s.ZeroRing.endColor = new Color(mc.r, mc.g, mc.b, miss);
+            s.MissLine.SetPositions(new[] { o0, z0 });
+            s.MissLine.startColor = s.MissLine.endColor = new Color(mc.r, mc.g, mc.b, hit ? 0f : miss);
+            s.MissTag.TextField.text = hit
+                ? $"HIT:  ζ(½ + {t:0.00}i) = 0"
+                : $"MISS at σ = {sigma:0.00}:  |ζ| = {mag:0.00}";
+            s.MissTag.TextField.color = new Color(mc.r, mc.g, mc.b, miss);
+            s.MissTag.transform.position = o0 + new Vector3(1.8f, -2.6f, -.2f);
         }
 
         // the t readout, and the zeros passed (a flare as the curve crosses the axis)
@@ -276,9 +314,9 @@ public partial class SacksSpiral
                 if (r.GetComponent<TMP_Text>() == null) Factory.SetColor(r, new Color(1f, 1f, 1f, groundVis));
         PwTicks(s, t, axisOn ? axisVis : 0f);
 
-        // the critical-line curve: ζ(½ + iτ) for τ from pw.t0 to t, in the climbing plane's frame
-        PwCurve(s, t, curveVis);
-        PwEyes(s, t, eyes, trails);
+        // the critical-line curve: ζ(σ + iτ) for τ from pw.t0 to t, in the climbing plane's frame
+        PwCurve(s, t, sigma, curveVis);
+        PwEyes(s, t, sigma, eyes, trails);
     }
 
     Complex[] pwBuffer2;
@@ -306,7 +344,7 @@ public partial class SacksSpiral
     }
 
     /// <summary>The marks on link n: its length, the dashed run of link n − 1, the gold turn arc and the blue direction arc.</summary>
-    void PwMarks(PwScene s, double t, int n, float marks, float frac)
+    void PwMarks(PwScene s, double t, double sigma, int n, float marks, float frac)
     {
         bool on = marks > .01f && n >= 1;
         foreach (Component c in new Component[] { s.Extension, s.TurnArc, s.DirArc, s.DirRef, s.LenTag, s.TurnTag, s.DirTag, s.Desc })
@@ -314,7 +352,7 @@ public partial class SacksSpiral
         if (!on) return;
         Vector3 back = Vector3.back * .08f;
         Vector3 j = PwP(pwBuffer[n - 1], t), end = PwP(pwBuffer[n], t);
-        double len = 1.0 / Math.Sqrt(n), dirN = -t * Math.Log(n), dirPrev = n >= 2 ? -t * Math.Log(n - 1) : 0.0;
+        double len = Math.Pow(n, -sigma), dirN = -t * Math.Log(n), dirPrev = n >= 2 ? -t * Math.Log(n - 1) : 0.0;
         double turn = dirN - dirPrev;
         float r = (float)(len * PwScale);
         Vector3 Dir(double a) => new((float)Math.Cos(a), (float)Math.Sin(a), 0f);
@@ -337,7 +375,7 @@ public partial class SacksSpiral
         s.DirRef.SetPositions(new[] { j + back, j + Vector3.right * (rd * 1.25f) + back });
         // the tags: length at the middle of the link, turn by its arc, direction by its arc
         Vector3 mid = (j + end) * .5f, side = Vector3.Cross(Dir(dirN), Vector3.back).normalized;
-        s.LenTag.TextField.text = n == 1 ? "1" : $"1/√{n}";
+        s.LenTag.TextField.text = n == 1 ? "1" : Math.Abs(sigma - .5) < .005 ? $"1/√{n}" : $"1/{n}^{sigma:0.##}";
         s.LenTag.transform.position = mid + side * 2.2f + Vector3.back * .4f;
         double turnDeg = Math.Abs(turn) * 180.0 / Math.PI, dirDeg = Math.Abs(dirN) * 180.0 / Math.PI;
         s.TurnTag.TextField.text = $"{turnDeg:0}°";
@@ -349,43 +387,47 @@ public partial class SacksSpiral
         if (n != s.BoardLink && marks > .99f && !TwMoving("pw.marks"))
         {
             s.BoardLink = n;
+            string lenTxt = Math.Abs(sigma - .5) < .005 ? $"1/√{n}" : $"1/{n}^{sigma:0.##}";
             Board(n == 1
                 ? "arrow 1\n<size=58%>1 unit long, pointing right</size>"
-                : $"arrow {n}\n<size=58%>1/√{n} = {len:0.00} long  ·  <color=#FFD24D>turned {tl}log({n}/{n - 1}) = {turnDeg:0.0}° from arrow {n - 1}</color>  ·  " +
+                : $"arrow {n}\n<size=58%>{lenTxt} = {len:0.00} long  ·  <color=#FFD24D>turned {tl}log({n}/{n - 1}) = {turnDeg:0.0}° from arrow {n - 1}</color>  ·  " +
                   $"<color=#73BFFF>pointing {tl}log {n} = {dirDeg:0.0}° from arrow 1</color></size>");
         }
 
         foreach (TextBox tb in new[] { s.LenTag, s.TurnTag, s.DirTag }) tb.TextField.alpha = marks;
     }
 
-    /// <summary>The curve ζ(½ + iτ) for τ from pw.t0 up to t, each point at its own height when the plane climbs.</summary>
-    void PwCurve(PwScene s, double t, float vis)
+    /// <summary>The curve ζ(σ + iτ) for τ from pw.t0 up to t, each point at its own height when the plane climbs.</summary>
+    void PwCurve(PwScene s, double t, double sigma, float vis)
     {
         bool on = vis > .01f;
         s.Curve.gameObject.SetActive(on);
         if (!on) return;
         double t0 = Tw("pw.t0", 0f);
-        // rebuild from t0 if t went back or the start moved; else extend
-        if (double.IsNaN(s.CurveT) || t < s.CurveT - 1e-9 || s.CurvePts.Count == 0 || Math.Abs(Tw("pw.t0", 0f) - s.CurveStart) > 1e-6)
+        // rebuild from t0 if t went back, start moved, or sigma changed; else extend
+        if (double.IsNaN(s.CurveT) || t < s.CurveT - 1e-9 || s.CurvePts.Count == 0 || Math.Abs(t0 - s.CurveStart) > 1e-6 || Math.Abs(sigma - s.CurveSigma) > 1e-4)
         {
             s.CurvePts.Clear();
             s.CurveT = t0;
             s.CurveStart = t0;
+            s.CurveSigma = sigma;
         }
 
         for (; s.CurveT + .02 <= t; s.CurveT += .02)
         {
             double tt = s.CurveT + .02;
-            s.CurvePts.Add((tt, ZetaMath.Exact(new Complex(.5, tt))));
+            s.CurvePts.Add((tt, ZetaMath.Exact(new Complex(sigma, tt))));
         }
 
         // each point at the height of its own t (PathHeight scales with pw.rise: flat, they all lie in the plane)
         List<Vector3> pts = new(s.CurvePts.Count + 1);
         foreach (var (tt, z) in s.CurvePts) pts.Add(PwP(z, tt));
-        pts.Add(PwP(ZetaMath.Exact(new Complex(.5, t)), t));
+        pts.Add(PwP(ZetaMath.Exact(new Complex(sigma, t)), t));
         s.Curve.positionCount = pts.Count;
         s.Curve.SetPositions(pts.ToArray());
-        s.Curve.startColor = s.Curve.endColor = new Color(Factory.Palette.Zero.r, Factory.Palette.Zero.g, Factory.Palette.Zero.b, vis);
+        float drift = Mathf.Clamp01((float)(Math.Abs(sigma - .5) / .15));
+        Color cc = Color.Lerp(Factory.Palette.Zero, GrhRed, drift);
+        s.Curve.startColor = s.Curve.endColor = new Color(cc.r, cc.g, cc.b, vis);
     }
 
     /// <summary>
@@ -394,11 +436,11 @@ public partial class SacksSpiral
     /// that zero's height, so the eyes build a tower; pw.alleyes lays the eyes of all 10 000 zeros in the plane (seen down
     /// the axis: the unit circle of vortex 1 and the rings of the others).
     /// </summary>
-    void PwEyes(PwScene s, double t, float eyes, float trails)
+    void PwEyes(PwScene s, double t, double sigma, float eyes, float trails)
     {
         float mirrors = Tw("pw.mirrors", 0f), all = Tw("pw.alleyes", 0f);
         bool on = eyes > .01f;
-        Complex zeta = ZetaMath.Decompose(new Complex(.5, t), ZetaMath.TermCount(t), pwBuffer2 ??= new Complex[4096]).Total;
+        Complex zeta = ZetaMath.Decompose(new Complex(sigma, t), ZetaMath.TermCount(t), pwBuffer2 ??= new Complex[4096]).Total;
         List<Vortex> vs = on ? DetectVortices(t, 0, 7, zeta) : new List<Vortex>();
         int used = 0;
         foreach (Vortex v in vs)
