@@ -66,7 +66,10 @@ public partial class SacksSpiral
         float dy = r.yMin < SafeBottom ? SafeBottom - r.yMin : r.yMax > SafeTop ? SafeTop - r.yMax : 0f;
         if (dx == 0f && dy == 0f) return Vector3.zero;
         float h = 2f * d * Mathf.Tan(cam.fieldOfView * .5f * Mathf.Deg2Rad), w = h * cam.aspect;
-        return cam.transform.right * (dx * w) + cam.transform.up * (dy * h);
+        Vector3 shift = cam.transform.right * (dx * w) + cam.transform.up * (dy * h);
+        // a label left behind in a world the camera has cut away from projects to nothing sensible: leave it where it is
+        // (an infinite shift corrupts its transform, and Unity's bounds asserts then fail a recording)
+        return float.IsFinite(shift.x) && float.IsFinite(shift.y) && float.IsFinite(shift.z) && shift.sqrMagnitude < 1e8f ? shift : Vector3.zero;
     }
 
     /// <summary>A readout fixed in a corner of the screen (0 top-left, 1 top-right); empty text hides it.</summary>

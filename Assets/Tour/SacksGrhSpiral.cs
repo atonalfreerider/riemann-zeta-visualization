@@ -28,8 +28,21 @@ using UnityEngine;
 ///              mean radius Rs·(K − ½), so the turns become a tower of ⌊√X⌋ rings (a cone); the dots, needles and turn numbers
 ///              fade out; a note fades in above the tower
 ///   gp.ring    (1.1): the height between rings
+/// The sum built from its terms (grh2), each step its own key:
+///   gp.ramp    (1): the needles' weight: at 0 every prime power p^k stands log p · GpLogScale tall (Λ(n) alone, so 4 and 8 are
+///              as tall as 2); at 1 the full term, Λ(n)(1/n − 1/X) · 30 (the note's Λ(n)(X/n − 1), drawn ÷ X), blended between
+///   gp.xmark   0 … 1: a white ring on the path's end (n = X) and "X = …" beside it, live as X moves
+///   gp.stack   0 … 1: a copy of every needle n ≤ X flies, in order of n, to the column whose foot is O + (gp.cx, 0), tipping
+///              over as it goes from out of the page into the page, and lands on top of the ones before it: the column lies in
+///              the page and runs up it (+y), the sum of all the needles; "Σ needles = …" (the sum itself, not ÷ X) over its top
+///   gp.main    0 … 1: beside it (2.4 to the right, also in the page) a white column grows to the smooth part, X log X −
+///              (1 + γ)X on the needles' scale, with "smooth part = …" under the sum's label: the two tops nearly meet
+///   gp.cx      (12.5): the needle column's x from O (the smooth column 2.4 further right)
+///   gp.dim     (.22): the alpha of the numbers past X (low, so a spiral cut at a small X does not sit in a field of dots)
+///   gp.count   (1): the "√X turns: N" label's share of gp.turns (0 hides it)
 /// Groups (exp:mute / exp:focus): "GRH spiral path", "GRH spiral turns" (with the turn numbers and the count), "GRH spiral
-/// dots", "GRH spiral needles", "GRH spiral tower" (the note). Callouts: exp:callgrh:spiral/PART (GrhSpiralPoint).
+/// dots", "GRH spiral needles", "GRH spiral tower" (the note), "GRH spiral sum" (the columns and their labels), "GRH spiral
+/// mark" (X's ring and label). Callouts: exp:callgrh:spiral/PART (GrhSpiralPoint).
 /// </summary>
 public partial class SacksSpiral
 {
@@ -41,6 +54,8 @@ public partial class SacksSpiral
     const float GpNumDy = .68f;                 // and their height above the axis
     const double GpEuler = 0.57721566490153286;
     const string GpGroup = "GRH spiral";
+    const float GpLogScale = 2f;                // a needle's height per unit of log p at gp.ramp 0
+    const float GpMainGap = 2.4f;               // the smooth column, right of the needle column
 
     static readonly Color GpOrange = new(1f, .6f, .25f);
     static readonly Color GpComposite = new(.5f, .55f, .7f);
@@ -51,8 +66,8 @@ public partial class SacksSpiral
     class GpScene
     {
         public Vector3 O;
-        public Transform PathG, TurnG, DotG, NeedleG, TowerG;
-        public LiveMesh Path, Turns, Needles;
+        public Transform PathG, TurnG, DotG, NeedleG, TowerG, SumG, MarkG;
+        public LiveMesh Path, Turns, Needles, Sum, Mark;
         public MeshRenderer Dots;
         public Mesh DotMesh;
         public Color[] DotBase, DotCols;
@@ -62,19 +77,22 @@ public partial class SacksSpiral
         public bool[] PowPrime;
         public Vector3[] PowBase;
         public TextBox[] Nums;
-        public TextBox Count, Note;
+        public TextBox Count, Note, SumTag, MainTag, XTag;
         public string[] CountText;
-        // the labels' last written alpha and shown state: 0 … 9 the turn numbers, 10 the count, 11 the note
-        public readonly float[] LabelA = new float[GpTurnLabels + 2];
-        public readonly bool[] LabelOn = new bool[GpTurnLabels + 2];
-        // the renderers' last alpha and shown state: path, turns, dots, needles
-        public readonly float[] MeshA = { -1f, -1f, -1f, -1f };
-        public readonly bool[] MeshOn = { true, true, true, true };
+        // the labels' last written alpha and shown state: 0 … 9 the turn numbers, 10 the count, 11 the note, 12 the needle
+        // column's sum, 13 the smooth part, 14 X's label
+        public readonly float[] LabelA = new float[GpTurnLabels + 5];
+        public readonly bool[] LabelOn = new bool[GpTurnLabels + 5];
+        // the renderers' last alpha and shown state: path, turns, dots, needles, the columns, X's ring
+        public readonly float[] MeshA = { -1f, -1f, -1f, -1f, -1f, -1f };
+        public readonly bool[] MeshOn = { true, true, true, true, true, true };
         // what each mesh was last built for (quantized parameters)
         public (int x, int w) PathSig = (-1, -1);
         public (int k, int lift, int ring, int w) TurnSig = (-1, -1, -1, -1);
-        public (int x, int grow, int h, int w) NeedleSig = (-1, -1, -1, -1);
-        public int DotSig = -1, CountSig = -1;
+        public (int x, int grow, int h, int w, int ramp) NeedleSig = (-1, -1, -1, -1, -1);
+        public (int x, int grow, int h, int w, int ramp, int stack, int main, int cx) SumSig = (-1, -1, -1, -1, -1, -1, -1, -1);
+        public (int x, int w) MarkSig = (-1, -1);
+        public int DotSig = -1, CountSig = -1, SumTextX = -1, XTextX = -1;
         public Vector3 NotePos;
         public float NoteMargin;
         // the corner readout
@@ -86,9 +104,9 @@ public partial class SacksSpiral
         // the state as drawn, for the callouts
         public double X = GpMax;
         public int Turns0 = GpTurnMax;
-        public float Lift, Ring = 1.1f, H = 1f, Grow;
+        public float Lift, Ring = 1.1f, H = 1f, Grow, Ramp = 1f, Cx = 12.5f;
 
-        public bool Alive => PathG != null && TurnG != null && DotG != null && NeedleG != null && TowerG != null;
+        public bool Alive => PathG != null && TurnG != null && DotG != null && NeedleG != null && TowerG != null && SumG != null && MarkG != null;
     }
 
     GpScene grhSpiral;
@@ -141,6 +159,8 @@ public partial class SacksSpiral
         s.DotG = ExpGroup(GpGroup + " dots").transform;
         s.NeedleG = ExpGroup(GpGroup + " needles").transform;
         s.TowerG = ExpGroup(GpGroup + " tower").transform;
+        s.SumG = ExpGroup(GpGroup + " sum").transform;
+        s.MarkG = ExpGroup(GpGroup + " mark").transform;
 
         // Λ(n) and the prime powers
         ExpEnsureSieve(GpMax + 1);
@@ -187,6 +207,18 @@ public partial class SacksSpiral
         s.Dots.sortingOrder = -8;
         s.DotMesh = s.Dots.GetComponent<MeshFilter>().sharedMesh;
         s.Needles = new LiveMesh(s.NeedleG, "needles", Factory.SoftGlowIntensity, -7);
+        s.Sum = new LiveMesh(s.SumG, "columns", Factory.SoftGlowIntensity, -6);
+        s.Mark = new LiveMesh(s.MarkG, "X", Factory.GlowIntensity, -6);
+        // the columns' labels, over their tops, one under the other (their tops nearly meet); placed with the columns
+        s.SumTag = ExpLabelWide(s.SumG, "", s.O, 20f, GrhGold);
+        s.SumTag.name = "needles' sum";
+        Outline(s.SumTag.TextField);
+        s.MainTag = ExpLabelWide(s.SumG, "", s.O, 20f, Color.white);
+        s.MainTag.name = "smooth part";
+        Outline(s.MainTag.TextField);
+        s.XTag = ExpLabelWide(s.MarkG, "", s.O, 15f, Color.white, TextAlignmentOptions.Left);
+        s.XTag.name = "X";
+        Outline(s.XTag.TextField);
 
         // the turn numbers: a ruler along the +x axis, where every turn ends. Number K sits just past the end of turn K, a
         // little above the axis in the gap between the lines leaving the axis at radii Rs·K and Rs·(K + 1); the needles of
@@ -263,6 +295,9 @@ public partial class SacksSpiral
         float xT = Tw("gp.x", GpMax), dots = Tw("gp.dots", 0f), curve = Tw("gp.curve", 0f), turns = Tw("gp.turns", 0f);
         float grow = Tw("gp.needles", 0f), h = Tw("gp.h", 1f), hud = Tw("gp.hud", 0f), rh = Tw("gp.rh", 0f);
         float lift = Tw("gp.lift", 0f), ring = Tw("gp.ring", 1.1f);
+        float ramp = Mathf.Clamp01(Tw("gp.ramp", 1f)), xmark = Mathf.Clamp01(Tw("gp.xmark", 0f)), stack = Mathf.Clamp01(Tw("gp.stack", 0f));
+        float mainCol = Mathf.Clamp01(Tw("gp.main", 0f)), cx = Tw("gp.cx", 12.5f), dim = Mathf.Clamp01(Tw("gp.dim", .22f));
+        float countA = Mathf.Clamp01(Tw("gp.count", 1f));
         dots = Mathf.Clamp01(dots);
         curve = Mathf.Clamp01(curve);
         turns = Mathf.Clamp01(turns);
@@ -281,6 +316,8 @@ public partial class SacksSpiral
         s.Ring = ring;
         s.H = h;
         s.Grow = grow;
+        s.Ramp = ramp;
+        s.Cx = cx;
 
         GpHud(s, X, hud, rh >= .5f ? 1 : 0);
 
@@ -303,9 +340,12 @@ public partial class SacksSpiral
         GpFade(s, 0, s.Path.Renderer, curve);
         GpFade(s, 1, s.Turns.Renderer, turns);
         GpFade(s, 2, s.Dots, dots * stay);
-        GpFade(s, 3, s.Needles.Renderer, Mathf.Clamp01(grow * 4f) * stay);
+        // while their copies fly to the column, the needles on the spiral step back a little
+        GpFade(s, 3, s.Needles.Renderer, Mathf.Clamp01(grow * 4f) * stay * (1f - .5f * stack));
+        GpFade(s, 4, s.Sum.Renderer, Mathf.Max(Mathf.Clamp01(stack * 6f), mainCol) * stay);
+        GpFade(s, 5, s.Mark.Renderer, xmark);
         for (int k = 1; k <= GpTurnLabels; k++) GpLabel(s, k - 1, s.Nums[k - 1], k <= kc ? turns * stay * legible : 0f);
-        GpLabel(s, GpTurnLabels, s.Count, turns);
+        GpLabel(s, GpTurnLabels, s.Count, turns * countA);
         int cm = Tall ? 1 : 0;
         if (cm != s.CountMode)
         {
@@ -332,13 +372,14 @@ public partial class SacksSpiral
         }
 
         // the numbers past X dim
-        if (lit != s.DotSig)
+        int dimSig = lit * 1024 + Mathf.RoundToInt(dim * 1000f);
+        if (dimSig != s.DotSig)
         {
-            s.DotSig = lit;
+            s.DotSig = dimSig;
             for (int n = 1; n <= GpMax; n++)
             {
                 Color c = s.DotBase[n - 1];
-                if (n > lit) c.a = .22f;
+                if (n > lit) c.a = dim;
                 int v = (n - 1) * 6;
                 for (int j = 0; j < 6; j++) s.DotCols[v + j] = c;
             }
@@ -362,12 +403,160 @@ public partial class SacksSpiral
             GpBuildTurns(s, kc, lift, ring, w * 1.1f);
         }
 
-        var needleSig = (xq, Mathf.RoundToInt(grow * 4096f), Mathf.RoundToInt(h * 1024f), nq);
+        int rampQ = Mathf.RoundToInt(ramp * 4096f);
+        var needleSig = (xq, Mathf.RoundToInt(grow * 4096f), Mathf.RoundToInt(h * 1024f), nq, rampQ);
         if (needleSig != s.NeedleSig)
         {
             s.NeedleSig = needleSig;
-            GpBuildNeedles(s, X, grow, h, wn);
+            GpBuildNeedles(s, X, grow, h, ramp, wn);
         }
+
+        var sumSig = (xq, Mathf.RoundToInt(grow * 4096f), Mathf.RoundToInt(h * 1024f), nq, rampQ, Mathf.RoundToInt(stack * 4096f),
+            Mathf.RoundToInt(mainCol * 4096f), Mathf.RoundToInt(cx * 64f));
+        if (sumSig != s.SumSig)
+        {
+            s.SumSig = sumSig;
+            GpBuildSum(s, X, grow, h, ramp, stack, mainCol, cx, wn);
+        }
+
+        // the columns' labels: each with its column, the sum once the last needle has landed
+        float sumA = Mathf.Clamp01((stack - .85f) / .15f) * stay, mainA = Mathf.Clamp01((mainCol - .7f) / .3f) * stay;
+        GpLabel(s, GpTurnLabels + 2, s.SumTag, sumA);
+        GpLabel(s, GpTurnLabels + 3, s.MainTag, mainA);
+        if ((sumA > .01f || mainA > .01f) && xq != s.SumTextX)
+        {
+            s.SumTextX = xq;
+            GpSums(s, X, out double a, out double m);
+            s.SumTag.TextField.text = "Σ needles = " + GpFmt(a, 1);
+            s.MainTag.TextField.text = "smooth part = " + GpFmt(m, 1);
+        }
+
+        // X's ring and label, live
+        var markSig = (xq, wq);
+        if (markSig != s.MarkSig)
+        {
+            s.MarkSig = markSig;
+            GpBuildMark(s, X, w);
+        }
+
+        GpLabel(s, GpTurnLabels + 4, s.XTag, xmark);
+        int xr = (int)Math.Round(X);
+        if (xmark > .01f && xr != s.XTextX)
+        {
+            s.XTextX = xr;
+            s.XTag.TextField.text = "X = " + GrhNum(xr);
+        }
+    }
+
+    /// <summary>The needle on prime power i at dial X, before its growth and scale (gp.needles, gp.h): log p · GpLogScale at
+    /// ramp 0, the note's term ÷ X (× 30) at ramp 1, blended between; nothing past X.</summary>
+    static double GpWeight(GpScene s, int i, double x, float ramp)
+    {
+        if (s.PowN[i] > x) return 0;
+        double full = 30.0 * s.PowLog[i] * Math.Max(0.0, 1.0 / s.PowN[i] - 1.0 / x);
+        return (1.0 - ramp) * GpLogScale * s.PowLog[i] + ramp * full;
+    }
+
+    /// <summary>The note's sum Σ_{n ≤ X} Λ(n)(X/n − 1) and its smooth part X log X − (1 + γ)X.</summary>
+    static void GpSums(GpScene s, double x, out double a, out double main)
+    {
+        a = 0;
+        for (int i = 0; i < s.PowN.Length && s.PowN[i] <= x; i++) a += s.PowLog[i] * (x / s.PowN[i] - 1.0);
+        main = x * Math.Log(x) - (1.0 + GpEuler) * x;
+    }
+
+    /// <summary>
+    /// The needle column and the smooth one. Copy i of needle i leaves its place on the spiral at stack = .75·i/(N − 1) and
+    /// lands .25 later on top of copies 0 … i − 1 at the column's foot O + (cx, 0); the column is their sum, drawn on the
+    /// needles' own scale. The smooth column grows with gp.main to the same scale's X log X − (1 + γ)X.
+    /// </summary>
+    static void GpBuildSum(GpScene s, double x, float grow, float h, float ramp, float stack, float mainCol, float cx, float w)
+    {
+        LiveMesh m = s.Sum;
+        m.Begin();
+        double scale = grow * h;
+        int count = 0;
+        while (count < s.PowN.Length && s.PowN[count] <= x) count++;
+        Vector3 foot = s.O + new Vector3(cx, 0f, 0f);
+        // the columns are bars, wider than the needles; a copy widens to the bar as it lands
+        float bar = Mathf.Max(w * 1.6f, 1f);
+        if (stack > .001f && scale > 0 && count > 0)
+        {
+            double below = 0;
+            for (int i = 0; i < count; i++)
+            {
+                float height = (float)(scale * GpWeight(s, i, x, ramp));
+                float start = count > 1 ? .75f * i / (count - 1) : 0f, t = Mathf.Clamp01((stack - start) / .25f);
+                if (t > 0f && height > 1e-3f)
+                {
+                    float e = t * t * (3f - 2f * t);
+                    // from its place on the spiral, standing out of the page, to its place on the column, lying up the page;
+                    // it rises a little on the way, so it passes over the needles in its path
+                    Vector3 from = s.PowBase[i], to = foot + Vector3.up * (float)below;
+                    Vector3 b = Vector3.Lerp(from, to, e) + Vector3.back * (Mathf.Sin(e * Mathf.PI) * 3f);
+                    Vector3 dir = Vector3.Slerp(Vector3.back, Vector3.up, e).normalized;
+                    Color c = s.PowPrime[i] ? GrhGold : GpOrange;
+                    // a thin dark gap at the foot of each landed copy, so the column reads as needles end to end
+                    float gap = t >= 1f ? Mathf.Min(height * .2f, .06f) : 0f;
+                    m.Seg(b + dir * gap, b + dir * height, c, Mathf.Lerp(w * 1.6f, bar, e));
+                }
+
+                below += height;
+            }
+        }
+
+        double main = x * Math.Log(x) - (1.0 + GpEuler) * x;
+        if (mainCol > .001f && scale > 0)
+        {
+            // the smooth part on the needles' scale: the needles are the terms ÷ X, × 30
+            float top = (float)(scale * 30.0 * main / x * ramp) * mainCol;
+            Vector3 b = foot + new Vector3(GpMainGap, 0f, 0f);
+            if (top > 1e-3f) m.Seg(b, b + Vector3.up * top, new Color(1f, 1f, 1f, .9f), bar);
+        }
+
+        m.End();
+
+        // the labels over the tops, one under the other, centred between the columns; the sum's label rides the column as
+        // it grows
+        double total = 0, landed = 0;
+        for (int i = 0; i < count; i++)
+        {
+            double hi = scale * GpWeight(s, i, x, ramp);
+            total += hi;
+            float start = count > 1 ? .75f * i / (count - 1) : 0f;
+            if (stack >= start + .25f) landed += hi;
+        }
+
+        float mainTop = (float)(scale * 30.0 * main / x * ramp);
+        float topY = Mathf.Max((float)landed, mainTop * mainCol);
+        Vector3 mid = foot + new Vector3(.5f * GpMainGap, 0f, -.05f);
+        s.SumTag.transform.position = mid + Vector3.up * (topY + 2.6f + 2.4f * LabelBoost);
+        s.MainTag.transform.position = mid + Vector3.up * (topY + 2.2f);
+    }
+
+    /// <summary>X on the path: a white ring round the point n = X, its label just outside the spiral.</summary>
+    static void GpBuildMark(GpScene s, double x, float w)
+    {
+        LiveMesh m = s.Mark;
+        m.Begin();
+        double u = Math.Sqrt(x), a = 2.0 * Math.PI * u;
+        Vector3 c = GpAt(s.O, u) + Vector3.back * .05f, out1 = new((float)Math.Cos(a), (float)Math.Sin(a), 0f);
+        const int sides = 28;
+        const float r = .55f;
+        Vector3 prev = c + Vector3.right * r;
+        for (int i = 1; i <= sides; i++)
+        {
+            float t = i * 2f * Mathf.PI / sides;
+            Vector3 p = c + new Vector3(Mathf.Cos(t), Mathf.Sin(t), 0f) * r;
+            m.Seg(prev, p, Color.white, w * 1.4f);
+            prev = p;
+        }
+
+        m.End();
+        // outward from the centre, past the ring; left-aligned when the point is on the right half, right-aligned on the left
+        bool right = out1.x >= -.2f;
+        s.XTag.Alignment = right ? TextAlignmentOptions.Left : TextAlignmentOptions.Right;
+        s.XTag.transform.position = c + out1 * 1.1f + (right ? Vector3.right : Vector3.left) * .3f;
     }
 
     /// <summary>The spiral path from n = 0 to X.</summary>
@@ -416,14 +605,14 @@ public partial class SacksSpiral
     }
 
     /// <summary>A needle out of the page on every prime power n ≤ X: a soft shaft and a short bright cap.</summary>
-    static void GpBuildNeedles(GpScene s, double x, float grow, float h, float w)
+    static void GpBuildNeedles(GpScene s, double x, float grow, float h, float ramp, float w)
     {
         LiveMesh m = s.Needles;
         m.Begin();
-        double scale = grow * h * 30.0, invX = 1.0 / x;
+        double scale = grow * h;
         for (int i = 0; i < s.PowN.Length && s.PowN[i] <= x && scale > 0; i++)
         {
-            float height = (float)(scale * s.PowLog[i] * (1.0 / s.PowN[i] - invX));
+            float height = (float)(scale * GpWeight(s, i, x, ramp));
             if (height < 1e-3f) continue;
             Color c = s.PowPrime[i] ? GrhGold : GpOrange;
             float cap = Mathf.Min(height * .5f, w * 1.6f);
@@ -484,21 +673,22 @@ public partial class SacksSpiral
             s.HudX = x;
             s.HudMode = mode;
             s.HudTall = Tall;
-            double a = 0;
-            for (int i = 0; i < s.PowN.Length && s.PowN[i] <= x; i++) a += s.PowLog[i] * (x / s.PowN[i] - 1.0);
-            double main = x * Math.Log(x) - (1.0 + GpEuler) * x, wob = a - main, rt = Math.Sqrt(x);
+            GpSums(s, x, out double a, out double main);
+            double wob = a - main, rt = Math.Sqrt(x);
+            // the needles' sum, the smooth part, their difference; then (gp.rh) the difference split into log 2π and the
+            // wobble, and the wobble in units of √X: the gold curve's value at this X
             string text = "X = " + GpFmt(x, Math.Abs(x - Math.Round(x)) < 1e-9 ? 0 : 1)
-                + "\nΣ Λ(n)(X/n − 1) = " + GpFmt(a, 1)
-                + "\nX log X − (1 + γ<sub>E</sub>)X = " + GpFmt(main, 1)
-                + "\nthe rest = " + GpFmt(wob, 2) + " = " + GpFmt(wob / rt, 3) + " √X";
+                + "\nneedles:  Σ Λ(n)(X/n − 1) = " + GpFmt(a, 1)
+                + "\nsmooth:  X log X − (1 + γ<sub>E</sub>)X = " + GpFmt(main, 1)
+                + "\ndifference = " + GpFmt(wob, 2);
             if (mode == 1)
             {
-                double c = (wob - Math.Log(2.0 * Math.PI)) / rt, cr = Math.Round(c, 3, MidpointRounding.AwayFromZero);
-                text += "\n= log 2π + wobble\nwobble = " + (cr < 0 ? "−" : "") + GpFmt(Math.Abs(c), 3) + " √X";
+                double c = wob - Math.Log(2.0 * Math.PI);
+                text += " = log 2π + wobble\nwobble = " + GpFmt(c, 2) + " = " + GpFmt(c / rt, 3) + " √X";
             }
 
-            // the corner is 480 pixels wide in a tall frame: the longest line fits at 70 %
-            s.HudText = Tall ? "<size=70%>" + text + "</size>" : text;
+            // the corner is 480 pixels wide in a tall frame: the longest line ("smooth: … = 4 702.7") fits at 62 %
+            s.HudText = Tall ? "<size=62%>" + text + "</size>" : text;
         }
 
         Hud(1, s.HudText, new Color(1f, 1f, 1f, hud));
@@ -538,7 +728,11 @@ public partial class SacksSpiral
             {
                 float height = 0f;
                 if (s != null && num >= 2 && num <= x && s.Lam[num] > 0)
-                    height = (float)(s.Grow * s.H * 30.0 * s.Lam[num] * (1.0 / num - 1.0 / x));
+                {
+                    int at = Array.BinarySearch(s.PowN, num);
+                    if (at >= 0) height = (float)(s.Grow * s.H * GpWeight(s, at, x, s.Ramp));
+                }
+
                 return GpAt(o, Math.Sqrt(num)) + Vector3.back * Mathf.Max(0f, height) + up;
             }
             case "turn" when has && num >= 1 && num <= GpTurnMax:

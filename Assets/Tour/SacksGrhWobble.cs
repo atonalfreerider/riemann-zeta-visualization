@@ -36,6 +36,14 @@ using UnityEngine;
 ///                  blended geometrically in K; nothing for K < 1)
 ///   gw.ghostcurve  0 … 1: the prediction with the ghost (red), clipped to the frame
 ///   gw.upto        log X up to which the three curves are drawn (default 18.6)
+///   gw.dot         0 … 1: a gold dot on the primes' curve at gw.logx (one point of the gold curve, before it is drawn)
+///   gw.cyan        0 … 1: the zeros' arrows (and their tip) drawn cyan instead of gold, the colour of the zeros' curve
+///   gw.curveglow   (1): the glow of the chart's gold and cyan curves (low keeps their colours apart where they agree)
+///   gw.golddim     (1): the gold curve's alpha factor: under the cyan one set it low (.35), so where the two agree the cyan line
+///                  shows on a gold underlay instead of both blooming into one white band
+///   gw.ytitle      0 … 1: "the wobble ÷ √X" over the chart's top-left corner
+///   gw.legend      0 … 1: under it, "gold: from the primes" and, while gw.pred shows, "cyan: from the first K zeros"
+///                  (K live, from gw.k)
 ///   gw.shadow      0 … 1: the tip (a white dot), its shadow (a dashed line straight across to the chart), a white dot on
 ///                  the exact curve and a cursor line at gw.logx
 ///   gw.logx        log X, the dial (default ln 2)
@@ -219,7 +227,7 @@ public partial class SacksSpiral
     {
         public Vector3 O;
         public Transform Chain, Disc, Shadow, Chart, Band, Exact, Pred, Ghost, Mirrors, Schoen, Hours;
-        public GwMesh Arrows, Trail, Leaders, DiscMesh, ShadowMesh, Axes, BandMesh, ExactMesh, PredMesh, GhostMesh, Panel, Moves;
+        public GwMesh Arrows, Trail, Leaders, DiscMesh, ShadowMesh, Axes, BandMesh, ExactMesh, PredMesh, GhostMesh, Panel, Moves, DotMesh;
         public GwMesh SchoenAxes, SchoenData, HourAxes, HourMeans, HourCurves;
         public GrhChart C1, C3, C4;
         public double[] Gamma, Len;
@@ -241,7 +249,9 @@ public partial class SacksSpiral
         public readonly bool[] Leader = new bool[4];
         public readonly Vector3[] LeaderFrom = new Vector3[4], LeaderTo = new Vector3[4];
         public readonly float[] TagAlpha = new float[4];
-        public GwLabel DiscTag, BandTag, Caption, TickUp, TickZero, TickDown;
+        public GwLabel DiscTag, BandTag, Caption, TickUp, TickZero, TickDown, YTitle, Legend;
+        public int LegendK = -2;
+        public float CurveGlow = 1f;
         public GwLabel[] XTicks;
         public GwLabel Rho, Half, Re0, Re1, TurnTag, FlipTag, OnLine, OffLine;
         public GwLabel SchoenTitle, SchoenTag;
@@ -305,6 +315,7 @@ public partial class SacksSpiral
         // the ghost in the soft glow, so its red is not bloomed to white
         s.GhostMesh = new GwMesh(s.Ghost, "ghost", Factory.SoftGlowIntensity, -9);
         s.ExactMesh = new GwMesh(s.Exact, "exact", Factory.GlowIntensity, -8);
+        s.DotMesh = new GwMesh(s.Exact, "point", Factory.GlowIntensity, -6);
         s.PredMesh = new GwMesh(s.Pred, "prediction", Factory.GlowIntensity, -7);
         s.Panel = new GwMesh(s.Mirrors, "strip", Factory.SoftGlowIntensity, -11);
         s.Moves = new GwMesh(s.Mirrors, "moves", Factory.GlowIntensity, -5);
@@ -407,6 +418,13 @@ public partial class SacksSpiral
 
         s.Caption = GwTag(s.Chart, "X (log scale)", O, 18f, GrhAxis);
         s.Caption.Move(GwAt(s.Caption, new Vector3(c.XAt((c.X0 + c.X1) * .5), lowest - .6f, O.z), .5f, 1f));
+        // the chart's title and its legend, over its top-left corner (the legend's text follows gw.k)
+        Vector3 corner = c.P(c.X0, 0) + Vector3.up * GwChartHalf;
+        s.YTitle = GwTag(s.Chart, "the wobble ÷ √X", O, 20f, Color.white, TextAlignmentOptions.Left);
+        s.YTitle.Move(GwAt(s.YTitle, corner + Vector3.up * 2.6f, 0f, .5f));
+        s.Legend = GwTag(s.Chart, Tint(GrhGold, "gold: from the primes"), O, 16f, Color.white, TextAlignmentOptions.Left);
+        // inside the frame's top-left corner, over the band (the curves stay within ±0.046, the frame reaches ±0.066)
+        s.Legend.Move(GwAt(s.Legend, corner + new Vector3(.8f, -3.2f, 0f), 0f, .5f));
         // y ticks: the band's edges and 0
         s.TickUp = GwTag(s.Chart, GwF(GrhData.Band, "0.000"), O, 16f, GrhAxis, TextAlignmentOptions.Right);
         s.TickZero = GwTag(s.Chart, "0", O, 16f, GrhAxis, TextAlignmentOptions.Right);
@@ -600,6 +618,19 @@ public partial class SacksSpiral
         if (s.Axes.Show(chart) && s.Axes.Changed(ws)) GwAxesP1(s, w);
         foreach (GwLabel t in s.XTicks) t.Set(chart);
         s.Caption.Set(chart);
+        s.YTitle.Set(Mathf.Clamp01(Tw("gw.ytitle", 0f)));
+        float legend = Mathf.Clamp01(Tw("gw.legend", 0f));
+        // the legend names the cyan curve only while it shows, with its K
+        int lk = pred > .05f && K >= 1f ? Mathf.RoundToInt(Mathf.Clamp(K, 1f, s.NZ)) : -1;
+        if (legend > .01f && lk != s.LegendK)
+        {
+            s.LegendK = lk;
+            string g = Tint(GrhGold, "gold: from the primes");
+            s.Legend.Box.TextField.text = lk < 0 ? g
+                : g + "\n" + Tint(GrhCyan, lk == 1 ? "cyan: from the first zero" : $"cyan: from the first {GrhNum(lk)} zeros");
+        }
+
+        s.Legend.Set(legend);
         // the y ticks give way while the tip's shadow runs through them
         s.TickUp.Set(chart * GwClear(s, s.TickUp, shadow));
         s.TickZero.Set(chart * GwClear(s, s.TickZero, shadow));
@@ -607,7 +638,24 @@ public partial class SacksSpiral
         if (s.BandMesh.Show(band) && s.BandMesh.Changed(ws)) GwBandP1(s, w);
         s.BandTag.Set(band);
         ulong us = GwMix(ws, GwQ(upto, 1e-4));
-        if (s.ExactMesh.Show(exact) && s.ExactMesh.Changed(us)) GwExactMesh(s, upto, w);
+        // the curves' glow: low, so gold and cyan keep their colours where they lie on each other
+        float curveGlow = Mathf.Clamp(Tw("gw.curveglow", 1f), 0f, 1f);
+        if (Mathf.Abs(curveGlow - s.CurveGlow) > .01f)
+        {
+            s.CurveGlow = curveGlow;
+            Factory.SetIntensity(s.ExactMesh.M.Renderer, Factory.GlowIntensity * curveGlow);
+            Factory.SetIntensity(s.PredMesh.M.Renderer, Factory.GlowIntensity * curveGlow);
+        }
+
+        if (s.ExactMesh.Show(exact * Mathf.Clamp01(Tw("gw.golddim", 1f))) && s.ExactMesh.Changed(us)) GwExactMesh(s, upto, w);
+        // one gold point of the primes' curve, at the dial
+        if (s.DotMesh.Show(Tw("gw.dot", 0f)) && s.DotMesh.Changed(GwMix(ws, GwQ(logx, 1e-5))))
+        {
+            LiveMesh dm = s.DotMesh.M;
+            dm.Begin();
+            if (logx >= GwLn2 - 1e-4f) GwDot(dm, s.C1.P(logx, GwExactAt(logx), .25f), Mathf.Max(.45f, 4.2f * w), GrhGold);
+            dm.End();
+        }
         // the prediction: the rows of GrhData.WobbleK either side of K, blended geometrically in K
         int[] ks = GrhData.WobbleK;
         int rows = Mathf.Min(ks.Length, GrhData.WobblePred.Length / GrhData.WobbleLogX.Length), r0 = 0;
@@ -740,7 +788,8 @@ public partial class SacksSpiral
         LiveMesh m = s.Arrows.M;
         m.Begin();
         // a deeper red than GrhRed for the ghost arrow: the arrows' bright glow would bloom GrhRed to pink
-        Color first = Color.Lerp(GrhGold, new Color(1f, .2f, .14f), ghost);
+        Color arrowCol = Color.Lerp(GrhGold, GrhCyan, Mathf.Clamp01(Tw("gw.cyan", 0f)));
+        Color first = Color.Lerp(arrowCol, new Color(1f, .2f, .14f), ghost);
         for (int j = 1; j <= s.Count; j++)
         {
             Vector3 a = s.Verts[j - 1], b = s.Verts[j], d = b - a;
@@ -748,7 +797,7 @@ public partial class SacksSpiral
             // shorter than positions here resolve (1/256 of a unit): still summed, just not drawn
             if (len < .003f) continue;
             float wj = w * s.Width[j - 1];
-            Color col = j == 1 ? first : GrhGold;
+            Color col = j == 1 ? first : arrowCol;
             m.Seg(a, b, col, wj);
             if (j <= GwHeadCount && len > .02f) GwHead(m, b, d / len, Mathf.Min(len * .38f, wj * 3.2f + .15f), col, wj * .85f);
         }
@@ -1012,7 +1061,7 @@ public partial class SacksSpiral
     {
         LiveMesh m = s.ExactMesh.M;
         m.Begin();
-        GwPlot(m, s.C1, GrhData.WobbleLogX, GrhData.WobbleLogX.Length, new GwSeries { S = GrhData.WobbleExact, Scale = 1e-5 }, upto, GrhGold, w * 1.3f, .1f);
+        GwPlot(m, s.C1, GrhData.WobbleLogX, GrhData.WobbleLogX.Length, new GwSeries { S = GrhData.WobbleExact, Scale = 1e-5 }, upto, GrhGold, w * 2.4f, .1f);
         m.End();
     }
 
@@ -1021,7 +1070,7 @@ public partial class SacksSpiral
         LiveMesh m = s.PredMesh.M;
         int n = GrhData.WobbleLogX.Length;
         m.Begin();
-        GwPlot(m, s.C1, GrhData.WobbleLogX, n, new GwSeries { S = GrhData.WobblePred, A = r0 * n, B = r1 * n, T = f, Scale = 1e-5 }, upto, GrhCyan, w * .75f, .15f);
+        GwPlot(m, s.C1, GrhData.WobbleLogX, n, new GwSeries { S = GrhData.WobblePred, A = r0 * n, B = r1 * n, T = f, Scale = 1e-5 }, upto, GrhCyan, w * 1.05f, .15f);
         m.End();
     }
 
