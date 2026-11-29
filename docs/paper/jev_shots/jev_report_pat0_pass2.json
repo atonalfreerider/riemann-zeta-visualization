@@ -1,0 +1,39 @@
+[
+ {
+  "shot": "pat0_shot3.png",
+  "flags": [
+   "does_not_show_intended"
+  ],
+  "text_cut_off": 0.18,
+  "labels_collide": 0.14,
+  "mostly_empty": 0.31,
+  "shows_intended": 0.4,
+  "clarity": 1.6,
+  "clarity_confidence": 0.51,
+  "input_tokens": 4274
+ },
+ {
+  "shot": "pat0_shot4.png",
+  "flags": [],
+  "text_cut_off": 0.24,
+  "labels_collide": 0.3,
+  "mostly_empty": 0.42,
+  "shows_intended": 0.79,
+  "clarity": 2.05,
+  "clarity_confidence": 0.63,
+  "input_tokens": 4264
+ },
+ {
+  "shot": "pat0_shot5.png",
+  "flags": [
+   "text_cut_off"
+  ],
+  "text_cut_off": 0.67,
+  "labels_collide": 0.33,
+  "mostly_empty": 0.41,
+  "shows_intended": 0.66,
+  "clarity": 1.99,
+  "clarity_confidence": 0.48,
+  "input_tokens": 4260
+ }
+]

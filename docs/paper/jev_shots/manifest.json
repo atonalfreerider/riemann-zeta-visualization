@@ -1,0 +1,44 @@
+[
+  {
+    "episode": "pat0",
+    "shot": "/home/john/Projects/riemann-zeta-visualization/docs/paper/jev_shots/pat0_shot1.png",
+    "t": 22.77,
+    "intended": "3D critical-line landscape showing zeta and Dirichlet L-function zeros aligned on Re s = 1/2 with Lean 4 GRH verification badge"
+  },
+  {
+    "episode": "pat0",
+    "shot": "/home/john/Projects/riemann-zeta-visualization/docs/paper/jev_shots/pat0_shot2.png",
+    "t": 58.61,
+    "intended": "Declaration card displaying the exact 100-digit prime 10^99 + 289 contrasted against Eratosthenes and AKS 285-day wall"
+  },
+  {
+    "episode": "pat0",
+    "shot": "/home/john/Projects/riemann-zeta-visualization/docs/paper/jev_shots/pat0_shot3.png",
+    "t": 84.38,
+    "intended": "3D 10x10x10 integer cube at 10^99 showing eliminated multiples of 2, 3, and 5 dropping away in red/orange while E8 gold hours float"
+  },
+  {
+    "episode": "pat0",
+    "shot": "/home/john/Projects/riemann-zeta-visualization/docs/paper/jev_shots/pat0_shot4.png",
+    "t": 98.32,
+    "intended": "3D integer cube after interval wheel elimination (94.5% gone) showing sparse cyan candidates and glowing gold 10^99 + 289"
+  },
+  {
+    "episode": "pat0",
+    "shot": "/home/john/Projects/riemann-zeta-visualization/docs/paper/jev_shots/pat0_shot5.png",
+    "t": 128.12,
+    "intended": "3D Sacks helix showing prime-base subgroup reduction where composite bases drop to bottom plane z=0 and prime bases rise to top plane z=1"
+  },
+  {
+    "episode": "pat0",
+    "shot": "/home/john/Projects/riemann-zeta-visualization/docs/paper/jev_shots/pat0_shot6.png",
+    "t": 166.76,
+    "intended": "3D compute-time skyscrapers comparing AKS, unreduced Bach, and 32-core Prime-Base Prover across 100 to 1,000 digits with exact times table"
+  },
+  {
+    "episode": "pat0",
+    "shot": "/home/john/Projects/riemann-zeta-visualization/docs/paper/jev_shots/pat0_shot7.png",
+    "t": 192.64,
+    "intended": "Final unconditional primality certificate card declaring N_100 = 10^99 + 289 and N_1000 = 10^999 + 7 prime with SHA-256 hashes"
+  }
+]

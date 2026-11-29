@@ -1,0 +1,67 @@
+{
+  "id": "pat0",
+  "num": 60,
+  "title": "Proving 100-to-1,000-Digit Primes in Milliseconds Post-GRH",
+  "beats": [
+    {
+      "id": "pat0_01",
+      "text": "The Generalized Riemann Hypothesis for Dirichlet L-functions has been formally proven and machine-verified in Lean 4. And that breakthrough transforms deterministic primality proving at one hundred to one thousand digits."
+    },
+    {
+      "id": "pat0_02",
+      "text": "In November twenty twenty-six, Levent Alpöge's Lean 4 proof passed verification by the Lean FRO and Mathlib Initiative, and independent kernels replayed the compressed grh-lean release."
+    },
+    {
+      "id": "pat0_03",
+      "text": "That immediately makes Miller's nineteen seventy-six test and Eric Bach's nineteen ninety explicit bound an unconditional deterministic primality proof."
+    },
+    {
+      "id": "pat0_04",
+      "text": "Here is our concrete declaration: the one-hundred-digit integer ten to the ninety-nine plus two hundred eighty-nine is unconditionally proven prime, and it is the smallest one-hundred-digit prime number."
+    },
+    {
+      "id": "pat0_05",
+      "text": "Compare how classic algorithms fail here. The Greek Sieve of Eratosthenes would need primes up to ten to the fifty, impossible in the physical universe. And deterministic AKS takes roughly two hundred eighty-five days on a single core."
+    },
+    {
+      "id": "pat0_06",
+      "text": "Watch our two-stage elimination algorithm in three dimensions. Start with a three-dimensional block of one thousand one-hundred-digit integers at ten to the ninety-nine."
+    },
+    {
+      "id": "pat0_07",
+      "text": "First, eliminate even numbers modulo two: half the cube drops away. Next, drop multiples of three and five: seventy-three percent falls away, leaving only E8's eight gold residue classes."
+    },
+    {
+      "id": "pat0_08",
+      "text": "Sweep an interval wheel of primes up to fifty thousand: ninety-four point five percent of every composite vanishes in two point four milliseconds, leaving just a few floating prime candidates."
+    },
+    {
+      "id": "pat0_09",
+      "text": "Now comes the key mathematical speedup for Stage Two: Prime-Base Subgroup Reduction. Bach's unconditional bound at one hundred digits requires checking every integer up to one hundred three thousand nine hundred twenty-eight."
+    },
+    {
+      "id": "pat0_10",
+      "text": "Because all Miller-Rabin strong non-witnesses live inside a proper multiplicative subgroup, if every prime base up to that bound passes, every composite base must pass too. Every composite base falls away, leaving only nine thousand nine hundred twenty-four prime bases."
+    },
+    {
+      "id": "pat0_11",
+      "text": "That subgroup reduction alone cuts modular exponentiations by ten point five times at one hundred digits, and by fifteen point one times at one thousand digits."
+    },
+    {
+      "id": "pat0_12",
+      "text": "Now look at the live measured compute-time skyscrapers on our thirty-two-core machine. At one hundred digits, unreduced single-core Bach takes one point eight eight seconds. Our prime-base prover certifies ten to the ninety-nine plus two eighty-nine in seventy-one milliseconds."
+    },
+    {
+      "id": "pat0_13",
+      "text": "At two hundred digits, two hundred seventy-four milliseconds. At three hundred digits, one point four eight seconds. At five hundred digits, fourteen point six seconds."
+    },
+    {
+      "id": "pat0_14",
+      "text": "And we pushed all the way to one thousand digits: certifying ten to the nine hundred ninety-nine plus seven across all seven hundred thousand seven hundred nine prime bases in six point one nine minutes, over fifteen billion times faster than AKS."
+    },
+    {
+      "id": "pat0_15",
+      "text": "The code, benchmarks, and SHA-256 certificates are open and reproducible. Test our declaration yourself: ten to the ninety-nine plus two hundred eighty-nine is unconditionally prime."
+    }
+  ]
+}
