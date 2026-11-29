@@ -17,16 +17,16 @@
 
 Hi HN — John Voorhees here (co-authored with Google Neon).
 
-With the Lean FRO and Mathlib Initiative’s November 21, 2026 confirmation of Levent Alpöge’s Lean 4 formalization of the Generalized Riemann Hypothesis (GRH) for Dirichlet L-functions (and the compressed `lsernau/grh-lean` release independently replayed by `nanoda`, `lean4lean`, `con-leche`, and `con-ron` on Nov 25), one of the cleanest immediate consequences in computational number theory is that **Miller (1976) + Eric Bach’s explicit bound (1990)** is now an **unconditional, deterministic, polynomial-time primality prover**.
+In November 2026, Levent Alpöge released a Lean 4 formalization of the Riemann Hypothesis (RH) and the Generalized Riemann Hypothesis (GRH) for Dirichlet L-functions: the Lean FRO and Mathlib Initiative certified the classical RH statement and proof on Nov 21, MIT mathematician Andrew Sutherland published independent sandboxed rebuilds and verification logs covering GRH for Dirichlet L-functions, and Luke Sernau et al.'s compressed `lsernau/grh-lean` release (Nov 25) passed independent kernel replays (`nanoda`, `lean4lean`, `con-leche`, `con-ron`). One of the cleanest immediate consequences in computational number theory is that **Miller (1976) + Eric Bach’s explicit bound (1990)** is now an **unconditional, deterministic, polynomial-time primality prover**.
 
-We wanted to test what unconditional deterministic Miller–Bach actually looks like in practice today on commodity hardware, from **100 to 1,000 decimal digits**, and publish a clean, reproducible certification report + open-source verifier (`Tools/grh_prime_prover.py`).
+We wanted to test what unconditional deterministic Miller–Bach actually looks like in practice today on commodity hardware, from **100 to 1,000 decimal digits**, and publish a clean, reproducible certification report + open-source verifier (`grh_prime_prover.py`).
 
 ### Prior Art (Explicitly Crediting the Theory)
 None of the underlying theorems are new—we want to be 100% transparent about that:
 - **Miller (1976)**: deterministic polynomial-time primality test under GRH.
 - **Monier (1980) / Rabin (1980)**: all strong Miller–Rabin non-witnesses $S(N)$ lie inside a proper multiplicative subgroup $H_N \subsetneq (\mathbb{Z}/N\mathbb{Z})^\times$.
 - **Bach (1990, Theorem 4)**: explicit bound $B(N) = \lfloor 2(\ln N)^2 \rfloor$ under GRH, plus the classical subgroup-closure corollary that checking *prime bases* $p \le B(N)$ suffices (saving $\Theta(\log\log N)$ exponentiations: `10.47x` at 100 digits, `15.10x` at 1,000 digits).
-- **Alpöge / Lean FRO / Mathlib Initiative / Sernau et al. (Nov 2026)**: Lean 4 formalization and kernel verification of GRH for Dirichlet L-functions.
+- **Alpöge (Nov 2026)**: Lean 4 formalization of RH and GRH for Dirichlet L-functions; **Lean FRO & Mathlib Initiative (Nov 21, 2026)**: certification of the classical RH proof; **Andrew Sutherland (MIT)**: independent verification logs covering GRH; **Sernau et al. (Nov 25, 2026)**: compressed `lsernau/grh-lean` replays across independent kernels.
 
 Our contribution is the **first post-GRH open-source operational certification tool, live 100–1,000-digit empirical benchmark, and explicit reproducible certificates** for the smallest 100-, 200-, 300-, 500-, and 1,000-digit primes.
 

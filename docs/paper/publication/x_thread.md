@@ -21,11 +21,12 @@ Paper + open-source verifier + 3D explainer 🧵👇
 ### Post 2 (What Changed in November 2026)
 Why does this matter now?
 
-On Nov 21, 2026, the Lean FRO & Mathlib Initiative confirmed Levent Alpöge’s Lean 4 proof of RH & GRH for Dirichlet L-functions (using only standard axioms), and `lsernau/grh-lean` (Nov 25) passed independent kernel checkers (`nanoda`, `lean4lean`, `con-leche`, `con-ron`).
+In Nov 2026, Levent Alpöge released a Lean 4 formalization of RH and GRH for Dirichlet L-functions:
+• Nov 21: Lean FRO & Mathlib Initiative certified the classical RH proof
+• MIT's Andrew Sutherland published independent sandboxed checks covering GRH
+• Nov 25: `lsernau/grh-lean` passed independent kernel replays (`nanoda`, `lean4lean`, `con-leche`, `con-ron`)
 
-That lifts "assuming GRH" off Miller (1976) + Eric Bach’s explicit witness bound (1990): a ≤ ⌊2(ln N)²⌋.
-
-Deterministic Miller–Bach is now unconditional.
+That lifts "assuming GRH" off Miller (1976) + Eric Bach’s explicit bound (1990): a ≤ ⌊2(ln N)²⌋. Deterministic Miller–Bach is now unconditional.
 
 ---
 
