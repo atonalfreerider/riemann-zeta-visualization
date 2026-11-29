@@ -1,6 +1,8 @@
 # Unconditional Deterministic Primality Certification at 100 to 1,000 Digits Post-GRH: Prime-Base Subgroup Reduction, Interval Wheel Elimination, and Empirical Benchmarks
 
+**Authors:** John Voorhees and Google Neon  
 **Date:** November 29, 2026  
+**Repository & Verifier:** `Tools/grh_prime_prover.py`  
 **Keywords:** Deterministic primality proving, Generalized Riemann Hypothesis (GRH), Miller–Rabin test, Bach explicit bound, Prime-base subgroup reduction, AKS comparison, Lean 4 formal verification, 100-digit prime certification, 1,000-digit prime certification  
 **MSC 2020:** 11Y11 (Primality), 11M26 (Nonreal zeros of $\zeta(s)$ and $L(s,\chi)$), 11A51 (Factorization; primality)
 
@@ -34,7 +36,14 @@ For half a century, computational number theory lived with a sharp divide betwee
 
 In November 2026, Levent Alpöge released a Lean 4 formalization establishing both the Riemann Hypothesis and the Generalized Riemann Hypothesis for all Dirichlet $L$-functions. On November 21, 2026, the Lean FRO and Mathlib Initiative jointly confirmed that the formalization compiles against Mathlib’s canonical definitions using solely Lean’s standard foundational axioms (`propext`, `Classical.choice`, `Quot.sound`). Four days later (November 25, 2026), Luke Sernau and collaborators published `lsernau/grh-lean`, compressing the formalization by over $99.5\%$ into readable (`grh/`, $\sim 300\text{K}$ lines) and compact (`grh-compact/`, $\sim 76\text{K}$ lines) editions independently replayed by multiple external kernels (`nanoda`, `lean4lean`, `con-leche`, `con-ron`).
 
-Because GRH for Dirichlet $L$-functions is now a machine-verified theorem, **Bach’s 1990 explicit witness bound becomes unconditionally valid**. This paper turns that milestone into a concrete, testable, high-speed deterministic primality certification algorithm at 100 to 1,000 digits, proves its exact subgroup-based base reduction, benchmarks it directly against both AKS and unreduced Bach certification, and declares explicitly certified prime numbers at 100, 200, 300, 500, and 1,000 decimal digits.
+Because GRH for Dirichlet $L$-functions is now a machine-verified theorem, **Bach’s 1990 explicit witness bound becomes unconditionally valid**.
+
+### Prior Art & Exact Scope of Contribution
+
+To maintain strict scholarly precision, we separate **established classical theory** from **the contribution of this report**:
+
+- **Classical foundations (prior art):** The deterministic polynomial-time primality criterion under GRH is due to **Miller (1976)**; proper subgroup containment of strong non-witnesses is due to **Monier (1980)** and **Rabin (1980)**; the sharp explicit constant $B(N) = \lfloor 2(\ln N)^2 \rfloor$ is due to **Bach (1990, Theorem 4)**, together with the well-known subgroup-closure corollary that checking *prime bases* $p \le B(N)$ suffices (see also Crandall & Pomerance 2005). Incremental small-prime interval wheel sieving is standard practice across OpenSSL, GMP, and FLINT. The Lean 4 proof of GRH for Dirichlet $L$-functions is due to **Alpöge (Nov 2026)**, verified by the **Lean FRO & Mathlib Initiative (Nov 21, 2026)** and compressed by **Sernau et al. (`lsernau/grh-lean`, Nov 25, 2026)**.
+- **Our contribution (first post-GRH operational & empirical certification report):** We present the first public, reproducible, multi-core post-GRH deterministic primality prover (`GRH-PrimeProver`), empirically quantifying the exact practical speedup of prime-base subgroup restriction ($10.47\times\text{–}15.10\times$) combined with 32-core GMP parallelism ($26.3\times\text{–}209.3\times$ over unreduced single-core Bach; $>3.45\times 10^8\times$ to $>1.57\times 10^{10}\times$ over AKS FFT lower bounds) across **100 to 1,000 decimal digits**, and issuing explicit, independently re-verifiable primality certificates for the smallest 100-, 200-, 300-, 500-, and 1,000-digit primes ($N_{100} = 10^{99} + 289$ through $N_{1000} = 10^{999} + 7$).
 
 ---
 
