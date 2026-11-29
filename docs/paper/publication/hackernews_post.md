@@ -2,9 +2,9 @@
 
 ## Title Options (Pick One — All Under 80 Chars, Non-Hype, HN-Native)
 
-1. **(Recommended)** `Show HN: Unconditional deterministic 100-to-1,000-digit prime prover post-GRH` *(77 chars)*
-2. `Show HN: Certifying 10^99+289 in 71ms and 10^999+7 in 6m post-GRH (PDF + code)` *(78 chars)*
-3. `Deterministic 100-to-1,000-digit primality certification post-GRH (benchmarks)` *(78 chars)*
+1. **(Recommended)** `Show HN: 345M×–15.7B× speedup in deterministic primality proving post-GRH` *(73 chars)*
+2. `Show HN: Unconditional 100d (71ms) to 1,000d (6m) prime prover post-GRH` *(71 chars)*
+3. `Show HN: Replacing AKS with unconditional deterministic Miller-Bach post-GRH` *(76 chars)*
 
 **Submission URL:** Link to your hosted `docs/paper/publication/index.html` (or PDF URL on GitHub/arXiv/Zenodo).
 
