@@ -6,7 +6,10 @@
 2. `Show HN: Unconditional 100d (71ms) to 1,000d (6m) prime prover post-GRH` *(71 chars)*
 3. `Show HN: Replacing AKS with unconditional deterministic Miller-Bach post-GRH` *(76 chars)*
 
-**Submission URL:** Link to your hosted `docs/paper/publication/index.html` (or PDF URL on GitHub/arXiv/Zenodo).
+**Submission URL:** `https://atonalfreerider.github.io/grh-prime-prover/`  
+**Direct PDF URL:** `https://atonalfreerider.github.io/grh-prime-prover/unconditional_grh_primality_100_to_1000_digits.pdf`  
+**GitHub Repo:** `https://github.com/atonalfreerider/grh-prime-prover`  
+**3D Explainer Video (v1.0.0):** `https://github.com/atonalfreerider/grh-prime-prover/releases/download/v1.0.0/60-pat0-grh-prover-vertical.mp4`
 
 ---
 
@@ -42,8 +45,15 @@ Our contribution is the **first post-GRH open-source operational certification t
 
 ### Reproduce in One Command
 ```bash
-python Tools/grh_prime_prover.py --verify "10^99+289"   # ~71 ms on 32 cores
-python Tools/grh_prime_prover.py --verify "10^999+7"    # ~6.2 min on 32 cores
+git clone https://github.com/atonalfreerider/grh-prime-prover
+cd grh-prime-prover
+python3 grh_prime_prover.py --verify "10^99+289"   # ~71 ms on 32 cores
+python3 grh_prime_prover.py --verify "10^999+7"    # ~6.2 min on 32 cores
 ```
 
-PDF, LaTeX source, raw benchmark JSON, and a 3D explainer video are all in the repo. Happy to answer questions about the subgroup proof, GMP scaling, or benchmark methodology!
+Publication page: https://atonalfreerider.github.io/grh-prime-prover/  
+PDF: https://atonalfreerider.github.io/grh-prime-prover/unconditional_grh_primality_100_to_1000_digits.pdf  
+Repo & benchmarks: https://github.com/atonalfreerider/grh-prime-prover  
+3D explainer video: https://github.com/atonalfreerider/grh-prime-prover/releases/download/v1.0.0/60-pat0-grh-prover-vertical.mp4
+
+Happy to answer questions about the subgroup proof, GMP scaling, or benchmark methodology!

@@ -65,9 +65,10 @@ To be crystal clear about where this fits:
 Paper (PDF + LaTeX), raw benchmark JSON, SHA-256 certificates, and open-source verifier by John Voorhees & Google Neon:
 
 Re-verify our 100-digit prime declaration yourself in 71 ms:
-`python Tools/grh_prime_prover.py --verify "10^99+289"`
+`python3 grh_prime_prover.py --verify "10^99+289"`
 
 SHA-256 (N_100): `d16abbce1d1ee2f015009648c77fde44457eb30cb7be031b40865e042d9f24ee`
 
-📄 Preprint & PDF: [INSERT URL]
-💻 Code & Benchmarks: [INSERT GITHUB URL]
+📄 Publication & PDF: https://atonalfreerider.github.io/grh-prime-prover/
+💻 Code & Benchmarks: https://github.com/atonalfreerider/grh-prime-prover
+🎬 3D Explainer MP4: https://github.com/atonalfreerider/grh-prime-prover/releases/tag/v1.0.0
