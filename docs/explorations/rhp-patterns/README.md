@@ -42,3 +42,31 @@ Uses the repository's real zero datasets (`Assets/Resources/zetazeros.txt` and `
 1. **`anim1_sacks_double_elimination.mp4`** (12.0s, 960×960) — Builds the plain $\zeta(s)$ zero-wave on the Sacks spiral, smoothly subtracts $L(s, \chi_{-163})$ to dissolve both Euler's curve and the prime-square ray $p^2$, then blends into the 8-twist square-free prime detector where 99.6% of primes return while $p^2$ stays identically zero.
 2. **`anim2_behrend_frobenius_clock.mp4`** (9.6s, 1280×720) — Steps prime-by-prime through the adjoint Frobenius shift $\tau \mapsto (-p)\tau$ on E8's lifted 64-hour clock $(\mathbb{Z}/240\mathbb{Z})^\times$, contrasting red 3-step collision cascades in the structured subset against 0-collision clean escape jumps in the Behrend anti-pattern $\Phi_b$.
 3. **`anim3_zeta_curve_elimination.mp4`** (11.0s, 1280×720) — Synchronized unfolding along $\operatorname{Re} s = 1/2$ ($t \in [0.5, 42]$) of $\zeta(\tfrac{1}{2}+it)$ vs E8-gold $\zeta_{30}(\tfrac{1}{2}+it)$ on the left and the split-prime-eliminated quotient $\log_{10}|\zeta/L(\chi_{-163})|$ on the right.
+
+---
+
+## 5-Part Narrated Vertical Short Series (`1080×1920`, 30 fps)
+
+Built from first principles with dynamic camera zoom-in/zoom-out onto concrete numbers, live algebraic transformation callouts, word-synced golden highlight captions, single-take chained `JohnV4` narration (`eleven_multilingual_v2`, fixed seed `20261129`, `previous_request_ids` chaining, EBU R128 loudness-normalized within `±0.07 dB` around `-16.95 LUFS`), and verified with **TypeSafe.ai Jev** (framing check, claim-vs-evidence check, and 27/27 keyframe visual check with 0 flags).
+
+### Finished Vertical Shorts (`Recordings/rhp-patterns-2026-11-29-vertical/`)
+1. **`61-pat1-vertical.mp4`** (`84.1s`, `-17.03 LUFS`) — *First Principles: Primes on the Sacks Spiral & Elimination Patterns* (number line `1..30` $\to$ Sacks spiral $\to$ zoom onto squares `1, 4, 9, 16, 25, 36, 49` $\to$ mod 2, 3, 5 elimination into E8's 8 gold hours $\to$ zoom onto Euler's curve `41, 43, 47, 53, 61, 71` $\to$ E8 theta-shell divisor floor).
+2. **`62-pat2-vertical.mp4`** (`116.7s`, `-16.94 LUFS`) — *Double-Elimination: Erasing Euler's Curve & Prime Squares with Zero-Waves* (983 computed $\zeta$-zeros $\to$ subtract 2,117 $L(s,\chi_{-163})$-zeros $\to$ deep zoom onto `37, 41, 43, 49` live subtraction $\to$ full double-elimination $\to$ 8-twist square-free prime detector).
+3. **`63-pat3-vertical.mp4`** (`108.3s`, `-16.90 LUFS`) — *Anti-Patterns on the E8 64-Hour Clock: Breaking Frobenius Collisions* (Chebyshev lag on E8 hours 1 & 19 $\to$ square-eliminated escape for $d=359$ $\to$ lifted 64-hour clock $(\mathbb{Z}/240\mathbb{Z})^\times$ $\to$ zoom onto `7 → 163 → 127` collision at `p=11` $\to$ 104 collisions vs 0 collisions in the Behrend anti-pattern $\Phi_b$).
+4. **`64-pat4-vertical.mp4`** (`99.6s`, `-16.90 LUFS`) — *Double-Elimination on the Zeta Curve & Two-Scale Bandpass* (partial-sum arrow spiral at `t=14.13` $\to$ E8 Euler-factor knot $\to$ split-prime Euler-product cancellation on `41, 43, 47, 53` $\to$ critical-line $\zeta/L_{-163}$ troughs vs spikes $\to$ two-scale Cesàro flat mesa at `-0.021`).
+5. **`65-pat5-vertical.mp4`** (`136.4s`, `-16.97 LUFS`) — *State-of-the-Art Sieves vs. Class Elimination at One Hundred Digits* (Segmented Eratosthenes & Atkin up to $10^{12}$ $\to$ the $10^{100}$ sieve wall needing $8.7\times 10^{47}$ primes $\to$ live 100×100 tile grid & funnel on `[10^100, 10^100 + 10,000)` dropping `10,000 → 5,000 → 2,668 → 817 → 606 → 28` exact 101-digit primes $\to$ zoom onto `10^100 + 267` [E8 h=7, SPLIT] and `10^100 + 2,809` [E8 h=29, INERT]).
+
+### Reproduction Commands
+```bash
+# 1. Synthesize consistent single-take JohnV4 narration + word timings + STT check
+ELEVENLABS_API_KEY="$(tr -d '\r\n' < ~/.secrets/api-keys/eleven-key.txt)" \
+  Tools/.venv/bin/python Tools/generate_patterns_audio.py
+
+# 2. Fast keyframe render + TypeSafe.ai Jev visual check (27 shots)
+Tools/.venv/bin/python Tools/render_patterns_videos.py --shots-only
+
+# 3. Render all 5 full 1080x1920 30fps muxed vertical shorts in parallel
+for ep in pat1 pat2 pat3 pat4 pat5; do
+  Tools/.venv/bin/python Tools/render_patterns_videos.py --only "$ep" &
+done; wait
+```

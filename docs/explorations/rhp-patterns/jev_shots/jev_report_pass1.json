@@ -1,0 +1,317 @@
+[
+ {
+  "shot": "pat1_shot1.png",
+  "flags": [
+   "mostly_empty",
+   "does_not_show_intended"
+  ],
+  "text_cut_off": 0.29,
+  "labels_collide": 0.12,
+  "mostly_empty": 0.83,
+  "shows_intended": 0.29,
+  "clarity": 2.58,
+  "clarity_confidence": 0.59,
+  "input_tokens": 4250
+ },
+ {
+  "shot": "pat1_shot2.png",
+  "flags": [
+   "does_not_show_intended"
+  ],
+  "text_cut_off": 0.16,
+  "labels_collide": 0.11,
+  "mostly_empty": 0.21,
+  "shows_intended": 0.31,
+  "clarity": 2.34,
+  "clarity_confidence": 0.34,
+  "input_tokens": 4268
+ },
+ {
+  "shot": "pat1_shot3.png",
+  "flags": [],
+  "text_cut_off": 0.15,
+  "labels_collide": 0.08,
+  "mostly_empty": 0.09,
+  "shows_intended": 0.83,
+  "clarity": 2.16,
+  "clarity_confidence": 0.52,
+  "input_tokens": 4261
+ },
+ {
+  "shot": "pat1_shot4.png",
+  "flags": [],
+  "text_cut_off": 0.14,
+  "labels_collide": 0.11,
+  "mostly_empty": 0.08,
+  "shows_intended": 0.8,
+  "clarity": 2.24,
+  "clarity_confidence": 0.54,
+  "input_tokens": 4277
+ },
+ {
+  "shot": "pat1_shot5.png",
+  "flags": [],
+  "text_cut_off": 0.11,
+  "labels_collide": 0.1,
+  "mostly_empty": 0.08,
+  "shows_intended": 0.84,
+  "clarity": 1.99,
+  "clarity_confidence": 0.76,
+  "input_tokens": 4261
+ },
+ {
+  "shot": "pat2_shot1.png",
+  "flags": [
+   "does_not_show_intended"
+  ],
+  "text_cut_off": 0.19,
+  "labels_collide": 0.1,
+  "mostly_empty": 0.08,
+  "shows_intended": 0.37,
+  "clarity": 1.65,
+  "clarity_confidence": 0.32,
+  "input_tokens": 4250
+ },
+ {
+  "shot": "pat2_shot2.png",
+  "flags": [],
+  "text_cut_off": 0.09,
+  "labels_collide": 0.11,
+  "mostly_empty": 0.04,
+  "shows_intended": 0.78,
+  "clarity": 2.23,
+  "clarity_confidence": 0.55,
+  "input_tokens": 4251
+ },
+ {
+  "shot": "pat2_shot3.png",
+  "flags": [],
+  "text_cut_off": 0.14,
+  "labels_collide": 0.11,
+  "mostly_empty": 0.06,
+  "shows_intended": 0.87,
+  "clarity": 2.39,
+  "clarity_confidence": 0.52,
+  "input_tokens": 4274
+ },
+ {
+  "shot": "pat2_shot4.png",
+  "flags": [],
+  "text_cut_off": 0.12,
+  "labels_collide": 0.1,
+  "mostly_empty": 0.05,
+  "shows_intended": 0.92,
+  "clarity": 2.33,
+  "clarity_confidence": 0.48,
+  "input_tokens": 4279
+ },
+ {
+  "shot": "pat2_shot5.png",
+  "flags": [
+   "does_not_show_intended"
+  ],
+  "text_cut_off": 0.11,
+  "labels_collide": 0.09,
+  "mostly_empty": 0.05,
+  "shows_intended": 0.4,
+  "clarity": 1.74,
+  "clarity_confidence": 0.26,
+  "input_tokens": 4254
+ },
+ {
+  "shot": "pat2_shot6.png",
+  "flags": [],
+  "text_cut_off": 0.15,
+  "labels_collide": 0.12,
+  "mostly_empty": 0.08,
+  "shows_intended": 0.83,
+  "clarity": 2.11,
+  "clarity_confidence": 0.6,
+  "input_tokens": 4263
+ },
+ {
+  "shot": "pat3_shot1.png",
+  "flags": [],
+  "text_cut_off": 0.13,
+  "labels_collide": 0.18,
+  "mostly_empty": 0.2,
+  "shows_intended": 0.77,
+  "clarity": 1.78,
+  "clarity_confidence": 0.58,
+  "input_tokens": 4267
+ },
+ {
+  "shot": "pat3_shot2.png",
+  "flags": [],
+  "text_cut_off": 0.23,
+  "labels_collide": 0.12,
+  "mostly_empty": 0.1,
+  "shows_intended": 0.55,
+  "clarity": 1.54,
+  "clarity_confidence": 0.46,
+  "input_tokens": 4250
+ },
+ {
+  "shot": "pat3_shot3.png",
+  "flags": [],
+  "text_cut_off": 0.32,
+  "labels_collide": 0.27,
+  "mostly_empty": 0.14,
+  "shows_intended": 0.86,
+  "clarity": 1.93,
+  "clarity_confidence": 0.58,
+  "input_tokens": 4271
+ },
+ {
+  "shot": "pat3_shot4.png",
+  "flags": [
+   "does_not_show_intended"
+  ],
+  "text_cut_off": 0.13,
+  "labels_collide": 0.14,
+  "mostly_empty": 0.17,
+  "shows_intended": 0.06,
+  "clarity": 2.14,
+  "clarity_confidence": 0.49,
+  "input_tokens": 4256
+ },
+ {
+  "shot": "pat3_shot5.png",
+  "flags": [],
+  "text_cut_off": 0.12,
+  "labels_collide": 0.11,
+  "mostly_empty": 0.35,
+  "shows_intended": 0.68,
+  "clarity": 2.46,
+  "clarity_confidence": 0.47,
+  "input_tokens": 4258
+ },
+ {
+  "shot": "pat4_shot1.png",
+  "flags": [],
+  "text_cut_off": 0.17,
+  "labels_collide": 0.15,
+  "mostly_empty": 0.3,
+  "shows_intended": 0.58,
+  "clarity": 2.36,
+  "clarity_confidence": 0.5,
+  "input_tokens": 4255
+ },
+ {
+  "shot": "pat4_shot2.png",
+  "flags": [],
+  "text_cut_off": 0.19,
+  "labels_collide": 0.28,
+  "mostly_empty": 0.34,
+  "shows_intended": 0.62,
+  "clarity": 2.24,
+  "clarity_confidence": 0.52,
+  "input_tokens": 4258
+ },
+ {
+  "shot": "pat4_shot3.png",
+  "flags": [],
+  "text_cut_off": 0.24,
+  "labels_collide": 0.4,
+  "mostly_empty": 0.11,
+  "shows_intended": 0.78,
+  "clarity": 2.59,
+  "clarity_confidence": 0.58,
+  "input_tokens": 4265
+ },
+ {
+  "shot": "pat4_shot4.png",
+  "flags": [],
+  "text_cut_off": 0.42,
+  "labels_collide": 0.37,
+  "mostly_empty": 0.1,
+  "shows_intended": 0.88,
+  "clarity": 2.33,
+  "clarity_confidence": 0.56,
+  "input_tokens": 4278
+ },
+ {
+  "shot": "pat4_shot5.png",
+  "flags": [],
+  "text_cut_off": 0.47,
+  "labels_collide": 0.5,
+  "mostly_empty": 0.16,
+  "shows_intended": 0.87,
+  "clarity": 2.57,
+  "clarity_confidence": 0.57,
+  "input_tokens": 4271
+ },
+ {
+  "shot": "pat5_shot1.png",
+  "flags": [],
+  "text_cut_off": 0.18,
+  "labels_collide": 0.26,
+  "mostly_empty": 0.19,
+  "shows_intended": 0.5,
+  "clarity": 2.47,
+  "clarity_confidence": 0.48,
+  "input_tokens": 4254
+ },
+ {
+  "shot": "pat5_shot2.png",
+  "flags": [
+   "labels_collide"
+  ],
+  "text_cut_off": 0.24,
+  "labels_collide": 0.71,
+  "mostly_empty": 0.19,
+  "shows_intended": 0.83,
+  "clarity": 2.2,
+  "clarity_confidence": 0.51,
+  "input_tokens": 4274
+ },
+ {
+  "shot": "pat5_shot3.png",
+  "flags": [
+   "does_not_show_intended",
+   "unclear"
+  ],
+  "text_cut_off": 0.16,
+  "labels_collide": 0.07,
+  "mostly_empty": 0.25,
+  "shows_intended": 0.36,
+  "clarity": 1.14,
+  "clarity_confidence": 0.0,
+  "input_tokens": 4286
+ },
+ {
+  "shot": "pat5_shot4.png",
+  "flags": [],
+  "text_cut_off": 0.14,
+  "labels_collide": 0.06,
+  "mostly_empty": 0.19,
+  "shows_intended": 0.78,
+  "clarity": 1.84,
+  "clarity_confidence": 0.38,
+  "input_tokens": 4268
+ },
+ {
+  "shot": "pat5_shot5.png",
+  "flags": [
+   "does_not_show_intended"
+  ],
+  "text_cut_off": 0.13,
+  "labels_collide": 0.24,
+  "mostly_empty": 0.44,
+  "shows_intended": 0.32,
+  "clarity": 2.12,
+  "clarity_confidence": 0.13,
+  "input_tokens": 4294
+ },
+ {
+  "shot": "pat5_shot6.png",
+  "flags": [],
+  "text_cut_off": 0.26,
+  "labels_collide": 0.09,
+  "mostly_empty": 0.17,
+  "shows_intended": 0.56,
+  "clarity": 2.45,
+  "clarity_confidence": 0.46,
+  "input_tokens": 4269
+ }
+]

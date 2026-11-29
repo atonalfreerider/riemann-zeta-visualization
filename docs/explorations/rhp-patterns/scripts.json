@@ -1,0 +1,236 @@
+{
+  "series": "Prime Elimination: Patterns & Anti-Patterns (5-part first-principles vertical short series)",
+  "episodes": [
+    {
+      "id": "pat1",
+      "num": 61,
+      "title": "First Principles: Primes on the Sacks Spiral & Elimination Patterns",
+      "beats": [
+        {
+          "id": "pat1_01",
+          "text": "Primes look random on a flat number line. So let us build a pattern detector from first principles, one elimination at a time."
+        },
+        {
+          "id": "pat1_02",
+          "text": "Wrap the counting numbers onto the Sacks spiral, placing every integer n at radius square root of n and angle one full turn per root."
+        },
+        {
+          "id": "pat1_03",
+          "text": "Zoom in on the horizontal ray pointing right. Every perfect square lands cleanly in a straight line: one, four, nine, sixteen, twenty-five, thirty-six, forty-nine."
+        },
+        {
+          "id": "pat1_04",
+          "text": "Now watch classic elimination patterns carve away composites. Remove multiples of two, and half of all integers vanish. Remove multiples of three, and two thirds are gone."
+        },
+        {
+          "id": "pat1_05",
+          "text": "Remove multiples of five, and seventy-three percent of every integer disappears. Only eight residue classes modulo thirty remain: one, seven, eleven, thirteen, seventeen, nineteen, twenty-three, and twenty-nine."
+        },
+        {
+          "id": "pat1_06",
+          "text": "Those eight gold hours match the symmetries of the E8 lattice. Zoom into forty-one, forty-three, forty-seven, fifty-three, sixty-one, and seventy-one."
+        },
+        {
+          "id": "pat1_07",
+          "text": "They trace Euler's famous quadratic polynomial, k squared plus k plus forty-one, producing forty consecutive primes before finally hitting forty-one squared."
+        },
+        {
+          "id": "pat1_08",
+          "text": "Zoom out to the classical E8 theta-shell divisor floor. Every composite lifts above zero from its extra divisors, while every prime sits flat at height zero. Next, we test how quadratic characters slice those primes using zero-waves."
+        }
+      ]
+    },
+    {
+      "id": "pat2",
+      "num": 62,
+      "title": "Double-Elimination: Erasing Euler's Curve & Prime Squares with Zero-Waves",
+      "beats": [
+        {
+          "id": "pat2_01",
+          "text": "Can we isolate prime classes directly from critical-line zeros, without running a sieve? Let us examine the double-elimination weight used in the claimed proof."
+        },
+        {
+          "id": "pat2_02",
+          "text": "Using Riemann's nineteenth-century explicit formula, take nine hundred eighty-three tabulated zeros of zeta up to height fourteen hundred, and sum their cosine waves on the Sacks spiral with no primality table."
+        },
+        {
+          "id": "pat2_03",
+          "text": "Every prime up to four hundred spikes in gold. Zoom in: Euler's curve glows bright green, and prime squares like four, nine, twenty-five, and forty-nine glow along the right ray."
+        },
+        {
+          "id": "pat2_04",
+          "text": "Now bring in two thousand one hundred seventeen computed zeros of the Dirichlet L-function for minus one sixty-three, and subtract its wave from zeta's wave."
+        },
+        {
+          "id": "pat2_05",
+          "text": "Zoom straight into four numbers: thirty-seven, forty-one, forty-three, and forty-nine. Watch the classical character arithmetic happen live."
+        },
+        {
+          "id": "pat2_06",
+          "text": "Forty-one and forty-three split in this quadratic field, so their character is plus one. Their two waves match at roughly zero point five zero and subtract down to zero point zero zero one. Euler's curve vanishes."
+        },
+        {
+          "id": "pat2_07",
+          "text": "Forty-nine is seven squared. Because plus or minus one squared is always plus one, its waves match at roughly zero point two five and cancel to zero point zero zero one. Every prime square vanishes too."
+        },
+        {
+          "id": "pat2_08",
+          "text": "Meanwhile, thirty-seven is inert, with character minus one. Zero point five zero one minus negative zero point five zero zero doubles cleanly to one point zero zero zero."
+        },
+        {
+          "id": "pat2_09",
+          "text": "Zoom out: subtracting these two Dirichlet waves cancels both Euler's curve and the prime-square ray at once. Now average eight quadratic characters together."
+        },
+        {
+          "id": "pat2_10",
+          "text": "By elementary quadratic reciprocity, ninety-nine point five percent of all primes up to ten thousand light right back up, while one hundred percent of prime squares stay identically zero."
+        }
+      ]
+    },
+    {
+      "id": "pat3",
+      "num": 63,
+      "title": "Anti-Patterns on the E8 64-Hour Clock: Breaking Frobenius Collisions",
+      "beats": [
+        {
+          "id": "pat3_01",
+          "text": "Sometimes the strongest mathematical tool is a deliberate anti-pattern: forbidding arithmetic regularity so interference cannot build up."
+        },
+        {
+          "id": "pat3_02",
+          "text": "First, look at Chebyshev's classical prime race on E8's eight gold hours modulo thirty. Hours one and nineteen lag persistently below zero."
+        },
+        {
+          "id": "pat3_03",
+          "text": "Why? Zoom into the prime squares: forty-nine leaves remainder nineteen, one twenty-one leaves remainder one, and one sixty-nine leaves remainder nineteen. Prime squares steal weight from hours one and nineteen."
+        },
+        {
+          "id": "pat3_04",
+          "text": "When we compute the square-eliminated weight described in the note using discriminant three fifty-nine, prime squares drop out of the sum, and in our test up to four hundred thousand, hour nineteen rises above zero."
+        },
+        {
+          "id": "pat3_05",
+          "text": "Next, lift the eight residue classes modulo thirty to the multiplicative group modulo two forty. Each gold hour splits into eight fibers, forming a classical sixty-four-hour clock."
+        },
+        {
+          "id": "pat3_06",
+          "text": "Each prime p acts on this finite clock by multiplying every station by negative p modulo two forty. Take a regular subset of twenty-four stations on hours seven, thirteen, and nineteen."
+        },
+        {
+          "id": "pat3_07",
+          "text": "Zoom in at prime eleven. Station seven jumps to one sixty-three, which jumps to one twenty-seven, all trapped inside the same subset. That is a three-step red collision."
+        },
+        {
+          "id": "pat3_08",
+          "text": "Across the first twenty primes, that structured subset suffers one hundred four red three-step collisions, peaking at primes eleven, twenty-nine, and fifty-nine."
+        },
+        {
+          "id": "pat3_09",
+          "text": "Now test a finite analog of the note's Behrend anti-pattern: sixteen stations chosen specifically to forbid three-step progressions. Zoom out across all twenty primes."
+        },
+        {
+          "id": "pat3_10",
+          "text": "In this finite sixty-four-station model, the anti-pattern hits zero three-step collisions, leaving only clean outward escape jumps. Deliberately breaking symmetry avoids triple cascades."
+        }
+      ]
+    },
+    {
+      "id": "pat4",
+      "num": 64,
+      "title": "Double-Elimination on the Zeta Curve & Two-Scale Bandpass",
+      "beats": [
+        {
+          "id": "pat4_01",
+          "text": "How do these elimination layers look directly on the classical Riemann zeta curve? Let us build it arrow by arrow from first principles."
+        },
+        {
+          "id": "pat4_02",
+          "text": "At height t equals fourteen point one three, the first known critical-line zero, we add step arrows for every integer: one, two, three, four, and onward. The partial-sum spiral winds around the origin."
+        },
+        {
+          "id": "pat4_03",
+          "text": "Now apply the first classical elimination: multiply zeta by Euler's factors for two, three, and five. Seventy-three percent of every integer step drops out."
+        },
+        {
+          "id": "pat4_04",
+          "text": "Zoom into the origin at fourteen point one three. The sprawling gold spiral collapses into a compact cyan knot built only from E8's eight gold hours, and the product still passes straight through zero at fourteen point one three."
+        },
+        {
+          "id": "pat4_05",
+          "text": "Now inspect the second elimination studied in the note: the quotient of zeta divided by the Dirichlet L-function for minus one sixty-three."
+        },
+        {
+          "id": "pat4_06",
+          "text": "Zoom into the classical Euler product on the right half-plane. Every split prime like forty-one, forty-three, and forty-seven appears identically top and bottom, so one hundred percent of split-prime factors cancel algebraically."
+        },
+        {
+          "id": "pat4_07",
+          "text": "Along the half-line, the tabulated zeta zeros at fourteen point one three, twenty-one point zero two, and twenty-five point zero one drop into gold troughs, while the L-function zeros spike upward in cyan."
+        },
+        {
+          "id": "pat4_08",
+          "text": "Finally, zoom into the two-scale Cesaro kernel written in the note: subtract the long scale at two sixty from the short scale at forty."
+        },
+        {
+          "id": "pat4_09",
+          "text": "Purely as an algebraic identity on one through forty, the one-over-n terms cancel out, leaving a flat horizontal mesa at negative zero point zero two one and removing any constant shift."
+        }
+      ]
+    },
+    {
+      "id": "pat5",
+      "num": 65,
+      "title": "State-of-the-Art Sieves vs. Class Elimination at One Hundred Digits",
+      "beats": [
+        {
+          "id": "pat5_01",
+          "text": "So how does class elimination compare directly against state-of-the-art prime sieves, especially at giant one-hundred-digit numbers?"
+        },
+        {
+          "id": "pat5_02",
+          "text": "Be clear from the start: neither the Riemann Hypothesis nor the claimed proof gives a magic formula that outputs the n-th prime directly."
+        },
+        {
+          "id": "pat5_03",
+          "text": "For enumerating every prime up to a trillion, bulk sieves dominate. Segmented Eratosthenes runs in N log log N time, and the Sieve of Atkin reaches N over log log N using quadratic forms modulo sixty."
+        },
+        {
+          "id": "pat5_04",
+          "text": "Now jump to a googol: ten to the one hundred, a one-hundred-one-digit integer. Here, every bulk sieve hits a brick wall."
+        },
+        {
+          "id": "pat5_05",
+          "text": "To sieve up to ten to the one hundred, you would need every prime up to its square root, ten to the fifty. That is roughly eight point seven times ten to the forty-seven primes, far more than atoms on Earth."
+        },
+        {
+          "id": "pat5_06",
+          "text": "Class elimination flips the strategy. Instead of counting up from one, stand right at ten to the one hundred and carve away forbidden residue classes inside a ten-thousand-number window."
+        },
+        {
+          "id": "pat5_07",
+          "text": "Watch this concrete calculation live. Start with ten thousand integers. Drop evens modulo two: five thousand remain. Keep only E8's eight gold hours modulo thirty: two thousand six hundred sixty-eight remain."
+        },
+        {
+          "id": "pat5_08",
+          "text": "Apply a wheel of primes up to one thousand: eight hundred seventeen remain. Extend the wheel to ten thousand: only six hundred six candidates survive. Nearly ninety-four percent eliminated before a single primality test."
+        },
+        {
+          "id": "pat5_09",
+          "text": "Now pass those six hundred six survivors through Miller-Rabin and a quadratic-character Lucas test, using the exact same quadratic-character splitting we just visualized."
+        },
+        {
+          "id": "pat5_10",
+          "text": "Zoom right into the twenty-eight exact one-hundred-one-digit primes that survive. Ten to the one hundred plus two sixty-seven sits on E8 hour seven and splits in minus one sixty-three."
+        },
+        {
+          "id": "pat5_11",
+          "text": "Ten to the one hundred plus two thousand eight hundred nine sits on E8 hour twenty-nine and is inert, surviving the double-elimination wave at double height."
+        },
+        {
+          "id": "pat5_12",
+          "text": "Sieves own bulk prime tables; modular anti-patterns, quadratic characters, and double-elimination let us pinpoint one-hundred-digit primes in milliseconds and sort them cleanly into their algebraic families."
+        }
+      ]
+    }
+  ]
+}

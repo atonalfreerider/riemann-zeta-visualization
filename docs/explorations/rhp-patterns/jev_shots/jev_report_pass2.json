@@ -1,0 +1,106 @@
+[
+ {
+  "shot": "pat1_shot1.png",
+  "flags": [],
+  "text_cut_off": 0.26,
+  "labels_collide": 0.09,
+  "mostly_empty": 0.26,
+  "shows_intended": 0.93,
+  "clarity": 2.87,
+  "clarity_confidence": 0.87,
+  "input_tokens": 4248
+ },
+ {
+  "shot": "pat1_shot2.png",
+  "flags": [],
+  "text_cut_off": 0.15,
+  "labels_collide": 0.09,
+  "mostly_empty": 0.15,
+  "shows_intended": 0.83,
+  "clarity": 2.88,
+  "clarity_confidence": 0.89,
+  "input_tokens": 4273
+ },
+ {
+  "shot": "pat2_shot1.png",
+  "flags": [],
+  "text_cut_off": 0.2,
+  "labels_collide": 0.1,
+  "mostly_empty": 0.08,
+  "shows_intended": 0.71,
+  "clarity": 1.96,
+  "clarity_confidence": 0.56,
+  "input_tokens": 4253
+ },
+ {
+  "shot": "pat2_shot5.png",
+  "flags": [],
+  "text_cut_off": 0.11,
+  "labels_collide": 0.1,
+  "mostly_empty": 0.07,
+  "shows_intended": 0.81,
+  "clarity": 1.92,
+  "clarity_confidence": 0.4,
+  "input_tokens": 4256
+ },
+ {
+  "shot": "pat3_shot4.png",
+  "flags": [
+   "does_not_show_intended"
+  ],
+  "text_cut_off": 0.12,
+  "labels_collide": 0.13,
+  "mostly_empty": 0.14,
+  "shows_intended": 0.08,
+  "clarity": 1.9,
+  "clarity_confidence": 0.65,
+  "input_tokens": 4259
+ },
+ {
+  "shot": "pat4_shot5.png",
+  "flags": [],
+  "text_cut_off": 0.15,
+  "labels_collide": 0.17,
+  "mostly_empty": 0.15,
+  "shows_intended": 0.86,
+  "clarity": 2.77,
+  "clarity_confidence": 0.77,
+  "input_tokens": 4269
+ },
+ {
+  "shot": "pat5_shot2.png",
+  "flags": [],
+  "text_cut_off": 0.15,
+  "labels_collide": 0.11,
+  "mostly_empty": 0.14,
+  "shows_intended": 0.86,
+  "clarity": 2.56,
+  "clarity_confidence": 0.55,
+  "input_tokens": 4275
+ },
+ {
+  "shot": "pat5_shot3.png",
+  "flags": [
+   "does_not_show_intended",
+   "unclear"
+  ],
+  "text_cut_off": 0.15,
+  "labels_collide": 0.08,
+  "mostly_empty": 0.23,
+  "shows_intended": 0.39,
+  "clarity": 1.29,
+  "clarity_confidence": 0.0,
+  "input_tokens": 4285
+ },
+ {
+  "shot": "pat5_shot5.png",
+  "flags": [],
+  "text_cut_off": 0.36,
+  "labels_collide": 0.13,
+  "mostly_empty": 0.3,
+  "shows_intended": 0.84,
+  "clarity": 2.57,
+  "clarity_confidence": 0.6,
+  "input_tokens": 4299
+ }
+]

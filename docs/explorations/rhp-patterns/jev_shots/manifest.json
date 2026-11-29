@@ -1,0 +1,38 @@
+[
+  {
+    "episode": "pat5",
+    "shot": "/home/john/Projects/riemann-zeta-visualization/docs/explorations/rhp-patterns/jev_shots/pat5_shot1.png",
+    "t": 26.62,
+    "intended": "Direct comparison table of state-of-the-art bulk prime sieves Eratosthenes and Atkin up to one trillion"
+  },
+  {
+    "episode": "pat5",
+    "shot": "/home/john/Projects/riemann-zeta-visualization/docs/explorations/rhp-patterns/jev_shots/pat5_shot2.png",
+    "t": 47.47,
+    "intended": "Visual of a 101-digit googol 10^100 showing why bulk sieves hit an impossible wall requiring 8.7e47 primes up to 10^50"
+  },
+  {
+    "episode": "pat5",
+    "shot": "/home/john/Projects/riemann-zeta-visualization/docs/explorations/rhp-patterns/jev_shots/pat5_shot3.png",
+    "t": 71.54,
+    "intended": "100x100 grid of real integers [10^100, 10^100+10,000) filtered to E8 8 gold hours leaving 2,668 candidates with live funnel bars"
+  },
+  {
+    "episode": "pat5",
+    "shot": "/home/john/Projects/riemann-zeta-visualization/docs/explorations/rhp-patterns/jev_shots/pat5_shot4.png",
+    "t": 85.52,
+    "intended": "100x100 grid after wheel p<=10,000 leaving only 606 candidates (93.94% eliminated) with live funnel bars"
+  },
+  {
+    "episode": "pat5",
+    "shot": "/home/john/Projects/riemann-zeta-visualization/docs/explorations/rhp-patterns/jev_shots/pat5_shot5.png",
+    "t": 119.38,
+    "intended": "Zoomed-in view of the 28 exact 101-digit primes highlighting 10^100 + 267 (E8 hour 7, SPLIT) and 10^100 + 2,809 (E8 hour 29, INERT)"
+  },
+  {
+    "episode": "pat5",
+    "shot": "/home/john/Projects/riemann-zeta-visualization/docs/explorations/rhp-patterns/jev_shots/pat5_shot6.png",
+    "t": 132.37,
+    "intended": "Final side-by-side summary matrix comparing Bulk Sieves (N<=10^12) versus Class Elimination + Character Splitting (N=10^100+)"
+  }
+]

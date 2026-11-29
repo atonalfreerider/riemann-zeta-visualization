@@ -1,0 +1,46 @@
+=== VERIFIED NUMERICAL EVIDENCE FOR RHP PATTERNS VIDEO SERIES ===
+Mod 2 eliminates 50.0% (1/2) of integers; mod 6 eliminates 66.7% (2/3); mod 30 (E8 8 gold hours [1, 7, 11, 13, 17, 19, 23, 29]) eliminates 73.3% (22/30).
+Euler polynomial k^2 + k + 41 gives 40 consecutive primes for k = 0..39: first 8 are [41, 43, 47, 53, 61, 71, 83, 97]; all 40 prime = True; k=40 gives 40^2+40+41 = 1681 = 41^2.
+E8 shell n=6: sigma_3(6)=252, prime floor 1+n^3=217, excess Delta_E8=0.1620, 240*sigma_3=60480
+E8 shell n=7: sigma_3(7)=344, prime floor 1+n^3=344, excess Delta_E8=0.0000, 240*sigma_3=82560
+E8 shell n=12: sigma_3(12)=2044, prime floor 1+n^3=1729, excess Delta_E8=0.1823, 240*sigma_3=490560
+E8 shell n=37: sigma_3(37)=50654, prime floor 1+n^3=50654, excess Delta_E8=0.0000, 240*sigma_3=12156960
+E8 shell n=41: sigma_3(41)=68922, prime floor 1+n^3=68922, excess Delta_E8=0.0000, 240*sigma_3=16541280
+E8 shell n=49: sigma_3(49)=117993, prime floor 1+n^3=117650, excess Delta_E8=0.0029, 240*sigma_3=28318320
+Zero-wave uses 983 computed critical-line zeta zeros and 2,117 computed critical-line L(s, chi_-163) zeros with T <= 1400, zero primality table.
+n=  4: chi_-163=+1, W_zeta=+0.252, W_L163=+0.251, W_zeta - W_L163=+0.002
+n=  9: chi_-163=+1, W_zeta=+0.251, W_L163=+0.250, W_zeta - W_L163=+0.001
+n= 25: chi_-163=+1, W_zeta=+0.251, W_L163=+0.250, W_zeta - W_L163=+0.001
+n= 37: chi_-163=-1, W_zeta=+0.501, W_L163=-0.500, W_zeta - W_L163=+1.000
+n= 41: chi_-163=+1, W_zeta=+0.501, W_L163=+0.500, W_zeta - W_L163=+0.001
+n= 43: chi_-163=+1, W_zeta=+0.501, W_L163=+0.500, W_zeta - W_L163=+0.001
+n= 47: chi_-163=+1, W_zeta=+0.501, W_L163=+0.500, W_zeta - W_L163=+0.001
+n= 49: chi_-163=+1, W_zeta=+0.251, W_L163=+0.250, W_zeta - W_L163=+0.001
+n= 53: chi_-163=+1, W_zeta=+0.501, W_L163=+0.500, W_zeta - W_L163=+0.001
+n=121: chi_-163=+1, W_zeta=+0.251, W_L163=+0.250, W_zeta - W_L163=+0.001
+n=169: chi_-163=+1, W_zeta=+0.251, W_L163=+0.250, W_zeta - W_L163=+0.001
+8-twist detector d in [7, 23, 31, 47, 71, 79, 103, 127]: primes surviving >= 1 twist up to 10,000 = 1223/1229 (99.51%); prime squares p^2 surviving = 0 (100% erased because chi_d(p^2)=(+-1)^2=+1).
+E8 lifted clock (Z/240Z)^x has 64 elements (8 fibers over each of 8 E8 gold hours).
+Structured E8 subset (hours {7,13,19}, |S|=24): total 3-step Frobenius collisions across first 20 primes (7..83) = 104 (p=11 has 16, p=29 has 24, p=59 has 24).
+Behrend anti-pattern Phi_b (|Phi_b|=16): total 3-step Frobenius collisions across all 20 primes = 0.
+Concrete 3-step Frobenius collision at p=11 (multiply by -11 mod 240): 7 (h=7) -> 163 (h=13) -> 127 (h=7), all inside structured S!
+Classic E8 8-hour prime race pi(x; 30, a): hours 1 and 19 lag below zero (mean ~ -0.44 * sqrt(x)/log(x)) because every prime square p^2 (p>5) satisfies p^2 = 1 or 19 mod 30 (e.g., 49 = 19 mod 30, 121 = 1 mod 30, 169 = 19 mod 30).
+Under the claimed proof square-eliminated weight psi_K(x; 30, a) with d = 359 (2,3,5 all split in Q(sqrt(-359))), prime squares vanish identically and hour 19 escapes the permanent lag (+0.037 mean bias).
+First three zeta zeros on critical line Re s = 1/2: t = 14.1347, 21.0220, 25.0109.
+E8 Euler factor (1-2^-s)(1-3^-s)(1-5^-s) removes 73.3% of integers (keeping only gcd(n,30)=1) while preserving every nontrivial zero identically at 0+0i.
+Quotient Q_163(s) = zeta(s)/L(s, chi_-163) cancels 100% of split primes in its Euler product; zeta zeros become troughs to 0 while L(s, chi_-163) zeros become poles to infinity.
+Two-scale bandpass w_{40,260}(n) = (1/n - 1/40)_+ - (1/n - 1/260)_+ equals constant 1/260 - 1/40 = -0.02115 on [1, 40], canceling the 1/n pole and additive constant c_q0.
+State-of-the-art bulk prime sieves: Segmented Sieve of Eratosthenes runs in O(N log log N) time and O(sqrt(N)) space; Sieve of Atkin runs in O(N / log log N) time using quadratic forms mod 60. Both excel at enumerating every prime up to ~10^12.
+Sieving up to a googol (10^100, a 101-digit number) requires primes up to sqrt(10^100) = 10^50: pi(10^50) ~ 8.69e47 primes, impossible to store or iterate.
+Window [10^100, 10^100+10,000) Start: 10000 left (0.00% eliminated).
+Window [10^100, 10^100+10,000) Mod 2: 5000 left (50.00% eliminated).
+Window [10^100, 10^100+10,000) Mod 30 (E8 8 gold hours): 2668 left (73.32% eliminated).
+Window [10^100, 10^100+10,000) Mod 2,310 (first 5 primes): 2080 left (79.20% eliminated).
+Window [10^100, 10^100+10,000) Wheel p<=1,000 (168 primes): 817 left (91.83% eliminated).
+Window [10^100, 10^100+10,000) Wheel p<=10,000 (1,229 primes): 606 left (93.94% eliminated).
+After Miller-Rabin and quadratic-character Lucas testing (Baillie-PSW), exact 101-digit probable primes in [10^100, 10^100+10,000): 28 primes (99.72% of the 10,000 numbers eliminated).
+10^100 + 267: prime=True, mod 30 = 7 (E8 gold hour), chi_-163 = +1 (SPLIT)
+10^100 + 949: prime=True, mod 30 = 29 (E8 gold hour), chi_-163 = +1 (SPLIT)
+10^100 + 1243: prime=True, mod 30 = 23 (E8 gold hour), chi_-163 = +1 (SPLIT)
+10^100 + 2809: prime=True, mod 30 = 29 (E8 gold hour), chi_-163 = -1 (INERT)
+Honest mathematical boundary: neither RH nor the claimed proof gives a shortcut formula to output the n-th prime directly; instead, modular anti-patterns, quadratic characters, and double-elimination narrow huge intervals to prime candidates and classify primes into algebraic families.
